@@ -10,11 +10,11 @@
 
 | 插件与说明 | 搜索词 | 运行方式 | 文件 |
 | --- | --- | --- | --- |
-| [局域网传文件](plugins/official/studio.lan-transfer/) | `lan` | Windows 小窗开启共享，另一台设备扫码 | [下载](https://github.com/JeffGuo7/Snapling-Plugins/raw/refs/heads/main/plugins/official/studio.lan-transfer/studio.lan-transfer.snapling) |
-| [JSON 美化](plugins/official/example.json/) | `json` | 本机整理缩进 | [下载](https://github.com/JeffGuo7/Snapling-Plugins/raw/refs/heads/main/plugins/official/example.json/example.json.snapling) |
-| [标题转短链名](plugins/official/example.slug/) | `slug` | 本机把英文标题转为短链名 | [下载](https://github.com/JeffGuo7/Snapling-Plugins/raw/refs/heads/main/plugins/official/example.slug/example.slug.snapling) |
-| [新品商品名](plugins/official/shopdesk.new-product-title/) | `xinpin` | 本机统一格式，添加新品前缀 | [下载](https://github.com/JeffGuo7/Snapling-Plugins/raw/refs/heads/main/plugins/official/shopdesk.new-product-title/shopdesk.new-product-title.snapling) |
-| [中文润色](plugins/official/example.polish/) | `rs` | 每次确认后发送给已配置的在线模型，可能计费 | [下载](https://github.com/JeffGuo7/Snapling-Plugins/raw/refs/heads/main/plugins/official/example.polish/example.polish.snapling) |
+| [局域网传文件](plugins/official/studio.lan-transfer/) | `lan` | Windows 小窗开启共享，另一台设备扫码 | [下载](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/studio.lan-transfer.snapling) |
+| [JSON 美化](plugins/official/example.json/) | `json` | 本机整理缩进 | [下载](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/example.json.snapling) |
+| [标题转短链名](plugins/official/example.slug/) | `slug` | 本机把英文标题转为短链名 | [下载](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/example.slug.snapling) |
+| [新品商品名](plugins/official/shopdesk.new-product-title/) | `xinpin` | 本机统一格式，添加新品前缀 | [下载](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/shopdesk.new-product-title.snapling) |
+| [中文润色](plugins/official/example.polish/) | `rs` | 每次确认后发送给已配置的在线模型，可能计费 | [下载](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/example.polish.snapling) |
 
 **兼容性**　公开的 Windows 版轻划 0.8.0 可使用四个文本插件。局域网传文件需要主程序支持 `lan-transfer`，0.8.0 不支持该能力。文件版本、来源、兼容性和 SHA-256 见[完整索引](catalog.json)。
 

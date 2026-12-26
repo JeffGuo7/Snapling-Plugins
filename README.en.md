@@ -10,11 +10,11 @@ Download a `.snapling` file and double-click it. Alternatively, press **Alt + Q*
 
 | Plugin and guide | Keyword | Behavior | File |
 | --- | --- | --- | --- |
-| [LAN transfer](plugins/official/studio.lan-transfer/) | `lan` | Start sharing in a native Windows window and scan the QR code on another device | [Download](https://github.com/JeffGuo7/Snapling-Plugins/raw/refs/heads/main/plugins/official/studio.lan-transfer/studio.lan-transfer.snapling) |
-| [Pretty-print JSON](plugins/official/example.json/) | `json` | Format JSON locally | [Download](https://github.com/JeffGuo7/Snapling-Plugins/raw/refs/heads/main/plugins/official/example.json/example.json.snapling) |
-| [Title to slug](plugins/official/example.slug/) | `slug` | Lowercase titles and join words locally | [Download](https://github.com/JeffGuo7/Snapling-Plugins/raw/refs/heads/main/plugins/official/example.slug/example.slug.snapling) |
-| [Product title](plugins/official/shopdesk.new-product-title/) | `xinpin` | Format product titles locally | [Download](https://github.com/JeffGuo7/Snapling-Plugins/raw/refs/heads/main/plugins/official/shopdesk.new-product-title/shopdesk.new-product-title.snapling) |
-| [Polish Chinese text](plugins/official/example.polish/) | `rs` | Send text to your configured online model after confirmation each time. Charges may apply. | [Download](https://github.com/JeffGuo7/Snapling-Plugins/raw/refs/heads/main/plugins/official/example.polish/example.polish.snapling) |
+| [LAN transfer](plugins/official/studio.lan-transfer/) | `lan` | Start sharing in a native Windows window and scan the QR code on another device | [Download](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/studio.lan-transfer.snapling) |
+| [Pretty-print JSON](plugins/official/example.json/) | `json` | Format JSON locally | [Download](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/example.json.snapling) |
+| [Title to slug](plugins/official/example.slug/) | `slug` | Lowercase titles and join words locally | [Download](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/example.slug.snapling) |
+| [Product title](plugins/official/shopdesk.new-product-title/) | `xinpin` | Format product titles locally | [Download](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/shopdesk.new-product-title.snapling) |
+| [Polish Chinese text](plugins/official/example.polish/) | `rs` | Send text to your configured online model after confirmation each time. Charges may apply. | [Download](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/example.polish.snapling) |
 
 **Compatibility**　Snapling 0.8.0 for Windows supports the four text plugins. LAN transfer requires a Windows build with the `lan-transfer` capability, which the public 0.8.0 release lacks. See the [catalog](catalog.json) for versions, sources, host requirements and SHA-256 checksums.
 
