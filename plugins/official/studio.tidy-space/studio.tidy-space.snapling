@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "studio.tidy-space",
+  "version": "1.0.0",
+  "name": "整理空格",
+  "description": "删除首尾空白，把连续空白合并成一个空格",
+  "aliases": [
+    "squeeze",
+    "spaces",
+    "去空格",
+    "合并空格",
+    "空白",
+    "정리"
+  ],
+  "icon": "text",
+  "steps": [
+    "squeeze"
+  ],
+  "example": {
+    "input": "  新品   Summer  2027  ",
+    "output": "新品 Summer 2027"
+  },
+  "locales": {
+    "en-US": {
+      "name": "Clean up spacing",
+      "description": "Remove outer spaces and collapse extra whitespace between words."
+    },
+    "ja-JP": {
+      "name": "空白を整理",
+      "description": "前後の空白を削除し、連続する空白を 1 つにまとめます。"
+    },
+    "ko-KR": {
+      "name": "공백 정리",
+      "description": "앞뒤 공백을 없애고 연속된 공백을 하나로 줄입니다."
+    }
+  }
+}

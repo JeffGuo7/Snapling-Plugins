@@ -1,60 +1,78 @@
-# 提交轻划插件
+# 让其他人用上你的轻划插件
 
-[English summary](#contribute-a-plugin) · [制作规范](skills/snapling-plugin/SKILL.md) · [社区目录](plugins/community/)
+[English](#contribute-a-plugin) · [制作规范](skills/snapling-plugin/SKILL.md) · [插件库](https://jeffguo7.github.io/Snapling-Plugins/) · [社区目录](plugins/community/)
 
-## 制作和测试
+| 你手里的内容 | 合适的入口 | 会发生什么 |
+| --- | --- | --- |
+| 作者网站或公开仓库链接 | [推荐作品](https://github.com/JeffGuo7/Snapling-Plugins/issues/new?template=recommend.yml) | 发布推荐，由维护者核实来源和许可 |
+| 有权分发的成品 | 插件库 → 提交插件 → 选择文件 | 本地生成预览，检查后复制到[投稿表单](https://github.com/JeffGuo7/Snapling-Plugins/issues/new?template=submit.yml) |
+| 已经准备好仓库目录 | Fork 后通过 GitHub 网页上传或 Git 推送 | 提交 Pull Request，检查索引并接受评审 |
+| 想自动生成目录和说明 | [scripts/submit.py](scripts/submit.py) | 先预览，加 `--write` 生成文件，审阅后提 Pull Request |
 
-复制 [Skill 示例](skills/snapling-plugin/assets/) 为工作区里的 `my-tool.json`。选择独立 ID，例如 `mystudio.clean-text`，按需求更换名称、别名和处理方式。已有插件更新时保留 ID，递增三段版本号。
+网页不会自动上传选中的文件。GitHub Issue 和 Pull Request 公开可见，请先移除个人数据、API 密钥、内网地址和真实共享链接。没有明确再分发许可时，只推荐原链接。请勿转载其他平台的插件包。
 
-用 Python 3.10 或更新版在仓库根目录执行以下命令。只安装插件的用户无需安装 Python。
+## 1. 准备成品
+
+把 [Skill 目录](skills/snapling-plugin/) 交给 Agent，或复制一份[示例](skills/snapling-plugin/assets/)到本地工作区。用自己的 ID、名称、描述和别名，保留可复测的输入与输出。使用 Python 3.10+，无需安装库。
 
 ```sh
 python skills/snapling-plugin/scripts/build.py my-tool.json -o mystudio.clean-text.snapling
 python skills/snapling-plugin/scripts/build.py --check mystudio.clean-text.snapling
 ```
 
-在轻划中导入成品，搜索一个别名并验证效果。文本工具写入可复测的 `example`。在线模型工具说明指令、发送范围与费用，只在获得用户同意后发起实际请求。宿主能力工具说明平台、操作入口和数据去向，使用无敏感信息的样例测试。
+`steps` 必须带 `example`。`prompt` 插件应写清发给服务商的内容及可能的费用。`capability` 仅接受 `lan-transfer`。文件不超过 32 KiB，不得包含可执行脚本。支持 0.9.0+ 时可在 `locales` 里添加四语名称和描述。缺少的语言使用顶层字段。
 
-## 投稿内容
+## 2. 生成社区目录
 
-一个插件对应一个目录。以 `mystudio.clean-text` 为例，建议一次 PR 只提交一款插件。
+从自己的 Fork 新建分支，在仓库根目录执行。以下示例的作者、来源、许可、原始许可文件和测试结果都要按事实替换。请使用公开、稳定、不含登录信息或查询参数的 HTTPS 来源地址。
+
+```sh
+python scripts/submit.py mystudio.clean-text.snapling --author "Your Name" --source "https://example.org/my-tool/v1" --license "MIT" --license-file ./my-tool-LICENSE --permission "Original author, released under MIT" --tested "Windows 11, Snapling 0.9.0, example verified"
+```
+
+默认仅预览。确认无误后在同一命令末尾加 `--write`。传入 `--readme ./usage.md` 可使用自己的说明。工具不运行 Git、不上传内容，也不会替换已存在的插件。
+
+手工整理或从网页上传时，提交以下四个文件以及生成的 `catalog.json`。无法运行 Python 时，可改用投稿表单，请维护者生成索引。
 
 ```text
 plugins/community/mystudio.clean-text/
   mystudio.clean-text.snapling
   README.md
-  provenance.json
   LICENSE
+  provenance.json
 ```
 
-- `README.md` 写明用途、作者、搜索词、操作示例、兼容版本、能力、数据去向和实测范围。更新时注明变化和新增权限。
-- `LICENSE` 放原作者的许可文本、署名与必要声明。转载前确认许可允许再分发。作者直接投稿时也需明确自己的授权。
-- `provenance.json` 记录以下信息。请把示例值换成真实资料。原创插件可使用个人仓库中该插件的永久链接，转载作品应指向原始发布页或对应版本源码。
+- README 说明如何搜索和运行、兼容版本、数据去向、可能的费用和实际测试范围。
+- LICENSE 保留原始署名和完整许可文本。仓库的 MIT 许可不会覆盖第三方许可。
+- provenance.json 使用真实来源和授权信息。不要把示例占位内容提交上来。
 
 ```json
 {
-  "author": "原作者或团队名",
-  "source": "https://example.org/path/to/original",
+  "author": "Your Name",
+  "source": "https://example.org/my-tool/v1",
   "license": "MIT",
-  "permission": "请填真实许可文件或公开授权的链接与说明"
+  "permission": "Original author, released under MIT"
 }
 ```
 
-只有推荐链接、来源不明或授权不清时，请先[开 Issue](https://github.com/JeffGuo7/Snapling-Plugins/issues/new)。请勿代填作者、冒充原创，或附带未经授权的文件、凭据、个人资料和有效的传输二维码。仅收录轻划支持的声明式插件，可执行文件、脚本、外部程序包和其他平台的插件包不在收录范围内。
-
-## 生成索引并提交
+## 3. 校验和提交
 
 ```sh
 python scripts/catalog.py --write
 python scripts/catalog.py
+python scripts/test_catalog.py
+node --test scripts/site.test.mjs
 ```
 
-把该目录与生成的 `catalog.json` 一起提交。索引由脚本生成，包含文件 SHA-256。每次修改文件都应递增版本。CI 会检查插件格式、样例、ID、名称和别名冲突、版本、来源字段与索引一致性。检查不会调用在线模型，也不会启动共享。
+`--write` 更新索引，并从官方文本清单生成 0.8.0 兼容文件。社区投稿无需修改这些兼容文件。每次修改插件必须保留原 ID、递增三段版本号。改动已收录的插件时在原目录编辑，说明变更及权限差异。为防止未经许可的更名，来源或作者变化应附证据。
 
-维护者审核来源、署名、再分发授权、提示词、行为说明和兼容性，确认后再合并。官方插件与 Skill 中对应的示例内容要保持字节一致。不要在社区插件 PR 中顺带修改 Skill、校验脚本或工作流。
+在自己的 Fork 检查 `git diff` 和 `git status`，只提交目标目录与生成的索引。提交到主仓库的 `main` 分支需要创建 Pull Request。CI 检查命名冲突、示例、来源字段、版本、索引、校验值和浏览器操作。维护者另行核实作者授权、指令和数据使用方式。合并后才会出现在网页。
+
+维护者可用 `python -m http.server 8080 --bind 127.0.0.1` 预览静态站点。安装 Playwright 和 Chromium 后，运行 `python scripts/browser_test.py` 测试四语界面、浅色与深色、手机布局、下载及投稿预览。测试不调用模型，不向 GitHub 提交内容。
 
 ## Contribute a plugin
 
-Use the [authoring skill](skills/snapling-plugin) to create and test your manifest. Place the resulting `<id>.snapling`, a usage and privacy guide in `README.md`, the original `LICENSE` and `provenance.json` in `plugins/community/<id>/`. Include the real author, original HTTPS URL, license and redistribution permission. If permission is unclear, open an issue with the original link.
-
-Run the two catalog commands above with Python 3.10 or newer. Commit the generated `catalog.json` and your plugin directory together. Keep the ID and increment the version for updates. Include test results and describe any changes to data access in the pull request.
+1. Use the [authoring skill](skills/snapling-plugin/) and its examples to build a UTF-8 manifest up to 32 KiB. Include a reproducible example for local steps. Explain any provider calls, charges or LAN access. Localized names and descriptions are optional for community plugins.
+2. If redistribution is unclear, [recommend the original link](https://github.com/JeffGuo7/Snapling-Plugins/issues/new?template=recommend.yml) only. With permission, use the catalog’s local preview and [submit a reviewed draft](https://github.com/JeffGuo7/Snapling-Plugins/issues/new?template=submit.yml). Issues are public. Remove private data first.
+3. For a pull request, fork this repository. Run the `submit.py` example above with your own values. The CLI checks and previews locally. Add `--write` to create the manifest, guide, original license and provenance in `plugins/community/<id>/` and update `catalog.json`. Use `--readme` to supply your own guide. You can also prepare these files manually.
+4. Run the validation commands above. Commit the plugin directory and generated index. Open a pull request with your tests and data handling notes. For updates edit the existing directory, keep the ID and increment the version. Automated checks and maintainer review precede publication.

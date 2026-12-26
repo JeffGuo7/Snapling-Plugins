@@ -1,0 +1,37 @@
+name: 投稿插件 · Submit a plugin
+description: 提交你有权公开分发的 .snapling 插件，等待人工审核。
+title: "[插件] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [打开投稿预览 / Open the catalog](https://jeffguo7.github.io/Snapling-Plugins/) → 提交插件 → 选择文件 → 复制草稿。
+        This issue will be public. Share a public source link instead of pasting private data.
+  - type: textarea
+    id: source
+    attributes:
+      label: 作者、公开来源与许可 / Author, public source and license
+      description: 请附原始来源、许可文本或许可永久链接、署名和再分发依据。
+    validations:
+      required: true
+  - type: textarea
+    id: draft
+    attributes:
+      label: 插件草稿或源文件链接 / Draft or public manifest URL
+      description: 从投稿预览复制的内容可以直接粘贴到这里。较长的文件也可以提供固定版本的公开链接。
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: 使用说明与测试 / How to use it and what you tested
+      description: 平台、轻划版本、关键词、非敏感示例、数据去向和费用。更新已有插件时说明变化。
+    validations:
+      required: true
+  - type: checkboxes
+    id: authorization
+    attributes:
+      label: 提交前 / Before posting
+      options:
+        - label: 我有权公开发布该插件，已经移除密钥、私人信息和真实共享链接。 I can distribute this plugin and have removed all private data.
+          required: true

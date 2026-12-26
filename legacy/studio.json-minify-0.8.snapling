@@ -1,0 +1,1 @@
+{"schema":1,"id":"studio.json-minify","version":"1.0.1","name":"JSON 压缩","description":"将有效 JSON 排序，去掉多余空白并输出为一行","aliases":["minify","jsonmin","压缩","紧凑"],"icon":"code","steps":["json_minify"],"example":{"input":"{ \"b\": [1, 2], \"a\": true }","output":"{\"a\":true,\"b\":[1,2]}"}}

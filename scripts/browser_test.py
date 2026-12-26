@@ -1,0 +1,180 @@
+"""Optional Chromium UI tests. pip install playwright, then playwright install chromium."""
+
+import argparse
+from contextlib import contextmanager
+import hashlib
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import threading
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+LANGS = ["zh-CN", "en-US", "ja-JP", "ko-KR"]
+
+
+class Local(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(ROOT), **kwargs)
+
+    def log_message(self, *args):
+        pass
+
+
+@contextmanager
+def serve():
+    with ThreadingHTTPServer(("127.0.0.1", 0), Local) as server:
+        worker = threading.Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/"
+        finally:
+            server.shutdown()
+            worker.join(5)
+
+
+def check(page, lang, width, theme, save, issues):
+    page.set_viewport_size({"width": width, "height": 900 if width > 800 else 800})
+    page.emulate_media(color_scheme=theme, reduced_motion="reduce")
+    page.select_option("#lang", lang)
+    assert page.locator("html").get_attribute("lang") == lang
+    assert not page.locator("img").evaluate_all("els=>els.some(i=>i.complete && !i.naturalWidth)")
+    failures = page.evaluate("""() => Array.from(document.querySelectorAll(
+      'body, .wrap, .top, .filterbar, .intro, .detail, .description,.foot,.language, .credit, .sorting, .card'
+    )).filter(e=>e.clientWidth && (e.scrollWidth > e.clientWidth+1 || e.scrollHeight>e.clientHeight+2))
+      .map(e=>[e.className,e.scrollWidth-e.clientWidth,e.scrollHeight-e.clientHeight])""")
+    if failures:
+        issues.append((lang, width, theme, failures))
+    if save and (width in (320, 390, 520, 1280) and (theme == "light" or width == 1280)):
+        page.screenshot(path=str(save / f"{lang}-{width}-{theme}.png"), full_page=True)
+
+
+def test(browser, base, save):
+    context = browser.new_context(viewport={"width": 1280, "height": 900},
+                                  locale="en-US", accept_downloads=True)
+    page = context.new_page()
+    page.set_default_timeout(6000)
+    errors, urls, issues = [], [], []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("request", lambda r: urls.append(r.url))
+    page.goto(base + "?lang=zh-CN")
+    page.wait_for_selector("article.card")
+    page.wait_for_load_state("networkidle")
+    catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["plugins"]
+    assert page.locator(".card").count() == min(6, len(catalog))
+    for lang in LANGS:
+        for width in [320, 360, 390, 411, 480, 520, 620, 640, 768, 960, 1024, 1280, 1440]:
+            check(page, lang, width, "light", save, issues)
+        check(page, lang, 1280, "dark", save, issues)
+        page.locator("#pages button").last.click()
+        for width in [320, 390, 640, 1024, 1280]:
+            check(page, lang, width, "light", None, issues)
+        page.locator("#pages button").first.click()
+    page.emulate_media(color_scheme="light")
+    page.select_option("#lang", "ja-JP")
+    page.locator("#filters button").nth(2).click()
+    assert page.locator(".card").count() == sum(p["mode"] == "prompt" for p in catalog)
+    page.locator("#filters button").first.click()
+    page.keyboard.press("/")
+    assert page.evaluate("document.activeElement.id") == "search"
+    page.fill("#search", "글자 수")
+    assert page.locator(".card").count() == 1
+    assert "文字数" in page.locator(".detail").inner_text()
+    page.locator(".detail").click()
+    page.wait_for_selector("dialog pre")
+    if save:
+        page.screenshot(path=str(save / "details.png"))
+    assert "studio.character-count" in page.url
+    page.keyboard.press("Escape")
+    page.wait_for_url(lambda address: 'id=' not in address)
+    assert page.locator(".card").count() == 1
+    page.fill("#search", "zzzz-no-hit")
+    page.click("#empty button")
+    assert page.locator("#search").input_value() == ""
+    page.select_option("#source", "community")
+    assert page.locator(".card").count() == min(6, sum(p["group"] == "community" for p in catalog))
+    page.select_option("#source", "all")
+    page.select_option("#lang", "en-US")
+    page.locator("#pages button").last.click()
+    assert "page=2" in page.url
+    page.go_back()
+    assert page.locator("#pages [aria-current=page]").inner_text() == "1"
+    page.evaluate("document.activeElement.blur()")
+    page.keyboard.press("PageDown")
+    assert "page=2" in page.url
+    page.keyboard.press("PageUp")
+    assert page.locator("#pages [aria-current=page]").inner_text() == "1"
+    for row in catalog:
+        page.fill("#search", "")
+        page.fill("#search", row["id"])
+        target = page.locator("article.card").filter(has_text=row["locales"].get(
+            "en-US", row)["name"]).first
+        with page.expect_download() as pending:
+            target.locator(".download").click()
+        download = pending.value
+        assert download.suggested_filename == row["id"] + ".snapling"
+        content = Path(download.path()).read_bytes()
+        assert hashlib.sha256(content).hexdigest() == row["sha256"]
+        target.locator(".detail").click()
+        page.wait_for_selector("dialog details")
+        compatible = page.locator("dialog .compatible")
+        assert compatible.count() == int("legacy" in row)
+        if "legacy" in row:
+            with page.expect_download() as pending:
+                compatible.click()
+            old = pending.value
+            assert old.suggested_filename == row["id"] + "-0.8.snapling"
+            assert hashlib.sha256(Path(old.path()).read_bytes()).hexdigest() == row["legacy"]["sha256"]
+        page.click("#close")
+        page.wait_for_url(lambda address: 'id=' not in address)
+    page.route("**/plugins/**/*.snapling", lambda route: route.fulfill(status=200, body="{}"))
+    page.fill("#search", "studio.lan-transfer")
+    rejected = []
+    page.on("download", lambda d: rejected.append(d))
+    page.click(".download")
+    page.locator('#toast').filter(has_text='mismatch').wait_for()
+    assert not rejected
+    page.unroute("**/plugins/**/*.snapling")
+    page.click("#clear")
+    page.click("#install")
+    assert page.locator("dialog li").count() == 3
+    page.click("#close")
+    page.set_viewport_size({"width": 375, "height": 735})
+    page.click("#submit")
+    page.wait_for_load_state("networkidle")
+    n = len(urls)
+    upload = page.locator("dialog input[type=file]")
+    upload.set_input_files({"name": "invalid.snapling", "mimeType": "text/plain", "buffer": b"{"})
+    page.wait_for_selector("dialog .warning")
+    upload.set_input_files(str(ROOT / catalog[0]["file"]))
+    page.wait_for_selector("dialog textarea")
+    assert catalog[0]["id"] in page.locator("dialog textarea").input_value()
+    assert page.locator("dialog a").first.get_attribute("href").endswith("template=submit.yml")
+    assert len(urls) == n, "Preview must not upload a file or start a request"
+    if save:
+        page.screenshot(path=str(save / "submission.png"))
+    assert not [u for u in urls if not u.startswith("blob:") and urlsplit(u).netloc != urlsplit(base).netloc]
+    assert not errors, errors
+    context.close()
+    print("Downloads, SHA-256, rejection, search, paging, history and private previews passed.")
+    if issues:
+        print("Layout issues", len(issues), issues[:12])
+        raise AssertionError("Review clipped content")
+    print("All four languages, light/dark and responsive layouts passed.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--chromium", help="optional local Chromium executable")
+    parser.add_argument("--screens", type=Path, help="write synthetic UI screenshots")
+    args = parser.parse_args()
+    if args.screens:
+        args.screens.mkdir(exist_ok=True, parents=True)
+    with serve() as address, sync_playwright() as p:
+        app = p.chromium.launch(executable_path=args.chromium)
+        try:
+            test(app, address, args.screens)
+        finally:
+            app.close()

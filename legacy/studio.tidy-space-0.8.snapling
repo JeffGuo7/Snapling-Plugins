@@ -1,0 +1,1 @@
+{"schema":1,"id":"studio.tidy-space","version":"1.0.0","name":"整理空格","description":"删除首尾空白，把连续空白合并成一个空格","aliases":["squeeze","spaces","去空格","合并空格","空白","정리"],"icon":"text","steps":["squeeze"],"example":{"input":"  新品   Summer  2027  ","output":"新品 Summer 2027"}}

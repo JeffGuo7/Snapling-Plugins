@@ -1,37 +1,46 @@
-# Snapling Plugins
+# Snapling plugins
 
-[简体中文](README.md) · **English** · [Snapling](https://github.com/JeffGuo7/Snapling) · [Authoring skill](skills/snapling-plugin) · [Contribute](CONTRIBUTING.md)
+[简体中文](README.md) · English · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-Pick a single-file plugin or give the authoring skill to your agent to build one.
+[Browse plugins](https://jeffguo7.github.io/Snapling-Plugins/?lang=en-US) · [Snapling](https://github.com/JeffGuo7/Snapling) · [Authoring skill](skills/snapling-plugin/) · [Contribute](CONTRIBUTING.md#contribute-a-plugin)
 
-## Download and install
+Each tool is a single `.snapling` file. Search by name, description, alias or author across all four languages. Use `/` to focus search, then Page Up and Page Down to browse. A shared detail link omits your search.
 
-Download a `.snapling` file and double-click it. Alternatively, press **Alt + Q** in Snapling and choose **插件 → 导入插件**. Check the ID, version and data access before confirming. Search for the keyword below to run the plugin. If your browser displays the file as text, use **Save link as** and keep the `.snapling` extension.
+[![Snapling catalog with local, model and LAN tools](previews/catalog-en.png)](https://jeffguo7.github.io/Snapling-Plugins/?lang=en-US)
 
-| Plugin and guide | Keyword | Behavior | File |
+## Install
+
+1. Open a plugin’s details. Check the example, requested capability and minimum version. The catalog checks the download against its listed size, SHA-256, ID and version.
+2. Double-click the downloaded file on Windows. With Snapling 0.9.0+, open Plugins from **Alt + Q**, then drag files in or use **Ctrl + I** to select several.
+3. Review and confirm. Type a keyword and press Enter. Press **Ctrl + D** in Plugins to pin a favorite.
+
+Multilingual labels and LAN transfer require Snapling 0.9.0+ on Windows. On 0.8.0 use **Download for 0.8.0** in the details of a text plugin. The [11 compatible files](legacy/) keep their actions and IDs, with default names and classic icons. Install one variant per ID.
+
+## Official collection
+
+| Details and download | Search | Runs via | Repository |
 | --- | --- | --- | --- |
-| [LAN transfer](plugins/official/studio.lan-transfer/) | `lan` | Start sharing in a native Windows window and scan the QR code on another device | [Download](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/studio.lan-transfer.snapling) |
-| [Pretty-print JSON](plugins/official/example.json/) | `json` | Format JSON locally | [Download](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/example.json.snapling) |
-| [Title to slug](plugins/official/example.slug/) | `slug` | Lowercase titles and join words locally | [Download](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/example.slug.snapling) |
-| [Product title](plugins/official/shopdesk.new-product-title/) | `xinpin` | Format product titles locally | [Download](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/shopdesk.new-product-title.snapling) |
-| [Polish Chinese text](plugins/official/example.polish/) | `rs` | Send text to your configured online model after confirmation each time. Charges may apply. | [Download](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/example.polish.snapling) |
+| [LAN transfer](https://jeffguo7.github.io/Snapling-Plugins/?lang=en-US#id=studio.lan-transfer) | `lan` | LAN | [Files](plugins/official/studio.lan-transfer/) |
+| [Format JSON](https://jeffguo7.github.io/Snapling-Plugins/?lang=en-US#id=example.json) | `json` | Local | [Files](plugins/official/example.json/) |
+| [Minify JSON](https://jeffguo7.github.io/Snapling-Plugins/?lang=en-US#id=studio.json-minify) | `minify` | Local | [Files](plugins/official/studio.json-minify/) |
+| [Character count](https://jeffguo7.github.io/Snapling-Plugins/?lang=en-US#id=studio.character-count) | `count` | Local | [Files](plugins/official/studio.character-count/) |
+| [Clean up spacing](https://jeffguo7.github.io/Snapling-Plugins/?lang=en-US#id=studio.tidy-space) | `squeeze` | Local | [Files](plugins/official/studio.tidy-space/) |
+| [Title to slug](https://jeffguo7.github.io/Snapling-Plugins/?lang=en-US#id=example.slug) | `slug` | Local | [Files](plugins/official/example.slug/) |
+| [URL encode](https://jeffguo7.github.io/Snapling-Plugins/?lang=en-US#id=studio.url-encode) | `encode` | Local | [Files](plugins/official/studio.url-encode/) |
+| [URL decode](https://jeffguo7.github.io/Snapling-Plugins/?lang=en-US#id=studio.url-decode) | `decode` | Local | [Files](plugins/official/studio.url-decode/) |
+| [New product label](https://jeffguo7.github.io/Snapling-Plugins/?lang=en-US#id=shopdesk.new-product-title) | `xinpin` | Local | [Files](plugins/official/shopdesk.new-product-title/) |
+| [Key points](https://jeffguo7.github.io/Snapling-Plugins/?lang=en-US#id=studio.summary) | `summary` | Model | [Files](plugins/official/studio.summary/) |
+| [Proofread text](https://jeffguo7.github.io/Snapling-Plugins/?lang=en-US#id=studio.proofread) | `proofread` | Model | [Files](plugins/official/studio.proofread/) |
+| [Polish Chinese](https://jeffguo7.github.io/Snapling-Plugins/?lang=en-US#id=example.polish) | `polish` | Model | [Files](plugins/official/example.polish/) |
 
-**Compatibility**　Snapling 0.8.0 for Windows supports the four text plugins. LAN transfer requires a Windows build with the `lan-transfer` capability, which the public 0.8.0 release lacks. See the [catalog](catalog.json) for versions, sources, host requirements and SHA-256 checksums.
+- Local tools process text without a key. JSON formatting can change key order and number representation. Character count uses Unicode code points.
+- Model tools ask for confirmation each time. The configured provider receives your input and the displayed prompt. Charges may apply.
+- LAN transfer starts only when you choose to share. Anyone on the subnet with the link can upload and download over unencrypted HTTP. Use a trusted network. Save incoming files before ending the session.
 
-## LAN transfer
+## Share a plugin
 
-Search for `lan` on the PC and choose **开始共享**. Connect another device to the same trusted network and scan the QR code or open the link in a browser. Guests need no app. Anyone on the same subnet with the link can upload and download files over unencrypted HTTP. Save the files you need before ending the session.
+Give your agent the entire [authoring skill](skills/snapling-plugin/) and an input/output example, or edit a [sample manifest](skills/snapling-plugin/assets/). The limit is 32 KiB. Keep scripts, credentials and private data out of the file.
 
-<p align="center"><img src="previews/lan-transfer.png" width="440" alt="Example Snapling LAN transfer window"></p>
+Use **Submit** in the catalog for a local preview, then [send a reviewed draft](https://github.com/JeffGuo7/Snapling-Plugins/issues/new?template=submit.yml). You can also [prepare a pull request](CONTRIBUTING.md#contribute-a-plugin) with the offline CLI or [recommend the original URL](https://github.com/JeffGuo7/Snapling-Plugins/issues/new?template=recommend.yml) if permission is unclear.
 
-This screenshot is an example. Scan the code generated on your own PC.
-
-## Build and contribute
-
-Give your agent the entire [skills/snapling-plugin](skills/snapling-plugin) directory, including [SKILL.md](skills/snapling-plugin/SKILL.md), the validator and examples. Try this request
-
-> Use $snapling-plugin to make an offline ticket title tool. Collapse whitespace, uppercase the text and prepend [QA] followed by a space. Return a tested .snapling file.
-
-Read the [contribution guide](CONTRIBUTING.md) to submit a plugin you own or have permission to distribute. You can also [suggest an existing plugin](https://github.com/JeffGuo7/Snapling-Plugins/issues/new?template=recommend.yml) by sharing its original URL.
-
-The project's own materials use the [MIT license](LICENSE). Third-party plugins retain their original licenses and attribution.
+[Catalog JSON](catalog.json) · [Releases](https://github.com/JeffGuo7/Snapling-Plugins/releases) · [MIT](LICENSE). Community plugins retain their own license and credit.

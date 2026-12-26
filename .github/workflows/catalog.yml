@@ -12,7 +12,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -20,8 +20,28 @@ jobs:
           fetch-depth: 2
       - name: Validate manifests, examples, provenance and checksums
         run: python3 -I scripts/catalog.py
+      - name: Test community submissions in an isolated checkout
+        run: python3 -I scripts/test_catalog.py
+      - name: Test multilingual catalog, paging and downloads
+        run: |
+          node --check site/catalog.mjs
+          node --test scripts/site.test.mjs
       - name: Require version bumps for changed plugins
         if: github.event_name == 'pull_request'
         run: |
           git show HEAD^1:catalog.json > "$RUNNER_TEMP/base.json"
           python3 -I scripts/catalog.py --base "$RUNNER_TEMP/base.json"
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the catalog in Chromium on a loopback server
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browser"
+          "$RUNNER_TEMP/browser/bin/python" -m pip install playwright==1.55.0
+          "$RUNNER_TEMP/browser/bin/python" -m playwright install chromium --only-shell
+          "$RUNNER_TEMP/browser/bin/python" -I scripts/browser_test.py

@@ -1,0 +1,87 @@
+// Pure catalog operations shared by the UI and node --test.
+export const modes = ['all', 'steps', 'prompt', 'lan-transfer']
+export const groups = ['all', 'official', 'community']
+export const pageSize = 6
+const picks = ['studio.lan-transfer', 'example.json', 'example.polish', 'studio.character-count',
+  'example.slug', 'studio.summary', 'studio.url-encode', 'studio.url-decode', 'studio.tidy-space',
+  'studio.proofread', 'studio.json-minify', 'shopdesk.new-product-title']
+
+export function display(item, lang) {
+  return item.locales?.[lang] || item
+}
+
+export function filename(id) {
+  return /^[a-z0-9]+(?:-+[a-z0-9]+)*(?:\.[a-z0-9]+(?:-+[a-z0-9]+)*)+$/.test(id)
+    ? id + '.snapling' : ''
+}
+
+const fold = value => value.normalize('NFKC').toLowerCase().trim()
+
+export function index(plugins) {
+  const seen = new Set()
+  return plugins.map(item => {
+    const {id, mode, group, icon, sha256, bytes, file} = item
+    if (typeof id !== 'string' || !filename(id) || id.length > 64 || seen.has(id) ||
+        !modes.slice(1).includes(mode) || !groups.slice(1).includes(group) ||
+        !/^[a-z-]+$/.test(icon) || !/^[a-f0-9]{64}$/.test(sha256) ||
+        !Number.isInteger(bytes) || bytes <= 0 || bytes > 32768 ||
+        file !== ['plugins', group, id, filename(id)].join('/')) {
+      throw Error('Invalid catalog entry')
+    }
+    if (item.legacy !== undefined) {
+      const old = item.legacy
+      if (group !== 'official' || mode === 'lan-transfer' || !old ||
+          old.file !== 'legacy/' + id + '-0.8.snapling' ||
+          !Number.isInteger(old.bytes) || old.bytes <= 0 || old.bytes > 32768 ||
+          !/^[a-f0-9]{64}$/.test(old.sha256)) throw Error('Invalid compatibility file')
+    }
+    seen.add(id)
+    const labels = [item, ...Object.values(item.locales || {})]
+    const words = [id, item.author, ...item.aliases, ...labels.flatMap(v => [v.name, v.description])]
+    return {...item, searchText: fold(words.join(' ')), order: picks.includes(id) ? picks.indexOf(id) : picks.length}
+  }).sort((a, b) => a.order - b.order || a.id.localeCompare(b.id))
+}
+
+export function select(items, {query = '', group, mode, page}) {
+  const terms = fold(query).split(/\s+/).filter(Boolean)
+  const matching = items.filter(item => (!group || group === 'all' || item.group === group)
+    && terms.every(term => item.searchText.includes(term)))
+  const counts = modes.map(key => key === 'all' ? matching.length : matching.filter(p => p.mode === key).length)
+  const selected = matching.filter(p => !mode || mode === 'all' || p.mode === mode)
+  const pages = Math.max(1, Math.ceil(selected.length / pageSize))
+  const current = Math.min(pages, Math.max(1, Number.isSafeInteger(page) ? page : 1))
+  const start = (current - 1) * pageSize
+  return {counts, current, pages, total: selected.length, rows: selected.slice(start, start + pageSize)}
+}
+
+export async function verify(item, bytes) {
+  if (item.bytes !== bytes.byteLength || bytes.byteLength > 32768) throw Error('Size mismatch')
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('')
+  if (item.sha256 !== hash) throw Error('Hash mismatch')
+  const text = new TextDecoder('utf-8', {fatal: true}).decode(bytes)
+  const data = JSON.parse(text)
+  if (data.id !== item.id || data.version !== item.version || data.schema !== 1) throw Error('Manifest mismatch')
+  return {bytes, text, data}
+}
+
+// Preview only. Keep the original bytes as text so duplicate keys cannot be
+// silently replaced when the draft is copied. CI performs full validation.
+export function draft(name, buffer) {
+  if (!/\.snapling$/i.test(name) || !buffer.byteLength || buffer.byteLength > 32768) throw Error('Size')
+  const text = new TextDecoder('utf-8', {fatal: true}).decode(buffer)
+  const data = JSON.parse(text)
+  const allowed = ['schema','id','version','name','description','aliases','icon','steps','prompt','capability','example','locales']
+  if (!data || data.schema !== 1 || typeof data.id !== 'string' || !filename(data.id) || data.id.length > 64 ||
+      typeof data.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(data.version) ||
+      ![data.name, data.description, data.icon].every(value => typeof value === 'string' && value.trim()) ||
+      !Array.isArray(data.aliases) || !data.aliases.every(x => typeof x === 'string') ||
+      Object.keys(data).some(k => !allowed.includes(k)) ||
+      ['steps', 'prompt', 'capability'].filter(k => Object.hasOwn(data, k)).length !== 1 ||
+      'capability' in data && data.capability !== 'lan-transfer' ||
+      'steps' in data && (!Array.isArray(data.steps) || !data.example) ||
+      'prompt' in data && typeof data.prompt !== 'string' ||
+      /[\u061c\u200b-\u200f\u2028-\u202e\u2066-\u2069\ufeff]/u.test(text)) throw Error('Invalid draft')
+  const fence = String.fromCharCode(96).repeat(1 + Math.max(2, ...(text.match(/\x60+/g) || []).map(s => s.length)))
+  return {id: data.id, text: [data.id + ' v' + data.version, '', fence + 'json', text.trim(), fence].join('\n')}
+}

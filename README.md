@@ -1,37 +1,48 @@
-# 轻划插件
+# 轻划插件库
 
-**简体中文** · [English](README.en.md) · [轻划主程序](https://github.com/JeffGuo7/Snapling) · [制作 Skill](skills/snapling-plugin) · [投稿](CONTRIBUTING.md)
+简体中文 · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-从这里挑选单文件插件，或把制作 Skill 交给你的 Agent，做一个自己的工具。
+[打开插件库](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN) · [轻划主程序](https://github.com/JeffGuo7/Snapling) · [制作插件](skills/snapling-plugin/SKILL.md) · [投稿与推荐](CONTRIBUTING.md)
 
-## 下载与安装
+一个工具，一个 `.snapling` 文件。先看样例、运行方式和数据去向，再按需导入。用四种语言搜索名称、描述或作者，按 `/` 聚焦搜索框，按 Page Up、Page Down 翻页。分享详情时不会带上搜索词。
 
-下载所选的 `.snapling` 文件，双击导入。也可以按 **Alt + Q** 打开轻划，点「插件」→「导入插件」。核对名称、ID、版本和数据去向，确认后直接搜索使用。若浏览器显示了文件内容，请右键下载链接，选择「链接另存为」，保留 `.snapling` 后缀。
+[![轻划插件库，按运行方式筛选，支持四语搜索和分页](previews/catalog-zh.png)](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN)
 
-| 插件与说明 | 搜索词 | 运行方式 | 文件 |
+## 安装一个工具
+
+1. 点名称查看详情，下载与轻划版本匹配的文件。网页会核对文件长度、SHA-256、ID 和版本。
+2. 在 Windows 上双击文件。也可以按 **Alt + Q** 打开「插件」，按 **Ctrl + I** 多选，或直接拖入文件。
+3. 核对用途和权限，确认导入。以后在搜索框输入名称或关键词，按回车运行。用 **Ctrl + D** 固定到首页。
+
+多语言名称、批量导入和局域网传文件需要 Windows 版轻划 0.9.0+。使用 0.8.0 时，在文本插件详情底部点「下载 0.8.0 兼容版」。[11 个兼容文件](legacy/)保留相同操作和 ID，使用旧版图标和默认名称。同一工具只安装一份。
+
+## 官方插件
+
+| 详情与下载 | 关键词 | 运行方式 | 仓库 |
 | --- | --- | --- | --- |
-| [局域网传文件](plugins/official/studio.lan-transfer/) | `lan` | Windows 小窗开启共享，另一台设备扫码 | [下载](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/studio.lan-transfer.snapling) |
-| [JSON 美化](plugins/official/example.json/) | `json` | 本机整理缩进 | [下载](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/example.json.snapling) |
-| [标题转短链名](plugins/official/example.slug/) | `slug` | 本机把英文标题转为短链名 | [下载](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/example.slug.snapling) |
-| [新品商品名](plugins/official/shopdesk.new-product-title/) | `xinpin` | 本机统一格式，添加新品前缀 | [下载](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/shopdesk.new-product-title.snapling) |
-| [中文润色](plugins/official/example.polish/) | `rs` | 每次确认后发送给已配置的在线模型，可能计费 | [下载](https://github.com/JeffGuo7/Snapling-Plugins/releases/download/catalog-v1/example.polish.snapling) |
+| [局域网传文件](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=studio.lan-transfer) | `lan` | 局域网 | [说明与源文件](plugins/official/studio.lan-transfer/) |
+| [JSON 美化](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=example.json) | `json` | 本机 | [说明与源文件](plugins/official/example.json/) |
+| [JSON 压缩](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=studio.json-minify) | `minify` | 本机 | [说明与源文件](plugins/official/studio.json-minify/) |
+| [字符统计](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=studio.character-count) | `count` | 本机 | [说明与源文件](plugins/official/studio.character-count/) |
+| [整理空格](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=studio.tidy-space) | `squeeze` | 本机 | [说明与源文件](plugins/official/studio.tidy-space/) |
+| [标题转短链名](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=example.slug) | `slug` | 本机 | [说明与源文件](plugins/official/example.slug/) |
+| [URL 编码](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=studio.url-encode) | `encode` | 本机 | [说明与源文件](plugins/official/studio.url-encode/) |
+| [URL 解码](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=studio.url-decode) | `decode` | 本机 | [说明与源文件](plugins/official/studio.url-decode/) |
+| [新品商品名](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=shopdesk.new-product-title) | `xinpin` | 本机 | [说明与源文件](plugins/official/shopdesk.new-product-title/) |
+| [提炼要点](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=studio.summary) | `summary` | 模型 | [说明与源文件](plugins/official/studio.summary/) |
+| [校对原文](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=studio.proofread) | `proofread` | 模型 | [说明与源文件](plugins/official/studio.proofread/) |
+| [中文润色](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=example.polish) | `polish` | 模型 | [说明与源文件](plugins/official/example.polish/) |
 
-**兼容性**　公开的 Windows 版轻划 0.8.0 可使用四个文本插件。局域网传文件需要主程序支持 `lan-transfer`，0.8.0 不支持该能力。文件版本、来源、兼容性和 SHA-256 见[完整索引](catalog.json)。
+- **本机**　按清单处理输入，无需 API 密钥。JSON 工具可能改变键顺序和数字写法，字符统计按 Unicode 码点计算。
+- **模型**　每次执行前询问，确认后会把输入和指令发送给配置的服务商，可能计费。
+- **局域网**　打开小窗后仍需点「开始共享」。同网段持有链接的人可以通过明文 HTTP 收发文件。仅用于可信网络，结束前另存接收的文件。
 
-## 局域网传文件
+## 制作和发布
 
-在电脑搜 `lan` 打开小窗，点「开始共享」。另一台设备连接同一可信局域网，用浏览器扫码或打开链接即可收发，无需安装轻划。文件以明文 HTTP 传输，持有链接的同网段设备均可上传和下载。请在结束共享前保存需要的文件。
+把 [snapling-plugin](skills/snapling-plugin/) 整个目录交给 Agent，说明输入、期望输出和一个例子。也可以自己编辑 [JSON 示例](skills/snapling-plugin/assets/)。文件上限 32 KiB，不包含可执行脚本或密钥。
 
-<p align="center"><img src="previews/lan-transfer.png" width="440" alt="局域网传文件桌面小窗示例"></p>
+- 在插件库「提交插件」中本地预览，检查后把草稿放进 [GitHub 投稿表单](https://github.com/JeffGuo7/Snapling-Plugins/issues/new?template=submit.yml)。
+- 用[命令行投稿工具](scripts/submit.py)生成目录、说明和索引，再提 Pull Request。详见[贡献指南](CONTRIBUTING.md)。
+- 只有原作者的公开链接时，请[推荐作品](https://github.com/JeffGuo7/Snapling-Plugins/issues/new?template=recommend.yml)。确认来源、格式和授权后再收录。
 
-图片仅作演示，请使用自己小窗里生成的二维码。
-
-## 制作与收录
-
-把 [skills/snapling-plugin](skills/snapling-plugin) 整个目录交给 Agent，或直接让它阅读 [SKILL.md](skills/snapling-plugin/SKILL.md)。例如，你可以这样说
-
-> 用 $snapling-plugin 做一个「工单标题」插件，把多余空格合并、英文转为大写，再加上 [QA] 和一个空格。只在本机运行。请给我可导入的文件和测试结果。
-
-自制或获授权的作品可以提交到[社区插件目录](plugins/community/)。只有原始链接时可以先[推荐插件](https://github.com/JeffGuo7/Snapling-Plugins/issues/new?template=recommend.yml)。详见[贡献指南](CONTRIBUTING.md)。
-
-仓库自有内容使用 [MIT 许可](LICENSE)。第三方插件保留各自署名、来源和许可证。
+[机器可读目录](catalog.json) · [发布文件](https://github.com/JeffGuo7/Snapling-Plugins/releases) · [MIT 许可](LICENSE)。社区插件保留各自的作者、来源与许可。

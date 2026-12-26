@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "studio.json-minify",
+  "version": "1.0.1",
+  "name": "JSON 压缩",
+  "description": "将有效 JSON 排序，去掉多余空白并输出为一行",
+  "aliases": [
+    "minify",
+    "jsonmin",
+    "压缩",
+    "紧凑"
+  ],
+  "icon": "minify",
+  "steps": [
+    "json_minify"
+  ],
+  "example": {
+    "input": "{ \"b\": [1, 2], \"a\": true }",
+    "output": "{\"a\":true,\"b\":[1,2]}"
+  },
+  "locales": {
+    "en-US": {
+      "name": "Minify JSON",
+      "description": "Sort keys and compact valid JSON into a single line."
+    },
+    "ja-JP": {
+      "name": "JSON 圧縮",
+      "description": "キーを並べ替え、余分な空白を除いて 1 行にまとめます。"
+    },
+    "ko-KR": {
+      "name": "JSON 압축",
+      "description": "키를 정렬하고 불필요한 공백을 제거해 한 줄로 만듭니다."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "studio.url-decode",
+  "version": "1.0.1",
+  "name": "URL 解码",
+  "description": "还原百分号编码文本，保留加号",
+  "aliases": [
+    "decode",
+    "urldecode",
+    "解码",
+    "링크디코딩"
+  ],
+  "icon": "decode",
+  "steps": [
+    "url_decode"
+  ],
+  "example": {
+    "input": "%E6%B5%B7%E8%BE%B9%20%2B%20caf%C3%A9",
+    "output": "海边 + café"
+  },
+  "locales": {
+    "en-US": {
+      "name": "URL decode",
+      "description": "Decode percent-encoded UTF-8 text and keep plus signs intact."
+    },
+    "ja-JP": {
+      "name": "URL デコード",
+      "description": "パーセント表記の文字列を復元し、プラス記号はそのまま残します。"
+    },
+    "ko-KR": {
+      "name": "URL 디코딩",
+      "description": "퍼센트로 인코딩된 문자열을 복원하고 더하기 기호는 유지합니다."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "studio.character-count",
+  "version": "1.0.1",
+  "name": "字符统计",
+  "description": "按 Unicode 码点计数，包含空格和标点",
+  "aliases": [
+    "count",
+    "chars",
+    "字符数",
+    "字数",
+    "文字数",
+    "글자수"
+  ],
+  "icon": "counter",
+  "steps": [
+    "count"
+  ],
+  "example": {
+    "input": "轻划 A!",
+    "output": "5"
+  },
+  "locales": {
+    "en-US": {
+      "name": "Character count",
+      "description": "Count Unicode code points, including spaces and punctuation."
+    },
+    "ja-JP": {
+      "name": "文字数カウント",
+      "description": "空白や句読点を含む文字数を Unicode コードポイント単位で数えます。"
+    },
+    "ko-KR": {
+      "name": "글자 수 세기",
+      "description": "공백과 문장 부호를 포함한 유니코드 코드 포인트 수를 셉니다."
+    }
+  }
+}

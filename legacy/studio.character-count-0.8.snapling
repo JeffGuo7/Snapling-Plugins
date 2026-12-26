@@ -1,0 +1,1 @@
+{"schema":1,"id":"studio.character-count","version":"1.0.1","name":"字符统计","description":"按 Unicode 码点计数，包含空格和标点","aliases":["count","chars","字符数","字数","文字数","글자수"],"icon":"text","steps":["count"],"example":{"input":"轻划 A!","output":"5"}}

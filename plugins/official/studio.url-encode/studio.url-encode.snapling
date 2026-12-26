@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "studio.url-encode",
+  "version": "1.0.1",
+  "name": "URL 编码",
+  "description": "将查询参数转为 UTF-8 百分号编码，空格转为 %20",
+  "aliases": [
+    "encode",
+    "urlencode",
+    "编码",
+    "링크인코딩"
+  ],
+  "icon": "encode",
+  "steps": [
+    "url_encode"
+  ],
+  "example": {
+    "input": "海边 + café",
+    "output": "%E6%B5%B7%E8%BE%B9%20%2B%20caf%C3%A9"
+  },
+  "locales": {
+    "en-US": {
+      "name": "URL encode",
+      "description": "Percent-encode UTF-8 text for a URL component. Spaces become %20."
+    },
+    "ja-JP": {
+      "name": "URL エンコード",
+      "description": "URL のパラメーターを UTF-8 で符号化し、空白を %20 に変換します。"
+    },
+    "ko-KR": {
+      "name": "URL 인코딩",
+      "description": "URL 매개변수를 UTF-8로 인코딩하고 공백은 %20으로 바꿉니다."
+    }
+  }
+}

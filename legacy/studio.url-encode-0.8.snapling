@@ -1,0 +1,1 @@
+{"schema":1,"id":"studio.url-encode","version":"1.0.1","name":"URL 编码","description":"将查询参数转为 UTF-8 百分号编码，空格转为 %20","aliases":["encode","urlencode","编码","링크인코딩"],"icon":"link","steps":["url_encode"],"example":{"input":"海边 + café","output":"%E6%B5%B7%E8%BE%B9%20%2B%20caf%C3%A9"}}
