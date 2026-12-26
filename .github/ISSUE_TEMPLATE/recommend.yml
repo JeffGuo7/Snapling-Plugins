@@ -1,0 +1,29 @@
+name: 推荐社区插件 · Recommend a plugin
+description: 提交原始链接，供维护者核实轻划兼容性和授权
+title: "[推荐] "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 插件名称 / Plugin name
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 作者或项目原始链接 / Original source
+      description: 请提供公开链接，勿上传无再分发授权的插件包。
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: 用途和使用示例 / Use case
+      description: 说明原平台、操作和预期结果。请勿附带个人信息、真实共享链接或密钥。
+    validations:
+      required: true
+  - type: textarea
+    id: license
+    attributes:
+      label: 作者与许可 / Author and license
+      description: 如有可核实的许可或再分发授权，请提供公开链接。未知可留空。

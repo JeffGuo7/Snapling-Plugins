@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "plugins": [
+    {
+      "id": "example.json",
+      "version": "1.0.0",
+      "name": "JSON 美化",
+      "description": "把一行 JSON 整理成带缩进的文本",
+      "aliases": [
+        "json",
+        "格式化",
+        "json format"
+      ],
+      "icon": "code",
+      "group": "official",
+      "mode": "steps",
+      "host": "windows-0.8.0+",
+      "author": "JeffGuo7",
+      "source": "https://github.com/JeffGuo7/Snapling-Plugins",
+      "license": "MIT",
+      "file": "plugins/official/example.json/example.json.snapling",
+      "sha256": "64cbe0866a9611ee09c0627d0cef93a7e4eb7d2ddb7895863570cb353acd95a9"
+    },
+    {
+      "id": "example.polish",
+      "version": "1.0.0",
+      "name": "中文润色",
+      "description": "保留原意、数字和人名，改写为清晰自然的中文",
+      "aliases": [
+        "润色",
+        "polish",
+        "runse",
+        "rs"
+      ],
+      "icon": "spark",
+      "group": "official",
+      "mode": "prompt",
+      "host": "windows-0.8.0+",
+      "author": "JeffGuo7",
+      "source": "https://github.com/JeffGuo7/Snapling-Plugins",
+      "license": "MIT",
+      "file": "plugins/official/example.polish/example.polish.snapling",
+      "sha256": "6c638391b5d42eb9c324d585c9f30a33fbeae573ea7c632ee7ef36df7d5c8570"
+    },
+    {
+      "id": "example.slug",
+      "version": "1.0.0",
+      "name": "标题转短链名",
+      "description": "把空白合成短横线，英文字母转小写",
+      "aliases": [
+        "slug",
+        "短链名",
+        "标题转换"
+      ],
+      "icon": "link",
+      "group": "official",
+      "mode": "steps",
+      "host": "windows-0.8.0+",
+      "author": "JeffGuo7",
+      "source": "https://github.com/JeffGuo7/Snapling-Plugins",
+      "license": "MIT",
+      "file": "plugins/official/example.slug/example.slug.snapling",
+      "sha256": "7642e7fd885ae33b6ec54c97ef9da1b3dd6b8a226d2fea5265d0ce11f342df37"
+    },
+    {
+      "id": "shopdesk.new-product-title",
+      "version": "1.0.0",
+      "name": "新品商品名",
+      "description": "合并多余空白，将英文转为大写，再加上【新品】和一个空格",
+      "aliases": [
+        "新品",
+        "新品标题",
+        "xinpin",
+        "new-product"
+      ],
+      "icon": "package",
+      "group": "official",
+      "mode": "steps",
+      "host": "windows-0.8.0+",
+      "author": "JeffGuo7",
+      "source": "https://github.com/JeffGuo7/Snapling-Plugins",
+      "license": "MIT",
+      "file": "plugins/official/shopdesk.new-product-title/shopdesk.new-product-title.snapling",
+      "sha256": "553eee1b586d940768601228e0cb09186c535be655f501462f2126d4c54208dc"
+    },
+    {
+      "id": "studio.lan-transfer",
+      "version": "1.0.0",
+      "name": "局域网传文件",
+      "description": "同一局域网扫码或打开链接，手机和电脑互传文件",
+      "aliases": [
+        "lan",
+        "传文件",
+        "局域网",
+        "局域网快传",
+        "文件传输",
+        "文件互传",
+        "快传",
+        "chuanwenjian",
+        "jyw",
+        "transfer"
+      ],
+      "icon": "transfer",
+      "group": "official",
+      "mode": "lan-transfer",
+      "host": "windows-lan-transfer",
+      "author": "JeffGuo7",
+      "source": "https://github.com/JeffGuo7/Snapling-Plugins",
+      "license": "MIT",
+      "file": "plugins/official/studio.lan-transfer/studio.lan-transfer.snapling",
+      "sha256": "f30c3bdca612811429a66f1f85a134132381ccf99f110110871c4b452e5f5d69"
+    }
+  ]
+}
