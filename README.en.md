@@ -1,14 +1,14 @@
-# Snapling plugins
+<p align="center"><img src="site/icons/swift.svg" width="72" alt="Snapling"></p>
+<h1 align="center">Snapling Plugins</h1>
+<p align="center"><a href="README.md">简体中文</a> · <strong>English</strong> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
+<p align="center">Each tool is one <code>.snapling</code> file. Try local tools in your browser, then install the ones you need.</p>
+<p align="center"><strong><a href="https://plugins.snapling.net/?lang=en-US">Browse plugins</a></strong> · <a href="https://snapling.net/en/">Website</a> · <a href="https://github.com/JeffGuo7/Snapling">App source</a> · <a href="skills/snapling-plugin/SKILL.md">Authoring skill</a> · <a href="CONTRIBUTING.md#contribute-a-plugin">Contribute</a> · <a href="https://snapling.net/en/#contact">Contact</a></p>
 
-[简体中文](README.md) · English · [日本語](README.ja.md) · [한국어](README.ko.md)
+[![Snapling catalog with search, filters, local previews and downloads](previews/catalog-en.png)](https://plugins.snapling.net/?lang=en-US)
 
-[Browse plugins](https://plugins.snapling.net/?lang=en-US) · [Snapling website](https://snapling.net/en/) · [App source](https://github.com/JeffGuo7/Snapling) · [Authoring skill](skills/snapling-plugin/) · [Contribute](CONTRIBUTING.md#contribute-a-plugin)
+## Install a plugin
 
-Each tool is a single `.snapling` file. Search by name, description, alias or author across all four languages. Use `/` to focus search, then Page Up and Page Down to browse. A shared detail link omits your search.
-
-[![Snapling catalog with local, model and LAN tools](previews/catalog-en.png)](https://plugins.snapling.net/?lang=en-US)
-
-## Install
+Press <kbd>/</kbd> to search by name, description, alias or author in any of the four languages. Use <kbd>Page Up</kbd> and <kbd>Page Down</kbd> to browse. Shared plugin links omit your search.
 
 1. Open a plugin’s details. Check the example, requested capability and minimum version. The catalog checks the download against its listed size, SHA-256, ID and version.
 2. Double-click the downloaded file on Windows. With Snapling 0.9.0+, open Plugins from **Alt + Q**, then drag files in or use **Ctrl + I** to select several.
@@ -46,3 +46,10 @@ Give your agent the entire [authoring skill](skills/snapling-plugin/) and an inp
 Use **Submit** in the catalog for a local preview, then [send a reviewed draft](https://github.com/JeffGuo7/Snapling-Plugins/issues/new?template=submit.yml). You can also [prepare a pull request](CONTRIBUTING.md#contribute-a-plugin) with the offline CLI or [recommend the original URL](https://github.com/JeffGuo7/Snapling-Plugins/issues/new?template=recommend.yml) if permission is unclear.
 
 [Catalog JSON](catalog.json) · [Releases](https://github.com/JeffGuo7/Snapling-Plugins/releases) · [MIT](LICENSE). Community plugins retain their own license and credit.
+
+## Contact and feedback
+
+- **<a href="mailto:guojeff7@gmail.com">guojeff7@gmail.com</a>**  For questions, collaboration or private feedback, email me directly.
+- **[Report a plugin issue](https://github.com/JeffGuo7/Snapling-Plugins/issues/new)**  Include the plugin name, Snapling version and steps to reproduce the issue.
+
+GitHub issues are public. Remove API keys and personal details from text and screenshots before posting.

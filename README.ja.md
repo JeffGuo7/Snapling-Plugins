@@ -1,8 +1,14 @@
-# Snapling プラグイン
+<p align="center"><img src="site/icons/swift.svg" width="72" alt="Snapling"></p>
+<h1 align="center">Snapling プラグイン</h1>
+<p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <strong>日本語</strong> · <a href="README.ko.md">한국어</a></p>
+<p align="center">ローカルツールをブラウザーで試して、使いたいものだけ <code>.snapling</code> ファイルで追加できます。</p>
+<p align="center"><strong><a href="https://plugins.snapling.net/?lang=ja-JP">プラグインを探す</a></strong> · <a href="https://snapling.net/ja/">公式サイト</a> · <a href="https://github.com/JeffGuo7/Snapling">本体のソースコード</a> · <a href="skills/snapling-plugin/SKILL.md">作成用スキル</a> · <a href="CONTRIBUTING.md">投稿方法</a> · <a href="https://snapling.net/ja/#contact">お問い合わせ</a></p>
 
-[简体中文](README.md) · [English](README.en.md) · 日本語 · [한국어](README.ko.md)
+[![プラグイン一覧の検索、絞り込み、プレビューとダウンロード](previews/catalog-ja.png)](https://plugins.snapling.net/?lang=ja-JP)
 
-[プラグイン一覧](https://plugins.snapling.net/?lang=ja-JP) · [公式サイト](https://snapling.net/ja/) · [本体のソースコード](https://github.com/JeffGuo7/Snapling) · [作成用スキル](skills/snapling-plugin/) · [投稿方法](CONTRIBUTING.md)
+## インストール
+
+<kbd>/</kbd> キーで検索欄に移動します。名前、説明、別名、作者を 4 言語で検索でき、<kbd>Page Up</kbd> と <kbd>Page Down</kbd> でページを切り替えられます。共有リンクに検索語は含まれません。
 
 1. 一覧でプラグイン名をクリックし、処理内容とデータの送信先を確認します。ダウンロード時にサイズと SHA-256 を照合します。
 2. Windows で `.snapling` ファイルをダブルクリックし、内容を確認して追加します。0.9.0 以降ではプラグイン画面にドラッグするか、Ctrl + I で複数のファイルを選択できます。
@@ -12,23 +18,38 @@
 
 [Windows 版 Snapling 0.9.1](https://snapling.net/ja/#start) は標準一覧の 12 種類すべてに対応し、表示言語の切り替え、一括インポート、LAN 転送が利用できます。0.8 をお使いの方は [旧版対応一覧](https://plugins.snapling.net/?lang=ja-JP#v=0.8) から 11 種類のテキストツールをダウンロードできます。同じプラグインはどちらか一方だけをインストールしてください。
 
+## 公式プラグイン
+
 | 詳細とダウンロード | 検索語 | 処理 | ソース |
 | --- | --- | --- | --- |
-| [LAN ファイル転送](https://plugins.snapling.net/?lang=ja-JP#id=studio.lan-transfer) | `lan` | LAN | [Files](plugins/official/studio.lan-transfer/) |
-| [JSON 整形](https://plugins.snapling.net/?lang=ja-JP#id=example.json) | `json` | Local | [Files](plugins/official/example.json/) |
-| [JSON 圧縮](https://plugins.snapling.net/?lang=ja-JP#id=studio.json-minify) | `minify` | Local | [Files](plugins/official/studio.json-minify/) |
-| [文字数カウント](https://plugins.snapling.net/?lang=ja-JP#id=studio.character-count) | `count` | Local | [Files](plugins/official/studio.character-count/) |
-| [空白を整理](https://plugins.snapling.net/?lang=ja-JP#id=studio.tidy-space) | `squeeze` | Local | [Files](plugins/official/studio.tidy-space/) |
-| [スラッグ作成](https://plugins.snapling.net/?lang=ja-JP#id=example.slug) | `slug` | Local | [Files](plugins/official/example.slug/) |
-| [URL エンコード](https://plugins.snapling.net/?lang=ja-JP#id=studio.url-encode) | `encode` | Local | [Files](plugins/official/studio.url-encode/) |
-| [URL デコード](https://plugins.snapling.net/?lang=ja-JP#id=studio.url-decode) | `decode` | Local | [Files](plugins/official/studio.url-decode/) |
-| [新商品ラベル](https://plugins.snapling.net/?lang=ja-JP#id=shopdesk.new-product-title) | `xinpin` | Local | [Files](plugins/official/shopdesk.new-product-title/) |
-| [要点を抽出](https://plugins.snapling.net/?lang=ja-JP#id=studio.summary) | `summary` | Model | [Files](plugins/official/studio.summary/) |
-| [原文を校正](https://plugins.snapling.net/?lang=ja-JP#id=studio.proofread) | `proofread` | Model | [Files](plugins/official/studio.proofread/) |
-| [中国語の推敲](https://plugins.snapling.net/?lang=ja-JP#id=example.polish) | `polish` | Model | [Files](plugins/official/example.polish/) |
+| [LAN ファイル転送](https://plugins.snapling.net/?lang=ja-JP#id=studio.lan-transfer) | `lan` | LAN | [ファイル](plugins/official/studio.lan-transfer/) |
+| [JSON 整形](https://plugins.snapling.net/?lang=ja-JP#id=example.json) | `json` | ローカル | [ファイル](plugins/official/example.json/) |
+| [JSON 圧縮](https://plugins.snapling.net/?lang=ja-JP#id=studio.json-minify) | `minify` | ローカル | [ファイル](plugins/official/studio.json-minify/) |
+| [文字数カウント](https://plugins.snapling.net/?lang=ja-JP#id=studio.character-count) | `count` | ローカル | [ファイル](plugins/official/studio.character-count/) |
+| [空白を整理](https://plugins.snapling.net/?lang=ja-JP#id=studio.tidy-space) | `squeeze` | ローカル | [ファイル](plugins/official/studio.tidy-space/) |
+| [スラッグ作成](https://plugins.snapling.net/?lang=ja-JP#id=example.slug) | `slug` | ローカル | [ファイル](plugins/official/example.slug/) |
+| [URL エンコード](https://plugins.snapling.net/?lang=ja-JP#id=studio.url-encode) | `encode` | ローカル | [ファイル](plugins/official/studio.url-encode/) |
+| [URL デコード](https://plugins.snapling.net/?lang=ja-JP#id=studio.url-decode) | `decode` | ローカル | [ファイル](plugins/official/studio.url-decode/) |
+| [新商品ラベル](https://plugins.snapling.net/?lang=ja-JP#id=shopdesk.new-product-title) | `xinpin` | ローカル | [ファイル](plugins/official/shopdesk.new-product-title/) |
+| [要点を抽出](https://plugins.snapling.net/?lang=ja-JP#id=studio.summary) | `summary` | AI モデル | [ファイル](plugins/official/studio.summary/) |
+| [原文を校正](https://plugins.snapling.net/?lang=ja-JP#id=studio.proofread) | `proofread` | AI モデル | [ファイル](plugins/official/studio.proofread/) |
+| [中国語の推敲](https://plugins.snapling.net/?lang=ja-JP#id=example.polish) | `polish` | AI モデル | [ファイル](plugins/official/example.polish/) |
 
-**Local** は端末内で処理します。**Model** は毎回確認後、設定したサービスに入力と指示を送ります。料金が発生する場合があります。**LAN** は共有開始後、同一サブネットでリンクを知る人がファイルを送受信できます。暗号化されない HTTP のため、信頼できるネットワークでのみご利用ください。共有終了前に必要なファイルを保存してください。
+**ローカル** は端末内で処理します。**AI モデル** は毎回確認後、設定したサービスに入力と指示を送ります。料金が発生する場合があります。**LAN** は共有開始後、同一サブネットでリンクを知る人がファイルを送受信できます。暗号化されない HTTP のため、信頼できるネットワークでのみご利用ください。共有終了前に必要なファイルを保存してください。
+
+## 作成と投稿
+
+[投稿ガイド](CONTRIBUTING.md) · [コマンドラインツール](scripts/submit.py)
+
+[作成用スキル](skills/snapling-plugin/)をフォルダーごと AI エージェントに渡し、入力と出力の例を伝えてください。[サンプル](skills/snapling-plugin/assets/)を直接編集することもできます。ファイルは 32 KiB 以内で、スクリプトや API キーは含めないでください。
 
 投稿画面ではファイルを端末内でプレビューします。内容を確認してから[公開フォーム](https://github.com/JeffGuo7/Snapling-Plugins/issues/new?template=submit.yml)に貼り付けてください。再配布の許可が不明な場合は[原作者のリンク](https://github.com/JeffGuo7/Snapling-Plugins/issues/new?template=recommend.yml)のみご紹介ください。
 
-[MIT](LICENSE) · コミュニティ作品には各作者のライセンスが適用されます。
+[カタログ JSON](catalog.json) · [リリース](https://github.com/JeffGuo7/Snapling-Plugins/releases) · [MIT](LICENSE) · コミュニティ作品には各作者のライセンスが適用されます。
+
+## お問い合わせとフィードバック
+
+- **<a href="mailto:guojeff7@gmail.com">guojeff7@gmail.com</a>**　ご質問や共同開発のご相談、公開を控えたい内容はメールでお送りください。
+- **[プラグインの不具合を報告](https://github.com/JeffGuo7/Snapling-Plugins/issues/new)**　プラグイン名、Snapling のバージョン、再現手順をお知らせください。
+
+GitHub の投稿は公開されます。本文やスクリーンショットから API キーや個人情報を削除してください。

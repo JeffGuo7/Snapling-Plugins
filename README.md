@@ -1,14 +1,14 @@
-# 轻划插件库
+<p align="center"><img src="site/icons/swift.svg" width="72" alt="Snapling"></p>
+<h1 align="center">轻划插件库</h1>
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
+<p align="center">一个工具，一个 <code>.snapling</code> 文件。先在浏览器里试用本机工具，再选需要的装进轻划。</p>
+<p align="center"><strong><a href="https://plugins.snapling.net/?lang=zh-CN">打开插件库</a></strong> · <a href="https://snapling.net/zh/">轻划官网</a> · <a href="https://github.com/JeffGuo7/Snapling">主程序源码</a> · <a href="skills/snapling-plugin/SKILL.md">制作插件</a> · <a href="CONTRIBUTING.md">投稿与推荐</a> · <a href="https://snapling.net/zh/#contact">联系作者</a></p>
 
-简体中文 · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
-
-[打开插件库](https://plugins.snapling.net/?lang=zh-CN) · [轻划官网](https://snapling.net/zh/) · [主程序源码](https://github.com/JeffGuo7/Snapling) · [制作插件](skills/snapling-plugin/SKILL.md) · [投稿与推荐](CONTRIBUTING.md)
-
-一个工具，一个 `.snapling` 文件。先看样例、运行方式和数据去向，再按需导入。用四种语言搜索名称、描述或作者，按 `/` 聚焦搜索框，按 Page Up、Page Down 翻页。分享详情时不会带上搜索词。
-
-[![轻划插件库，按运行方式筛选，支持四语搜索和分页](previews/catalog-zh.png)](https://plugins.snapling.net/?lang=zh-CN)
+[![轻划插件库，按名称搜索，按运行方式筛选，查看示例和下载插件](previews/catalog-zh.png)](https://plugins.snapling.net/?lang=zh-CN)
 
 ## 安装一个工具
+
+按 <kbd>/</kbd> 聚焦搜索框，可用中、英、日、韩四种语言搜索名称、描述、别名或作者。用 <kbd>Page Up</kbd> 和 <kbd>Page Down</kbd> 翻页。分享插件详情时，链接不会带上搜索词。
 
 1. 点名称查看详情，下载与轻划版本匹配的文件。网页会核对文件长度、SHA-256、ID 和版本。
 2. 在 Windows 上双击文件。也可以按 **Alt + Q** 打开「插件」，按 **Ctrl + I** 多选，或直接拖入文件。
@@ -48,3 +48,10 @@
 - 只有原作者的公开链接时，请[推荐作品](https://github.com/JeffGuo7/Snapling-Plugins/issues/new?template=recommend.yml)。确认来源、格式和授权后再收录。
 
 [机器可读目录](catalog.json) · [发布文件](https://github.com/JeffGuo7/Snapling-Plugins/releases) · [MIT 许可](LICENSE)。社区插件保留各自的作者、来源与许可。
+
+## 联系与反馈
+
+- **<a href="mailto:guojeff7@gmail.com">guojeff7@gmail.com</a>**　有使用疑问、合作想法或需要私下沟通的内容，欢迎写信给我。
+- **[反馈插件问题](https://github.com/JeffGuo7/Snapling-Plugins/issues/new)**　请附上插件名称、轻划版本和复现步骤。
+
+GitHub 上的反馈会公开。请先移除 API 密钥、个人信息和截图中的敏感内容。
