@@ -1,6 +1,6 @@
 # 轻划插件库网站
 
-[在线浏览](https://plugins.snapling.net/?lang=zh-CN) · [安装版 0.8](https://plugins.snapling.net/?lang=zh-CN#v=0.8) · [试用 JSON 美化](https://plugins.snapling.net/?lang=zh-CN#id=example.json) · [贡献插件](../CONTRIBUTING.md)
+[轻划 0.9.0 插件](https://plugins.snapling.net/?lang=zh-CN) · [旧版 0.8](https://plugins.snapling.net/?lang=zh-CN#v=0.8) · [试用 JSON 美化](https://plugins.snapling.net/?lang=zh-CN#id=example.json) · [贡献插件](../CONTRIBUTING.md)
 
 从仓库根目录启动本地服务器，访问 [本地插件库](http://127.0.0.1:8040/)。直接打开 HTML 文件会影响目录读取和文件校验。
 
@@ -9,6 +9,8 @@ python -I -m http.server 8040 --bind 127.0.0.1
 ```
 
 ## 页面与数据
+
+- 默认显示 [Windows 正式版](https://snapling.net/zh/#start)的插件。发布客户端时，核对[官网发布信息](https://snapling.net/release.json)，同步更新 [release](strings.mjs)、入口的中文默认文字和四语介绍。兼容性按插件的最低版本判断。旧链接中的 <code>#v=0.8</code> 仍指向兼容列表。
 
 - [入口](../index.html)和[样式](catalog.css)支持明暗主题与小屏。使用[四语词条](strings.mjs)时，各语言的占位符要一致。语言选择取自链接、本地偏好或浏览器语言。
 - [交互](catalog.mjs)将筛选和翻页状态存入网址片段。切换版本时，卡片和详情都使用对应的文件、大小和摘要。复制详情链接仅保留语言、插件 ID 和兼容版本。手动复制整个地址栏可能带上搜索词。

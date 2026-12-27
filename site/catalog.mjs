@@ -1,11 +1,10 @@
-import {tags, copy} from './strings.mjs?v=2'
-import {display, filename, groups, modes, index, select, verify, draft, packageFor} from './model.mjs?v=2'
+import {tags, copy} from './strings.mjs?v=3'
+import {display, filename, groups, modes, index, select, verify, draft, packageFor} from './model.mjs?v=3'
 import {canTry, exampleFor} from './examples.mjs'
 
 const $ = selector => document.querySelector(selector)
 const repo = 'https://github.com/JeffGuo7/Snapling-Plugins'
 const home = $('.brand').href
-const buildGuide = 'https://github.com/JeffGuo7/Snapling/blob/main/CONTRIBUTING.md'
 const dialog = $('#dialog'), body = $('#body'), field = $('#search')
 const params = new URL(location.href).searchParams
 let preferred
@@ -353,7 +352,7 @@ async function details(item) {
   const value = display(item, lang)
   const summary = node('p', value.description, 'summary')
   const support = node('div', null, 'support')
-  const guide = () => link(t('sourceGuide'), buildGuide + (lang === 'zh-CN' ? '' : '#english'))
+  const getApp = () => link(t('app'), $('.get-app').href)
   if (!pkg) {
     const change = button(t('showCurrent'), () => {
       state.version = 'current'
@@ -361,7 +360,7 @@ async function details(item) {
       history.replaceState(history.state, '', url())
       details(item)
     }, 'primary')
-    showDialog(identity(item, true), summary, node('p', t('newOnly')), actions(change, guide()))
+    showDialog(identity(item, true), summary, node('p', t('newOnly', item.minVersion)), actions(change, getApp()))
     dialog.dataset.plugin = item.id
     return
   }
@@ -384,7 +383,7 @@ async function details(item) {
     support.append(download(packageFor(item, '0.8'), 'link compatible', null, t('compatible')),
       node('span', t('compatHint')))
   } else if (item.minVersion !== '0.8.0') {
-    support.append(node('span', t('newOnly')), guide())
+    support.append(node('span', t('newOnly', item.minVersion)), getApp())
   }
   const privacy = node('div', null, 'privacy')
   privacy.append(node('h3', t('privacy')), node('p', t('privacy-' + item.mode)))

@@ -41,9 +41,11 @@ def check(page, lang, width, theme, save, issues):
     page.select_option("#lang", lang)
     assert page.locator("html").get_attribute("lang") == lang
     assert page.locator(".brand").get_attribute("href") == f"https://snapling.net/{lang[:2]}/"
+    assert page.locator(".get-app").first.get_attribute("href") == f"https://snapling.net/{lang[:2]}/#start"
+    assert "0.9.0" in page.locator('#versions [data-version="current"]').inner_text()
     assert not page.locator("img").evaluate_all("els=>els.some(i=>i.complete && !i.naturalWidth)")
     failures = page.evaluate("""() => Array.from(document.querySelectorAll(
-      'body, .wrap, .top, .filterbar, .intro, .detail, .description,.foot,.language, .credit, .sorting, .card'
+      'body, .wrap, .top, .filterbar, #versions, #versions button, .intro, .detail, .description,.foot,.language, .credit, .sorting, .card'
     )).filter(e=>e.clientWidth && (e.scrollWidth > e.clientWidth+1 || e.scrollHeight>e.clientHeight+2))
       .map(e=>[e.className,e.scrollWidth-e.clientWidth,e.scrollHeight-e.clientHeight])""")
     if failures:
@@ -133,7 +135,7 @@ def test(browser, base, save):
             assert hashlib.sha256(Path(old.path()).read_bytes()).hexdigest() == row["legacy"]["sha256"]
         page.click("#close")
         page.wait_for_url(lambda address: 'id=' not in address)
-    # The installer link is reusable and the compatibility switch survives
+    # The legacy link is reusable and the compatibility switch survives
     # full navigation, languages, history and clean detail links.
     page.goto(base + "?lang=en-US#v=0.8")
     page.wait_for_selector("article.card")
@@ -187,6 +189,7 @@ def test(browser, base, save):
     page.wait_for_selector("dialog[open]")
     assert not page.locator("dialog .compatible").count()
     assert "0.9.0" in page.locator("#body").inner_text()
+    assert page.locator("dialog .actions a").get_attribute("href") == "https://snapling.net/en/#start"
     page.click("dialog .primary")
     page.wait_for_selector("dialog details")
     assert "v=0.8" not in page.url
