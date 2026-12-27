@@ -1,6 +1,6 @@
 // Built-in interface copy. Plugin-provided translations are display data only.
 export const tags = ['zh-CN', 'en-US', 'ja-JP', 'ko-KR']
-export const release = '0.9.1'
+export const release = '0.9.2'
 export const copy = {
   "name": ["轻划","Snapling","Snapling","Snapling"],
   "title": ["插件库","Plugins","プラグイン","플러그인"],

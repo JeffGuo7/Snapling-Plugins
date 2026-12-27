@@ -1,6 +1,6 @@
 # 轻划插件库网站
 
-[轻划 0.9.1 插件](https://plugins.snapling.net/?lang=zh-CN) · [旧版 0.8](https://plugins.snapling.net/?lang=zh-CN#v=0.8) · [试用 JSON 美化](https://plugins.snapling.net/?lang=zh-CN#id=example.json) · [贡献插件](../CONTRIBUTING.md)
+[轻划 0.9.2 插件](https://plugins.snapling.net/?lang=zh-CN) · [旧版 0.8](https://plugins.snapling.net/?lang=zh-CN#v=0.8) · [试用 JSON 美化](https://plugins.snapling.net/?lang=zh-CN#id=example.json) · [贡献插件](../CONTRIBUTING.md)
 
 从仓库根目录启动本地服务器，访问 [本地插件库](http://127.0.0.1:8040/)。直接打开 HTML 文件会影响目录读取和文件校验。
 
