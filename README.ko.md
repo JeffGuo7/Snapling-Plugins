@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · 한국어
 
-[플러그인 목록](https://jeffguo7.github.io/Snapling-Plugins/?lang=ko-KR) · [앱](https://github.com/JeffGuo7/Snapling) · [제작 스킬](skills/snapling-plugin/) · [기여 가이드](CONTRIBUTING.md)
+[플러그인 목록](https://jeffguo7.github.io/Snapling-Plugins/?lang=ko-KR) · [공식 사이트](https://jeffguo7.github.io/Snapling/ko/) · [앱 소스 코드](https://github.com/JeffGuo7/Snapling) · [제작 스킬](skills/snapling-plugin/) · [기여 가이드](CONTRIBUTING.md)
 
 1. 플러그인 이름을 눌러 예시와 데이터 전송 대상을 확인하세요. 다운로드할 때 파일 크기와 SHA-256을 검사합니다.
 2. Windows에서 `.snapling` 파일을 두 번 클릭하고 내용을 검토한 뒤 추가하세요. 0.9.0부터 플러그인 화면에 파일을 끌어 놓거나 Ctrl + I로 여러 파일을 선택할 수 있습니다.

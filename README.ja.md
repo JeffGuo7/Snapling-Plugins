@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [English](README.en.md) · 日本語 · [한국어](README.ko.md)
 
-[プラグイン一覧](https://jeffguo7.github.io/Snapling-Plugins/?lang=ja-JP) · [本体](https://github.com/JeffGuo7/Snapling) · [作成用スキル](skills/snapling-plugin/) · [投稿方法](CONTRIBUTING.md)
+[プラグイン一覧](https://jeffguo7.github.io/Snapling-Plugins/?lang=ja-JP) · [公式サイト](https://jeffguo7.github.io/Snapling/ja/) · [本体のソースコード](https://github.com/JeffGuo7/Snapling) · [作成用スキル](skills/snapling-plugin/) · [投稿方法](CONTRIBUTING.md)
 
 1. 一覧でプラグイン名をクリックし、処理内容とデータの送信先を確認します。ダウンロード時にサイズと SHA-256 を照合します。
 2. Windows で `.snapling` ファイルをダブルクリックし、内容を確認して追加します。0.9.0 以降ではプラグイン画面にドラッグするか、Ctrl + I で複数のファイルを選択できます。

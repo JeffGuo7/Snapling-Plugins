@@ -59,6 +59,7 @@ function localize() {
   document.documentElement.lang = lang
   document.title = t('title') + ' · ' + t('name')
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t)
+  $('.brand').href = 'https://jeffguo7.github.io/Snapling/' + lang.split('-')[0] + '/'
   $('#lang').value = lang
   $('#current-lang').textContent = lang === 'en-US' ? 'English' : $('#lang').selectedOptions[0].textContent
   field.placeholder = t('search')

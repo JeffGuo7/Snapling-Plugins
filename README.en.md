@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · English · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-[Browse plugins](https://jeffguo7.github.io/Snapling-Plugins/?lang=en-US) · [Snapling](https://github.com/JeffGuo7/Snapling) · [Authoring skill](skills/snapling-plugin/) · [Contribute](CONTRIBUTING.md#contribute-a-plugin)
+[Browse plugins](https://jeffguo7.github.io/Snapling-Plugins/?lang=en-US) · [Snapling website](https://jeffguo7.github.io/Snapling/en/) · [App source](https://github.com/JeffGuo7/Snapling) · [Authoring skill](skills/snapling-plugin/) · [Contribute](CONTRIBUTING.md#contribute-a-plugin)
 
 Each tool is a single `.snapling` file. Search by name, description, alias or author across all four languages. Use `/` to focus search, then Page Up and Page Down to browse. A shared detail link omits your search.
 

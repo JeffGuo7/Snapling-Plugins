@@ -2,7 +2,7 @@
 
 简体中文 · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-[打开插件库](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN) · [轻划主程序](https://github.com/JeffGuo7/Snapling) · [制作插件](skills/snapling-plugin/SKILL.md) · [投稿与推荐](CONTRIBUTING.md)
+[打开插件库](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN) · [轻划官网](https://jeffguo7.github.io/Snapling/zh/) · [主程序源码](https://github.com/JeffGuo7/Snapling) · [制作插件](skills/snapling-plugin/SKILL.md) · [投稿与推荐](CONTRIBUTING.md)
 
 一个工具，一个 `.snapling` 文件。先看样例、运行方式和数据去向，再按需导入。用四种语言搜索名称、描述或作者，按 `/` 聚焦搜索框，按 Page Up、Page Down 翻页。分享详情时不会带上搜索词。
 

@@ -40,6 +40,7 @@ def check(page, lang, width, theme, save, issues):
     page.emulate_media(color_scheme=theme, reduced_motion="reduce")
     page.select_option("#lang", lang)
     assert page.locator("html").get_attribute("lang") == lang
+    assert page.locator(".brand").get_attribute("href") == f"https://jeffguo7.github.io/Snapling/{lang[:2]}/"
     assert not page.locator("img").evaluate_all("els=>els.some(i=>i.complete && !i.naturalWidth)")
     failures = page.evaluate("""() => Array.from(document.querySelectorAll(
       'body, .wrap, .top, .filterbar, .intro, .detail, .description,.foot,.language, .credit, .sorting, .card'
