@@ -52,7 +52,7 @@ svg { width: 1.22em; height: 1.22em; fill: none; stroke-linejoin: round; stroke-
 header { position: relative; isolation: isolate; background: var(--sky); overflow: clip }
 .mountains {
   position: absolute; z-index: -1; inset: 0 0 0 auto; width: min(82%, 1180px);
-  background: url(assets/railway.webp) right 77% / cover no-repeat;
+  background: url(assets/railway.webp?v=2) right 77% / cover no-repeat;
   mask-image: linear-gradient(to right, transparent 0%, #000 57%);
 }
 header::before {
@@ -225,6 +225,7 @@ html:has(dialog[open]) { overflow: hidden }
   .searchbox { width: 55% }
 }
 @media(max-width:860px) {
+  .mountains { background-image: url(assets/railway-small.webp) }
   .filterbar { align-items: stretch; flex-direction: column-reverse; gap: .15rem; margin-top: 1.2rem }
   .options { justify-content: space-between }
   #filters { gap: 2rem }
