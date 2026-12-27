@@ -10,7 +10,7 @@ from pathlib import Path
 import threading
 from urllib.parse import urlsplit
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 RELEASE = re.search(r"export const release = '(\d+\.\d+\.\d+)'", (ROOT / 'site/strings.mjs').read_text(encoding='utf-8')).group(1)
@@ -140,6 +140,14 @@ def test(browser, base, save):
         page.wait_for_url(lambda address: 'id=' not in address)
     # The legacy link is reusable and the compatibility switch survives
     # full navigation, languages, history and clean detail links.
+    for code in LANGS:
+        page.goto(base + "?lang=" + code + "#id=shopdesk.inventory-check")
+        screenshot = page.locator("#body .stock-preview")
+        suffix = "" if code == "zh-CN" else "-" + code[:2]
+        expect(screenshot).to_have_attribute("src", f"./previews/inventory-check{suffix}.png")
+        expect(screenshot).to_have_js_property("naturalWidth", 1320)
+        page.keyboard.press("Escape")
+        expect(page.locator("dialog")).to_be_hidden()
     page.goto(base + "?lang=en-US#v=0.9&id=shopdesk.inventory-check")
     page.wait_for_selector('#body')
     assert "0.10.0" in page.locator("#body").inner_text()
@@ -152,8 +160,9 @@ def test(browser, base, save):
     assert page.locator(".detail").count() == 1 and "v=0.9" not in page.url
     page.click(".detail")
     page.wait_for_selector("#body .privacy")
-    page.wait_for_selector("#body .stock-preview")
-    page.wait_for_function("document.querySelector('.stock-preview').naturalWidth > 800")
+    # Poll the DOM property without string evaluation, which the deployed
+    # site's script-src policy can block when images are still downloading.
+    expect(page.locator("#body .stock-preview")).to_have_js_property("naturalWidth", 1320)
     details = page.locator("#body").inner_text()
     assert page.locator("#body .stock-feedback").get_attribute('href').endswith("template=inventory.yml")
     assert "Try sample" in details and "B minus A" in details and "HTTP" not in details
@@ -187,7 +196,6 @@ def test(browser, base, save):
     assert demo.get_attribute("aria-invalid") == "false"
     assert len(urls) == n, "Editing examples should not send data"
     page.locator("dialog .actions button.plain").click()
-    page.wait_for_function("window.testCopy !== undefined")
     assert page.evaluate("window.testCopy") == base + "?lang=en-US#v=0.8&id=example.json"
     page.locator("dialog details summary").click()
     legacy = next(i["legacy"] for i in catalog if i["id"] == "example.json")
@@ -197,7 +205,7 @@ def test(browser, base, save):
     assert hashlib.sha256(Path(pending.value.path()).read_bytes()).hexdigest() == legacy["sha256"]
     page.keyboard.press("Escape")
     page.wait_for_url(lambda address: 'id=' not in address)
-    page.wait_for_function("document.activeElement.classList.contains('detail')")
+    expect(page.locator(".detail:focus")).to_have_count(1)
     for row in (i for i in catalog if "legacy" in i):
         page.fill("#search", row["id"])
         target = page.locator(".card").filter(has=page.locator(f'[data-id="{row["id"]}"]')).first
