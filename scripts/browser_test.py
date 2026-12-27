@@ -138,8 +138,7 @@ def test(browser, base, save):
             assert hashlib.sha256(Path(old.path()).read_bytes()).hexdigest() == row["legacy"]["sha256"]
         page.click("#close")
         page.wait_for_url(lambda address: 'id=' not in address)
-    # The legacy link is reusable and the compatibility switch survives
-    # full navigation, languages, history and clean detail links.
+    # Check actual localized previews on a cold navigation.
     for code in LANGS:
         page.goto(base + "?lang=" + code + "#id=shopdesk.inventory-check")
         screenshot = page.locator("#body .stock-preview")
@@ -148,6 +147,7 @@ def test(browser, base, save):
         expect(screenshot).to_have_js_property("naturalWidth", 1320)
         page.keyboard.press("Escape")
         expect(page.locator("dialog")).to_be_hidden()
+    # Deep links preserve version limits even for the new table capability.
     page.goto(base + "?lang=en-US#v=0.9&id=shopdesk.inventory-check")
     page.wait_for_selector('#body')
     assert "0.10.0" in page.locator("#body").inner_text()
@@ -207,7 +207,11 @@ def test(browser, base, save):
     page.wait_for_url(lambda address: 'id=' not in address)
     expect(page.locator(".detail:focus")).to_have_count(1)
     for row in (i for i in catalog if "legacy" in i):
+        # Pace the automated burst of legacy downloads in one tab. Keep the
+        # normal browser download policy and verify each file independently.
+        print("Checking legacy download", row["id"], flush=True)
         page.fill("#search", row["id"])
+        page.wait_for_timeout(170)
         target = page.locator(".card").filter(has=page.locator(f'[data-id="{row["id"]}"]')).first
         with page.expect_download() as pending:
             target.locator(".download").click()
