@@ -1,6 +1,6 @@
 # URL 解码 · URL decode
 
-[下载插件 · Download](https://jeffguo7.github.io/Snapling-Plugins/plugins/official/studio.url-decode/studio.url-decode.snapling) · Snapling 0.9.0+ · 搜索 `decode`
+[下载插件 · Download](https://plugins.snapling.net/plugins/official/studio.url-decode/studio.url-decode.snapling) · Snapling 0.9.0+ · 搜索 `decode`
 
 还原百分号编码文本，保留加号。Decode percent-encoded UTF-8 text and keep plus signs intact.
 

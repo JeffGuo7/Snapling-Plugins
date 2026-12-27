@@ -1,6 +1,6 @@
 # 整理空格 · Clean up spacing
 
-[下载插件 · Download](https://jeffguo7.github.io/Snapling-Plugins/plugins/official/studio.tidy-space/studio.tidy-space.snapling) · Snapling 0.9.0+ · 搜索 `squeeze`
+[下载插件 · Download](https://plugins.snapling.net/plugins/official/studio.tidy-space/studio.tidy-space.snapling) · Snapling 0.9.0+ · 搜索 `squeeze`
 
 删除首尾空白，把连续空白合并成一个空格。Remove outer spaces and collapse extra whitespace between words.
 

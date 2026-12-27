@@ -1,7 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { display, filename, draft, index, select, verify } from '../site/model.mjs'
+import { display, filename, draft, index, select, verify, packageFor } from '../site/model.mjs'
+import { exampleFor } from '../site/examples.mjs'
 import { tags, copy } from '../site/strings.mjs'
 
 const file = name => readFile(new URL('../' + name, import.meta.url))
@@ -66,4 +67,58 @@ test('draft does not execute markup or strip duplicate keys', async () => {
   assert.throws(() => draft('a.exe', bytes))
   assert.throws(() => draft('a.snapling', Buffer.alloc(32769)))
   assert.throws(() => draft('a.snapling', Buffer.from(JSON.stringify({...JSON.parse(bytes), command: 'run'}))))
+})
+
+test('version selector uses real 0.8 descriptors and skips unsupported downloads', async () => {
+  const native = {...local, group:'community', minVersion:'0.8.0', legacy:undefined}
+  const opts = {version:'0.8'}
+  const legacy = items.filter(item => item.legacy)
+  assert.equal(select(items, opts).total, legacy.length + items.filter(i => i.minVersion === '0.8.0').length)
+  assert.equal(select(items, {...opts, mode:'lan-transfer'}).total, 0)
+  assert.equal(select([native], opts).total, 1)
+  assert.equal(packageFor(native, '0.8'), native)
+  assert.equal(packageFor(lan, '0.8'), null)
+  assert.throws(() => index([{...lan, minVersion:'0.8.0'}]))
+  for (const item of legacy) {
+    const original = packageFor(item, 'current')
+    const old = packageFor(item, '0.8')
+    assert.equal(original, item)
+    assert.equal(original.minVersion, '0.9.0')
+    assert.equal(old.minVersion, '0.8.0')
+    assert.equal(old.file, item.legacy.file)
+    const data = await file(old.file)
+    assert.equal((await verify(old, data)).data.id, item.id)
+    await assert.rejects(verify(item, data))
+    await assert.rejects(verify(old, await file(item.file)))
+  }
+})
+
+test('local demos match the published files and decline untrusted definitions', async () => {
+  const run = {}
+  for (const item of items) {
+    const {example} = JSON.parse(await file(item.file))
+    if (item.mode !== 'steps' || item.group !== 'official') {
+      assert.equal(exampleFor(item, example), null)
+      continue
+    }
+    const demo = exampleFor(item, example)
+    // Additional plugins may ship a static example before a browser demo.
+    if (!demo) continue
+    run[item.id] = demo
+    assert.equal(demo(example.input).result, example.output)
+    assert.equal(exampleFor({...item, group:'community'}, example), null)
+    assert.equal(exampleFor(item, {...example, output:'!wrong'}), null)
+  }
+  assert.ok(Object.keys(run).length >= 8)
+  assert.equal(run['studio.character-count']('🙋‍♀️').error, 'plainText')
+  assert.equal(run['studio.character-count']('a😄字').result, '3')
+  assert.equal(run['studio.character-count']('x'.repeat(4097)).error, 'plainText')
+  assert.equal(run['studio.json-minify']('{"2":1, "10": 0}').result, '{"10":0,"2":1}')
+  assert.equal(run['example.json']('{"a":9007199254740993}').error, 'invalidJson')
+  assert.equal(run['studio.url-encode']("1! *+").result, '1%21%20%2A%2B')
+  assert.equal(run['studio.url-decode']('+%41').result, '+A')
+  assert.equal(run['studio.url-decode']('%C3').error, 'invalidUrl')
+  assert.equal(run['studio.url-decode']('%00').error, 'limit')
+  assert.equal(run['example.slug']('  Summit   Lake ' ).result, 'summit-lake')
+  assert.equal(run['shopdesk.new-product-title']('  New\t hat').result, '【新品】 NEW HAT')
 })

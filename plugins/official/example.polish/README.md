@@ -1,6 +1,6 @@
 # 中文润色 · Polish Chinese text
 
-[下载插件](https://jeffguo7.github.io/Snapling-Plugins/plugins/official/example.polish/example.polish.snapling) · `example.polish` · 搜索 `润色`、`polish` 或 `rs`
+[下载插件](https://plugins.snapling.net/plugins/official/example.polish/example.polish.snapling) · `example.polish` · 搜索 `润色`、`polish` 或 `rs`
 
 在 Windows 版轻划 0.9.0 及以上导入，先在「模型设置」配置在线模型。输入「本周四有一个会议时间为下午三点。」后按回车。示例改写为「会议定于本周四下午三点。」模型返回的措辞可能不同。
 

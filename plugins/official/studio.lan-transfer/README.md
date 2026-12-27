@@ -1,6 +1,6 @@
 # 局域网传文件 · LAN transfer
 
-[下载插件](https://jeffguo7.github.io/Snapling-Plugins/plugins/official/studio.lan-transfer/studio.lan-transfer.snapling) · `studio.lan-transfer` · 搜索 `lan`、`传文件` 或 `局域网快传`
+[下载插件](https://plugins.snapling.net/plugins/official/studio.lan-transfer/studio.lan-transfer.snapling) · `studio.lan-transfer` · 搜索 `lan`、`传文件` 或 `局域网快传`
 
 需要 Windows 版轻划 0.9.0 或更高版本。**公开版 0.8.0 不支持此插件。** 插件声明调用主程序的传输功能，单独下载它不会给旧版增加网络能力。回退到 0.8.0 前请先移除此插件。
 

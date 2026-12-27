@@ -1,17 +1,26 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="basic">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#08776b">
+  <meta name="theme-color" content="#e3f7ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#102a31" media="(prefers-color-scheme: dark)">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; form-action 'none'">
-  <meta name="description" content="轻划开源插件库 · Browse and contribute Snapling plugins. 日本語・한국어">
+  <meta name="description" content="轻划开源插件库，支持本机试用、版本筛选和下载。Try and download Snapling plugins. 日本語・한국어">
+  <link rel="canonical" href="https://plugins.snapling.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="轻划插件库 · Snapling Plugins">
+  <meta property="og:description" content="试用并下载轻划插件，或向社区分享新工具。Try a plugin or share a tool you made.">
+  <meta property="og:url" content="https://plugins.snapling.net/">
+  <meta property="og:image" content="https://plugins.snapling.net/previews/catalog-zh.png">
+  <meta property="og:image:alt" content="轻划插件搜索与下载界面 · Snapling plugin catalog">
   <link rel="icon" href="./site/icons/swift.svg">
-  <link rel="stylesheet" href="./site/catalog.css">
+  <link rel="preload" as="font" type="font/woff2" href="./site/assets/en.woff2" crossorigin>
+  <link rel="stylesheet" href="./site/catalog.css?v=2">
   <title>插件库 · 轻划 Snapling</title>
-  <script type="module" src="./site/catalog.mjs"></script>
+  <script type="module" src="./site/catalog.mjs?v=2"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -27,12 +36,13 @@
     <symbol id="i-prompt" viewBox="0 0 24 24"><path d="M8 18H6a4.5 4.5 0 0 1-.7-9A6.8 6.8 0 0 1 18 8a5 5 0 0 1 0 10h-2m-4-6v9m-3-6 3-3 3 3"/></symbol>
     <symbol id="i-lan-transfer" viewBox="0 0 24 24"><path d="M2 8a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V5q0-2 2-2h10v1"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
   </svg>
   <a href="#search" class="skip" data-t="search">搜索</a>
   <header>
+    <div class="mountains" aria-hidden="true"></div>
     <nav class="wrap top">
-      <a class="brand" href="https://jeffguo7.github.io/Snapling/"><img src="./site/icons/swift.svg" width="34" height="34" alt=""><span data-t="name">轻划</span></a>
+      <a class="brand" href="https://snapling.net/"><img src="./site/icons/swift.svg" width="38" height="38" alt=""><span data-t="name">轻划</span><span class="wordmark" lang="en">Snapling</span></a>
+      <a class="get-app" href="https://snapling.net/#start" data-t="app">下载轻划</a>
       <a class="github" href="https://github.com/JeffGuo7/Snapling-Plugins">GitHub <svg aria-hidden="true"><use href="#i-external"/></svg></a>
       <label class="language">
         <svg aria-hidden="true"><use href="#i-globe"/></svg>
@@ -45,51 +55,61 @@
           <option value="ko-KR" lang="ko-KR">한국어</option>
         </select>
       </label>
-      <button class="primary" id="submit"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-t="contribute">提交插件</span></button>
+      <button class="primary" id="submit" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-t="contribute">提交插件</span></button>
     </nav>
-  </header>
-  <main class="wrap">
-    <section class="intro" aria-labelledby="title">
-      <div>
-        <h1 id="title" data-t="title">插件库</h1>
-        <p><span data-t="lead">下载后双击 .snapling 文件，即可导入轻划。</span> <button class="link" id="install" data-t="how">安装说明</button></p>
-      </div>
+    <div class="wrap intro">
+      <h1 id="title" data-t="title">插件库</h1>
+      <p><span data-t="lead">双击下载的 .snapling 文件，即可导入轻划。</span> <button class="link" id="install" data-t="how" aria-haspopup="dialog">安装说明</button></p>
       <div role="search" class="searchbox">
         <svg aria-hidden="true"><use href="#i-search"/></svg>
         <input id="search" type="search" maxlength="120" autocomplete="off" spellcheck="false" aria-label="搜索" placeholder="搜索插件、用途或关键词">
         <kbd>/</kbd>
         <button id="clear" hidden><svg aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
-    </section>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav class="fallback" aria-label="GitHub">
+      <a href="https://github.com/JeffGuo7/Snapling-Plugins#readme" lang="zh-CN">在 GitHub 下载</a>
+      <a href="https://github.com/JeffGuo7/Snapling-Plugins/blob/main/README.en.md" lang="en">Download on GitHub</a>
+      <a href="https://github.com/JeffGuo7/Snapling-Plugins/blob/main/README.ja.md" lang="ja">GitHub から入手</a>
+      <a href="https://github.com/JeffGuo7/Snapling-Plugins/blob/main/README.ko.md" lang="ko">GitHub에서 받기</a>
+    </nav>
     <div class="filterbar">
       <div id="filters" role="group"></div>
-      <label class="sorting">
-        <span id="source-label" aria-hidden="true"></span>
-        <svg aria-hidden="true"><use href="#i-down"/></svg>
-        <select id="source">
-          <option value="all" data-t="sources">全部来源</option>
-          <option value="official" data-t="official">官方</option>
-          <option value="community" data-t="community">社区</option>
-        </select>
-      </label>
+      <div class="options">
+        <div id="versions" role="group">
+          <button type="button" data-version="current" data-t="current" aria-pressed="true">源码版 0.9+</button>
+          <button type="button" data-version="0.8" data-t="installer" aria-pressed="false">安装版 0.8</button>
+        </div>
+        <label class="sorting">
+          <span id="source-label" aria-hidden="true"></span>
+          <svg aria-hidden="true"><use href="#i-down"/></svg>
+          <select id="source">
+            <option value="all" data-t="sources">全部来源</option>
+            <option value="official" data-t="official">官方</option>
+            <option value="community" data-t="community">社区</option>
+          </select>
+        </label>
+      </div>
     </div>
     <section id="results" aria-labelledby="title">
       <p class="sr" id="status" role="status"></p>
+      <div id="loading" data-t="loading">正在加载…</div>
       <div id="grid" aria-busy="true"></div>
       <div id="empty" hidden><h2></h2><p></p><button class="plain"></button></div>
       <nav id="pages"></nav>
     </section>
-    <noscript>Use the <a href="https://github.com/JeffGuo7/Snapling-Plugins#readme">GitHub catalog</a> to download plugins without JavaScript.</noscript>
   </main>
   <footer class="wrap">
     <span>Snapling <span aria-hidden="true">·</span> <a href="./LICENSE">MIT</a></span>
-    <a href="https://github.com/JeffGuo7/Snapling/releases/latest" data-t="app">下载轻划</a>
+    <a class="get-app" href="https://snapling.net/#start" data-t="app">下载轻划</a>
     <a href="https://github.com/JeffGuo7/Snapling-Plugins/tree/main/skills/snapling-plugin" data-t="skill">制作插件</a>
     <a href="https://github.com/JeffGuo7/Snapling-Plugins/issues/new/choose" data-t="feedback">反馈</a>
     <a class="mobile-repo" href="https://github.com/JeffGuo7/Snapling-Plugins">GitHub</a>
   </footer>
   <dialog id="dialog" aria-labelledby="dialog-title">
-    <button id="close" autofocus><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="dialog-top"><button id="close" autofocus><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
     <div id="body"></div>
     <p id="dialog-note" role="status"></p>
   </dialog>

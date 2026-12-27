@@ -1,6 +1,6 @@
 # URL 编码 · URL encode
 
-[下载插件 · Download](https://jeffguo7.github.io/Snapling-Plugins/plugins/official/studio.url-encode/studio.url-encode.snapling) · Snapling 0.9.0+ · 搜索 `encode`
+[下载插件 · Download](https://plugins.snapling.net/plugins/official/studio.url-encode/studio.url-encode.snapling) · Snapling 0.9.0+ · 搜索 `encode`
 
 将查询参数转为 UTF-8 百分号编码，空格转为 %20。Percent-encode UTF-8 text for a URL component. Spaces become %20.
 

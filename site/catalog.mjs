@@ -1,9 +1,11 @@
-import {tags, copy} from './strings.mjs'
-import {display, filename, groups, modes, index, select, verify, draft} from './model.mjs'
+import {tags, copy} from './strings.mjs?v=2'
+import {display, filename, groups, modes, index, select, verify, draft, packageFor} from './model.mjs?v=2'
+import {canTry, exampleFor} from './examples.mjs'
 
 const $ = selector => document.querySelector(selector)
 const repo = 'https://github.com/JeffGuo7/Snapling-Plugins'
-const releases = 'https://github.com/JeffGuo7/Snapling/releases/latest'
+const home = $('.brand').href
+const buildGuide = 'https://github.com/JeffGuo7/Snapling/blob/main/CONTRIBUTING.md'
 const dialog = $('#dialog'), body = $('#body'), field = $('#search')
 const params = new URL(location.href).searchParams
 let preferred
@@ -11,7 +13,7 @@ try { preferred = localStorage.getItem('snapling-lang') } catch {}
 const browser = tags.find(code => code.startsWith(navigator.language.split('-')[0]))
 let lang = [params.get('lang'), preferred, browser, 'en-US'].find(code => tags.includes(code))
 let plugins = [], loaded = false, selection, generation = 0, toastTimer, draftGeneration = 0
-const state = {mode: 'all', group: 'all', query: '', page: 1, id: ''}
+const state = {version: 'current', mode: 'all', group: 'all', query: '', page: 1, id: ''}
 
 function t(key, ...args) {
   return copy[key][tags.indexOf(lang)].replace(/\{(\d+)\}/g, (_, i) => args[i])
@@ -59,7 +61,9 @@ function localize() {
   document.documentElement.lang = lang
   document.title = t('title') + ' · ' + t('name')
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t)
-  $('.brand').href = 'https://jeffguo7.github.io/Snapling/' + lang.split('-')[0] + '/'
+  $('.brand').href = home + lang.split('-')[0] + '/'
+  for (const el of document.querySelectorAll('.get-app')) el.href = $('.brand').href + '#start'
+  label($('#versions'), t('versionFilter'))
   $('#lang').value = lang
   $('#current-lang').textContent = lang === 'en-US' ? 'English' : $('#lang').selectedOptions[0].textContent
   field.placeholder = t('search')
@@ -86,6 +90,7 @@ function url(detailOnly = false) {
   const href = new URL(location.pathname, location.origin)
   href.searchParams.set('lang', lang)
   const hash = new URLSearchParams()
+  if (state.version === '0.8') hash.set('v', '0.8')
   if (!detailOnly) {
     if (state.mode !== 'all') hash.set('mode', state.mode)
     if (state.group !== 'all') hash.set('group', state.group)
@@ -97,10 +102,12 @@ function url(detailOnly = false) {
   return href.href
 }
 
+let returnTo
 function restore() {
   const args = new URLSearchParams(location.hash.slice(1))
   const requested = new URLSearchParams(location.search).get('lang')
   if (tags.includes(requested)) lang = requested
+  state.version = args.get('v') === '0.8' ? '0.8' : 'current'
   state.group = groups.includes(args.get('group')) ? args.get('group') : 'all'
   state.mode = modes.includes(args.get('mode')) ? args.get('mode') : 'all'
   state.query = (args.get('q') || '').slice(0, 120)
@@ -113,7 +120,13 @@ function restore() {
   const plugin = plugins.find(p => p.id === state.id)
   if (plugin) details(plugin)
   else {
-    if (dialog.open) dialog.close()
+    if (dialog.open && dialog.dataset.plugin) dialog.close()
+    if (returnTo) {
+      const target = [...document.querySelectorAll('.detail')].find(b => b.dataset.id === returnTo)
+      const origin = target || field
+      origin.focus({preventScroll:true})
+      returnTo = null
+    }
     if (state.id) {
       state.id = ''
       inform(t('missing'))
@@ -131,10 +144,12 @@ function update(changes, push = true) {
 function showDialog(...nodes) {
   generation++
   body.replaceChildren(...nodes)
+  delete dialog.dataset.plugin
   $('#dialog-note').textContent = ''
   $('#toast').hidden = true
   if (!dialog.open) dialog.showModal()
   dialog.scrollTop = 0
+  $('#close').focus({preventScroll:true})
   return generation
 }
 
@@ -151,22 +166,36 @@ function actions(...children) {
 }
 
 async function copyText(text, target) {
+  const id = generation
   try {
     await navigator.clipboard.writeText(text)
-    inform(t('copied'))
+    if (id === generation && dialog.open) inform(t('copied'))
   } catch {
-    if (!dialog.open) return
+    if (id !== generation || !dialog.open) return
     if (!target) {
-      target = node('textarea')
+      target = body.querySelector('.manual-copy') || node('textarea', null, 'manual-copy')
       target.value = text
       target.readOnly = true
       label(target, t('copy'))
       body.append(target)
     }
     target.focus()
-    target.select()
+    if (target.select) target.select()
+    else {
+      const range = document.createRange()
+      range.selectNodeContents(target)
+      getSelection().removeAllRanges()
+      getSelection().addRange(range)
+    }
     inform(t('manual'))
   }
+}
+
+function openPlugin(item) {
+  returnTo = item.id
+  state.id = item.id
+  history.pushState({plugin: item.id}, '', url())
+  details(item)
 }
 
 function identity(item, big = false) {
@@ -180,35 +209,53 @@ function identity(item, big = false) {
   let title
   if (big) title = heading(value.name)
   else {
-    title = node('h3')
-    const open = button(value.name, () => {
-      state.id = item.id
-      history.pushState({plugin: item.id}, '', url())
-      details(item)
-    }, 'detail')
+    title = node('h2')
+    const open = button(value.name, () => openPlugin(item), 'detail')
+    open.dataset.id = item.id
+    open.setAttribute('aria-haspopup', 'dialog')
     open.title = value.name
+    label(open, value.name + ' · ' + t(canTry(item) ? 'try' : 'details'))
     title.append(open)
   }
   const permission = node('span', t(item.mode), 'permission')
   permission.prepend(icon(item.mode))
   content.append(title, permission)
   el.append(image, content)
+  if (!big) {
+    const more = node('span', t(canTry(item) ? 'try' : 'details'), 'open-hint')
+    more.setAttribute('aria-hidden', 'true')
+    more.append(icon('arrow'))
+    el.append(more)
+  }
   return el
 }
 
-async function verified(item) {
-  const response = await fetch('./' + item.file, {credentials: 'omit', redirect: 'error', cache: 'no-cache'})
-  if (!response.ok) throw Error('HTTP ' + response.status)
-  return verify(item, await response.arrayBuffer())
+async function readFile(path, read) {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 15000)
+  try {
+    const response = await fetch('./' + path, {
+      credentials: 'omit', redirect: 'error', cache: 'no-cache', signal: controller.signal
+    })
+    if (!response.ok) throw Error('HTTP ' + response.status)
+    return await read(response)
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
-function download(item, cls = 'download', preview, old = false) {
-  const title = t(old ? 'compatible' : 'download')
+async function verified(item) {
+  return verify(item, await readFile(item.file, r => r.arrayBuffer()))
+}
+
+function download(item, cls = 'download', preview, title = t('download')) {
+  const old = item.file === item.legacy?.file
   const b = button(title, async () => {
     b.disabled = true
     b.textContent = t('verify')
     try {
       const {bytes} = await (preview || verified(item))
+      if (!b.isConnected || (dialog.contains(b) && !dialog.open)) return
       const address = URL.createObjectURL(new Blob([bytes], {type: 'application/octet-stream'}))
       const a = node('a')
       a.href = address
@@ -219,13 +266,14 @@ function download(item, cls = 'download', preview, old = false) {
       setTimeout(() => URL.revokeObjectURL(address), 60000)
       inform(t('checked'))
     } catch {
-      inform(t('failed'))
+      if (b.isConnected) inform(t('failed'))
     } finally {
       b.disabled = false
       b.replaceChildren(icon('download'), title)
     }
   }, cls, 'download')
-  return label(b, title + ' ' + display(item, lang).name)
+  b.title = old ? t('forVersion', item.minVersion) : t('needs', item.minVersion)
+  return label(b, title + ' ' + display(item, lang).name + ' · ' + b.title)
 }
 
 function card(item) {
@@ -240,7 +288,10 @@ function card(item) {
   const foot = node('div', null, 'foot')
   const credit = node('span', item.group === 'official' ? t('official') : item.author, 'credit')
   credit.append(node('b', '·'), 'v' + item.version)
-  foot.append(credit, download(item))
+  const pkg = packageFor(item, state.version)
+  const old = pkg.file === item.legacy?.file
+  const target = pkg.minVersion.replace(/\.0$/, '') + (old ? '' : '+')
+  foot.append(credit, download(pkg, 'download', null, t('download') + ' ' + target))
   el.append(identity(item), summary, foot)
   return el
 }
@@ -251,48 +302,117 @@ function pair(list, key, value) {
   list.append(node('dt', key), dd)
 }
 
+function sample(item, data) {
+  const run = exampleFor(item, data.example)
+  const demo = node('div', null, 'example')
+  if (!run) {
+    demo.append(node('h3', t('example')), node('pre', data.example.input + '\n→ ' + data.example.output))
+    return demo
+  }
+  const input = label(node('textarea'), t('input'))
+  input.id = 'trial'
+  input.spellcheck = false
+  input.autocomplete = 'off'
+  input.setAttribute('autocapitalize', 'off')
+  input.setAttribute('autocorrect', 'off')
+  const result = label(node('pre'), t('result'))
+  result.id = 'output'
+  result.tabIndex = 0
+  result.setAttribute('role', 'status')
+  const copy = button(t('copyResult'), () => copyText(result.textContent, result), 'link', 'copy')
+  function change() {
+    const {result:text, error} = run(input.value)
+    result.textContent = error ? t(error) : text
+    result.classList.toggle('warning', Boolean(error))
+    input.setAttribute('aria-invalid', String(Boolean(error)))
+    copy.disabled = !text
+  }
+  input.oninput = e => { if (!e.isComposing) change() }
+  input.oncompositionend = change
+  function reset() {
+    input.value = data.example.input
+    change()
+  }
+  const title = node('div', null, 'pair')
+  title.append(node('h3', t('tryLabel')), button(t('restoreSample'), () => {
+    reset()
+    input.focus()
+    input.select()
+  }, 'link'))
+  const row = node('div', null, 'pair')
+  row.append(node('span', t('result')), copy)
+  const note = node('p', t('trialHint'), 'note')
+  if (['example.json', 'studio.json-minify'].includes(item.id)) note.append(' ' + t('jsonNote'))
+  demo.append(title, note, input, row, result)
+  reset()
+  return demo
+}
+
 async function details(item) {
+  const pkg = packageFor(item, state.version)
   const value = display(item, lang)
+  const summary = node('p', value.description, 'summary')
+  const support = node('div', null, 'support')
+  const guide = () => link(t('sourceGuide'), buildGuide + (lang === 'zh-CN' ? '' : '#english'))
+  if (!pkg) {
+    const change = button(t('showCurrent'), () => {
+      state.version = 'current'
+      render()
+      history.replaceState(history.state, '', url())
+      details(item)
+    }, 'primary')
+    showDialog(identity(item, true), summary, node('p', t('newOnly')), actions(change, guide()))
+    dialog.dataset.plugin = item.id
+    return
+  }
+
+  const old = pkg.file === item.legacy?.file
   const info = node('dl')
-  pair(info, t('version'), 'Snapling ' + item.minVersion + '+ ' + (item.mode === 'steps' ? '' : '· Windows'))
+  pair(info, t('version'), 'Snapling ' + pkg.minVersion + (old ? '' : '+') + ' · Windows')
   pair(info, t('author'), item.author + ' · ' + t(item.group))
   pair(info, t('license'), item.license)
   pair(info, 'ID', item.id + ' · v' + item.version)
   if (item.aliases.length) pair(info, t('keywords'), item.aliases.join(' · '))
   const content = node('div')
-  const privacy = node('p', t('privacy-' + item.mode))
-  const preview = verified(item)
-  const action = actions(download(item, 'primary', preview), button(t('copy'), () => copyText(url(true)), 'plain', 'copy'),
+  const preview = verified(pkg)
+  const primary = download(pkg, 'primary' + (old ? ' compatible' : ''), preview,
+    old ? t('compatible') : item.minVersion === '0.9.0' ? t('currentDownload') : t('download'))
+  const action = actions(primary, button(t('copy'), () => copyText(url(true)), 'plain', 'copy'),
     link(t('more'), repo + '/tree/main/' + item.file.slice(0, item.file.lastIndexOf('/'))))
-  const id = showDialog(identity(item, true), node('p', value.description), action,
-    node('h3', t('privacy')), privacy, content, info)
+  if (old) support.append(node('span', t('legacyOnly')))
+  else if (item.legacy) {
+    support.append(download(packageFor(item, '0.8'), 'link compatible', null, t('compatible')),
+      node('span', t('compatHint')))
+  } else if (item.minVersion !== '0.8.0') {
+    support.append(node('span', t('newOnly')), guide())
+  }
+  const privacy = node('div', null, 'privacy')
+  privacy.append(node('h3', t('privacy')), node('p', t('privacy-' + item.mode)))
+  const id = showDialog(identity(item, true), summary, action, support, privacy, content, info)
+  dialog.dataset.plugin = item.id
   content.append(node('p', t('loading'), 'note'))
   try {
     const {data, text} = await preview
     if (id !== generation || !dialog.open) return
     content.replaceChildren()
     if (item.mode === 'steps') {
-      content.append(node('h3', t('example')), node('pre', data.example.input + '\n→ ' + data.example.output))
+      content.append(sample(item, data))
     } else if (item.mode === 'prompt') {
       content.append(node('h3', t('instruction')), node('pre', data.prompt))
     } else {
       content.append(node('h3', t('how')), node('p', t('lanHelp')))
     }
     const raw = node('details')
-    raw.append(node('summary', t('manifest')), node('pre', item.sha256 + '\n\n' + text))
+    const contents = node('pre', pkg.file.split('/').pop() + '\nSHA-256\n' + pkg.sha256 + '\n\n' + text)
+    contents.tabIndex = 0
+    raw.append(node('summary', t('manifest')), contents)
+    if (!old && item.legacy) raw.append(node('pre', '0.8.0 · SHA-256\n' + item.legacy.sha256))
     content.append(raw)
-    if (item.legacy) {
-      const {file, bytes, sha256} = item.legacy
-      const old = {...item, file, bytes, sha256}
-      const foot = actions(download(old, 'link compatible', null, true))
-      foot.append(node('span', t('compatHint'), 'note'))
-      content.append(foot)
-      raw.append(node('pre', '0.8.0 · SHA-256\n' + sha256))
-    }
   } catch {
     if (id === generation && dialog.open) {
-      action.firstElementChild.disabled = true
-      content.replaceChildren(node('p', t('failed'), 'note warning'))
+      primary.disabled = true
+      content.replaceChildren(node('p', t('failed'), 'note warning'),
+        button(t('retry'), () => details(item), 'plain'))
     }
   }
 }
@@ -300,8 +420,13 @@ async function details(item) {
 function install() {
   const list = node('ol')
   for (const key of ['intro1', 'intro2', 'intro3']) list.append(node('li', t(key)))
-  showDialog(heading(t('how')), list, actions(link(t('app'), releases, 'primary'),
-    link(t('legacy'), repo + '/tree/main/legacy')))
+  const compatible = button(t('legacy'), () => {
+    dialog.close()
+    field.value = ''
+    update({version:'0.8', query:'', mode:'all', group:'all'})
+    field.focus()
+  }, 'link')
+  showDialog(heading(t('how')), list, actions(link(t('app'), $('.get-app').href, 'primary'), compatible))
 }
 
 function contribute() {
@@ -349,6 +474,7 @@ function turn(page) {
 }
 
 function render() {
+  for (const b of $('#versions').children) b.setAttribute('aria-pressed', String(state.version === b.dataset.version))
   $('#source').value = state.group
   $('#source-label').textContent = $('#source').selectedOptions[0].textContent
   $('#clear').hidden = !field.value
@@ -360,7 +486,7 @@ function render() {
   modes.forEach((mode, i) => {
     let b = filters.children[i]
     if (!b) {
-      b = button('', () => update({mode}))
+      b = button('', () => { if (mode !== state.mode) update({mode}) })
       filters.append(b)
     }
     b.replaceChildren(t(mode), node('span', String(counts[i]), 'count'))
@@ -372,9 +498,15 @@ function render() {
   $('#empty').hidden = !!total
   if (!total) {
     $('#empty h2').textContent = t('missing')
-    $('#empty p').textContent = t(state.group === 'community' && !plugins.some(p => p.group === 'community') ? 'noCommunity' : 'noHits')
-    $('#empty button').textContent = t('reset')
+    const outside = state.version === '0.8' && select(plugins, {...state, version:'current'}).total > 0
+    $('#empty p').textContent = t(outside ? 'onlyCurrent' : state.group === 'community' && !plugins.some(p => p.group === 'community') ? 'noCommunity' : 'noHits')
+    $('#empty button').textContent = t(outside ? 'showCurrent' : 'reset')
     $('#empty button').onclick = () => {
+      if (outside) {
+        update({version:'current'})
+        field.focus()
+        return
+      }
       field.value = ''
       update({query:'', mode:'all', group:'all'})
       field.focus()
@@ -406,6 +538,9 @@ $('#lang').onchange = e => {
   if (!loaded) load()
 }
 $('#source').onchange = e => update({group:e.target.value})
+for (const b of $('#versions').children) b.onclick = () => {
+  if (state.version !== b.dataset.version) update({version:b.dataset.version})
+}
 $('#submit').onclick = contribute
 $('#install').onclick = install
 field.oninput = () => update({query:field.value}, false)
@@ -434,7 +569,19 @@ dialog.addEventListener('close', () => {
 window.addEventListener('popstate', restore)
 document.addEventListener('keydown', e => {
   if (dialog.open || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.target instanceof HTMLSelectElement) return
-  if (e.target === field) return
+  if (e.target === field) {
+    if (e.key === 'Enter' && selection?.rows.length) {
+      e.preventDefault()
+      openPlugin(selection.rows[0])
+    } else if (e.key === 'ArrowDown' && selection?.rows.length) {
+      e.preventDefault()
+      $('.detail').focus()
+    } else if (e.key === 'Escape' && field.value) {
+      e.preventDefault()
+      $('#clear').click()
+    }
+    return
+  }
   if (e.key === '/') {
     e.preventDefault()
     field.focus()
@@ -449,11 +596,11 @@ let request = 0
 async function load() {
   const current = ++request
   $('#empty').hidden = true
+  $('#grid').setAttribute('aria-busy', 'true')
+  $('#loading').hidden = false
   $('#status').textContent = t('loading')
   try {
-    const response = await fetch('./catalog.json', {credentials:'omit', cache:'no-cache'})
-    if (!response.ok) throw Error('Catalog')
-    const data = await response.json()
+    const data = await readFile('catalog.json', r => r.json())
     if (current !== request) return
     if (data.schema !== 1) throw Error('Schema')
     plugins = index(data.plugins)
@@ -468,7 +615,10 @@ async function load() {
     $('#empty p').textContent = t('retryHint')
     $('#empty button').textContent = t('retry')
     $('#empty button').onclick = load
+  } finally {
+    if (current === request) $('#loading').hidden = true
   }
 }
 restore()
+document.documentElement.classList.remove('basic')
 load()

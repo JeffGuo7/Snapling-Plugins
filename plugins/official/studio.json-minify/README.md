@@ -1,6 +1,6 @@
 # JSON 压缩 · Minify JSON
 
-[下载插件 · Download](https://jeffguo7.github.io/Snapling-Plugins/plugins/official/studio.json-minify/studio.json-minify.snapling) · Snapling 0.9.0+ · 搜索 `minify`
+[下载插件 · Download](https://plugins.snapling.net/plugins/official/studio.json-minify/studio.json-minify.snapling) · Snapling 0.9.0+ · 搜索 `minify`
 
 将有效 JSON 排序，去掉多余空白并输出为一行。Sort keys and compact valid JSON into a single line.
 

@@ -40,7 +40,7 @@ def check(page, lang, width, theme, save, issues):
     page.emulate_media(color_scheme=theme, reduced_motion="reduce")
     page.select_option("#lang", lang)
     assert page.locator("html").get_attribute("lang") == lang
-    assert page.locator(".brand").get_attribute("href") == f"https://jeffguo7.github.io/Snapling/{lang[:2]}/"
+    assert page.locator(".brand").get_attribute("href") == f"https://snapling.net/{lang[:2]}/"
     assert not page.locator("img").evaluate_all("els=>els.some(i=>i.complete && !i.naturalWidth)")
     failures = page.evaluate("""() => Array.from(document.querySelectorAll(
       'body, .wrap, .top, .filterbar, .intro, .detail, .description,.foot,.language, .credit, .sorting, .card'
@@ -55,6 +55,9 @@ def check(page, lang, width, theme, save, issues):
 def test(browser, base, save):
     context = browser.new_context(viewport={"width": 1280, "height": 900},
                                   locale="en-US", accept_downloads=True)
+    context.add_init_script('''Object.defineProperty(navigator, "clipboard", {
+        value: {writeText: async text => { window.testCopy = text; }}
+    });''')
     page = context.new_page()
     page.set_default_timeout(6000)
     errors, urls, issues = [], [], []
@@ -84,7 +87,7 @@ def test(browser, base, save):
     assert page.locator(".card").count() == 1
     assert "文字数" in page.locator(".detail").inner_text()
     page.locator(".detail").click()
-    page.wait_for_selector("dialog pre")
+    page.wait_for_selector("dialog #trial")
     if save:
         page.screenshot(path=str(save / "details.png"))
     assert "studio.character-count" in page.url
@@ -130,6 +133,71 @@ def test(browser, base, save):
             assert hashlib.sha256(Path(old.path()).read_bytes()).hexdigest() == row["legacy"]["sha256"]
         page.click("#close")
         page.wait_for_url(lambda address: 'id=' not in address)
+    # The installer link is reusable and the compatibility switch survives
+    # full navigation, languages, history and clean detail links.
+    page.goto(base + "?lang=en-US#v=0.8")
+    page.wait_for_selector("article.card")
+    assert page.locator('#versions [aria-pressed="true"]').get_attribute('data-version') == "0.8"
+    for lang in LANGS:
+        for width in [320, 390, 768, 940, 1280]:
+            check(page, lang, width, "light", None, issues)
+    page.select_option("#lang", "en-US")
+    page.fill("#search", "studio.lan-transfer")
+    page.wait_for_selector("#empty")
+    page.click("#empty button")
+    assert page.locator(".detail").count() == 1 and "v=0.8" not in page.url
+    page.fill("#search", "example.json")
+    page.click('#versions [data-version="0.8"]')
+    page.locator("#search").press("Enter")
+    page.wait_for_selector("#trial")
+    assert "v=0.8" in page.url
+    page.wait_for_load_state("networkidle")
+    n = len(urls)
+    demo = page.locator("#trial")
+    demo.fill('{"this text stays in the browser": true}')
+    assert "stays in the browser" in page.locator("#output").inner_text()
+    assert "stays" not in page.url
+    demo.fill("{")
+    assert demo.get_attribute("aria-invalid") == "true"
+    assert page.locator(".example button").last.is_disabled()
+    page.locator(".example button").first.click()
+    assert demo.get_attribute("aria-invalid") == "false"
+    assert len(urls) == n, "Editing examples should not send data"
+    page.locator("dialog .actions button.plain").click()
+    page.wait_for_function("window.testCopy !== undefined")
+    assert page.evaluate("window.testCopy") == base + "?lang=en-US#v=0.8&id=example.json"
+    page.locator("dialog details summary").click()
+    legacy = next(i["legacy"] for i in catalog if i["id"] == "example.json")
+    assert legacy["sha256"] in page.locator("dialog details pre").first.inner_text()
+    with page.expect_download() as pending:
+        page.click("dialog .primary.compatible")
+    assert hashlib.sha256(Path(pending.value.path()).read_bytes()).hexdigest() == legacy["sha256"]
+    page.keyboard.press("Escape")
+    page.wait_for_url(lambda address: 'id=' not in address)
+    page.wait_for_function("document.activeElement.classList.contains('detail')")
+    for row in (i for i in catalog if "legacy" in i):
+        page.fill("#search", row["id"])
+        target = page.locator(".card").filter(has=page.locator(f'[data-id="{row["id"]}"]')).first
+        with page.expect_download() as pending:
+            target.locator(".download").click()
+        old = pending.value
+        assert old.suggested_filename == row["id"] + "-0.8.snapling"
+        assert hashlib.sha256(Path(old.path()).read_bytes()).hexdigest() == row["legacy"]["sha256"]
+    page.goto(base + "?lang=en-US#v=0.8&id=studio.lan-transfer")
+    page.wait_for_selector("dialog[open]")
+    assert not page.locator("dialog .compatible").count()
+    assert "0.9.0" in page.locator("#body").inner_text()
+    page.click("dialog .primary")
+    page.wait_for_selector("dialog details")
+    assert "v=0.8" not in page.url
+    page.click("#close")
+    page.wait_for_url(lambda address: 'id=' not in address)
+    page.route("**/catalog.json", lambda route: route.fulfill(status=503))
+    page.reload()
+    page.wait_for_selector("#empty button")
+    page.unroute("**/catalog.json")
+    page.click("#empty button")
+    page.wait_for_selector(".detail")
     page.route("**/plugins/**/*.snapling", lambda route: route.fulfill(status=200, body="{}"))
     page.fill("#search", "studio.lan-transfer")
     rejected = []
@@ -137,7 +205,16 @@ def test(browser, base, save):
     page.click(".download")
     page.locator('#toast').filter(has_text='mismatch').wait_for()
     assert not rejected
+    page.click(".detail")
+    page.wait_for_selector("dialog .warning")
+    assert page.locator("dialog .actions .primary").is_disabled()
     page.unroute("**/plugins/**/*.snapling")
+    page.locator("dialog .warning + button").click()
+    page.wait_for_selector("dialog details")
+    assert page.locator("dialog .actions .primary").is_enabled()
+    assert not rejected
+    page.click("#close")
+    page.wait_for_url(lambda address: 'id=' not in address)
     page.click("#clear")
     page.click("#install")
     assert page.locator("dialog li").count() == 3
@@ -159,7 +236,7 @@ def test(browser, base, save):
     assert not [u for u in urls if not u.startswith("blob:") and urlsplit(u).netloc != urlsplit(base).netloc]
     assert not errors, errors
     context.close()
-    print("Downloads, SHA-256, rejection, search, paging, history and private previews passed.")
+    print("Downloads, both variants, rejection, retry, search, paging, history and private previews passed.")
     if issues:
         print("Layout issues", len(issues), issues[:12])
         raise AssertionError("Review clipped content")

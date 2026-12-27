@@ -2,11 +2,11 @@
 
 简体中文 · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-[打开插件库](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN) · [轻划官网](https://jeffguo7.github.io/Snapling/zh/) · [主程序源码](https://github.com/JeffGuo7/Snapling) · [制作插件](skills/snapling-plugin/SKILL.md) · [投稿与推荐](CONTRIBUTING.md)
+[打开插件库](https://plugins.snapling.net/?lang=zh-CN) · [轻划官网](https://snapling.net/zh/) · [主程序源码](https://github.com/JeffGuo7/Snapling) · [制作插件](skills/snapling-plugin/SKILL.md) · [投稿与推荐](CONTRIBUTING.md)
 
 一个工具，一个 `.snapling` 文件。先看样例、运行方式和数据去向，再按需导入。用四种语言搜索名称、描述或作者，按 `/` 聚焦搜索框，按 Page Up、Page Down 翻页。分享详情时不会带上搜索词。
 
-[![轻划插件库，按运行方式筛选，支持四语搜索和分页](previews/catalog-zh.png)](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN)
+[![轻划插件库，按运行方式筛选，支持四语搜索和分页](previews/catalog-zh.png)](https://plugins.snapling.net/?lang=zh-CN)
 
 ## 安装一个工具
 
@@ -14,24 +14,26 @@
 2. 在 Windows 上双击文件。也可以按 **Alt + Q** 打开「插件」，按 **Ctrl + I** 多选，或直接拖入文件。
 3. 核对用途和权限，确认导入。以后在搜索框输入名称或关键词，按回车运行。用 **Ctrl + D** 固定到首页。
 
-多语言名称、批量导入和局域网传文件需要 Windows 版轻划 0.9.0+。使用 0.8.0 时，在文本插件详情底部点「下载 0.8.0 兼容版」。[11 个兼容文件](legacy/)保留相同操作和 ID，使用旧版图标和默认名称。同一工具只安装一份。
+先试再装。[JSON 美化](https://plugins.snapling.net/?lang=zh-CN#id=example.json)等 8 款本机工具支持直接改写示例，输入只在当前浏览器中处理。
+
+用官网安装包的用户可直接打开 [0.8 兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.8)，下载 11 款文字工具的[兼容文件](legacy/)。它们保留原有操作和 ID，使用默认名称和旧版图标。同一工具只装一份。多语言名称、批量导入和局域网传文件需要 Windows 版轻划 0.9.0 及以上。
 
 ## 官方插件
 
 | 详情与下载 | 关键词 | 运行方式 | 仓库 |
 | --- | --- | --- | --- |
-| [局域网传文件](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=studio.lan-transfer) | `lan` | 局域网 | [说明与源文件](plugins/official/studio.lan-transfer/) |
-| [JSON 美化](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=example.json) | `json` | 本机 | [说明与源文件](plugins/official/example.json/) |
-| [JSON 压缩](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=studio.json-minify) | `minify` | 本机 | [说明与源文件](plugins/official/studio.json-minify/) |
-| [字符统计](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=studio.character-count) | `count` | 本机 | [说明与源文件](plugins/official/studio.character-count/) |
-| [整理空格](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=studio.tidy-space) | `squeeze` | 本机 | [说明与源文件](plugins/official/studio.tidy-space/) |
-| [标题转短链名](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=example.slug) | `slug` | 本机 | [说明与源文件](plugins/official/example.slug/) |
-| [URL 编码](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=studio.url-encode) | `encode` | 本机 | [说明与源文件](plugins/official/studio.url-encode/) |
-| [URL 解码](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=studio.url-decode) | `decode` | 本机 | [说明与源文件](plugins/official/studio.url-decode/) |
-| [新品商品名](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=shopdesk.new-product-title) | `xinpin` | 本机 | [说明与源文件](plugins/official/shopdesk.new-product-title/) |
-| [提炼要点](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=studio.summary) | `summary` | 模型 | [说明与源文件](plugins/official/studio.summary/) |
-| [校对原文](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=studio.proofread) | `proofread` | 模型 | [说明与源文件](plugins/official/studio.proofread/) |
-| [中文润色](https://jeffguo7.github.io/Snapling-Plugins/?lang=zh-CN#id=example.polish) | `polish` | 模型 | [说明与源文件](plugins/official/example.polish/) |
+| [局域网传文件](https://plugins.snapling.net/?lang=zh-CN#id=studio.lan-transfer) | `lan` | 局域网 | [说明与源文件](plugins/official/studio.lan-transfer/) |
+| [JSON 美化](https://plugins.snapling.net/?lang=zh-CN#id=example.json) | `json` | 本机 | [说明与源文件](plugins/official/example.json/) |
+| [JSON 压缩](https://plugins.snapling.net/?lang=zh-CN#id=studio.json-minify) | `minify` | 本机 | [说明与源文件](plugins/official/studio.json-minify/) |
+| [字符统计](https://plugins.snapling.net/?lang=zh-CN#id=studio.character-count) | `count` | 本机 | [说明与源文件](plugins/official/studio.character-count/) |
+| [整理空格](https://plugins.snapling.net/?lang=zh-CN#id=studio.tidy-space) | `squeeze` | 本机 | [说明与源文件](plugins/official/studio.tidy-space/) |
+| [标题转短链名](https://plugins.snapling.net/?lang=zh-CN#id=example.slug) | `slug` | 本机 | [说明与源文件](plugins/official/example.slug/) |
+| [URL 编码](https://plugins.snapling.net/?lang=zh-CN#id=studio.url-encode) | `encode` | 本机 | [说明与源文件](plugins/official/studio.url-encode/) |
+| [URL 解码](https://plugins.snapling.net/?lang=zh-CN#id=studio.url-decode) | `decode` | 本机 | [说明与源文件](plugins/official/studio.url-decode/) |
+| [新品商品名](https://plugins.snapling.net/?lang=zh-CN#id=shopdesk.new-product-title) | `xinpin` | 本机 | [说明与源文件](plugins/official/shopdesk.new-product-title/) |
+| [提炼要点](https://plugins.snapling.net/?lang=zh-CN#id=studio.summary) | `summary` | 模型 | [说明与源文件](plugins/official/studio.summary/) |
+| [校对原文](https://plugins.snapling.net/?lang=zh-CN#id=studio.proofread) | `proofread` | 模型 | [说明与源文件](plugins/official/studio.proofread/) |
+| [中文润色](https://plugins.snapling.net/?lang=zh-CN#id=example.polish) | `polish` | 模型 | [说明与源文件](plugins/official/example.polish/) |
 
 - **本机**　按清单处理输入，无需 API 密钥。JSON 工具可能改变键顺序和数字写法，字符统计按 Unicode 码点计算。
 - **模型**　每次执行前询问，确认后会把输入和指令发送给配置的服务商，可能计费。

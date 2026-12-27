@@ -1,6 +1,6 @@
 # 让其他人用上你的轻划插件
 
-[English](#contribute-a-plugin) · [制作规范](skills/snapling-plugin/SKILL.md) · [插件库](https://jeffguo7.github.io/Snapling-Plugins/) · [社区目录](plugins/community/)
+[English](#contribute-a-plugin) · [制作规范](skills/snapling-plugin/SKILL.md) · [插件库](https://plugins.snapling.net/) · [社区目录](plugins/community/)
 
 | 你手里的内容 | 合适的入口 | 会发生什么 |
 | --- | --- | --- |

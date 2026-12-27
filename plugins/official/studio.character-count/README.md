@@ -1,6 +1,6 @@
 # 字符统计 · Character count
 
-[下载插件 · Download](https://jeffguo7.github.io/Snapling-Plugins/plugins/official/studio.character-count/studio.character-count.snapling) · Snapling 0.9.0+ · 搜索 `count`
+[下载插件 · Download](https://plugins.snapling.net/plugins/official/studio.character-count/studio.character-count.snapling) · Snapling 0.9.0+ · 搜索 `count`
 
 按 Unicode 码点计数，包含空格和标点。Count Unicode code points, including spaces and punctuation.
 

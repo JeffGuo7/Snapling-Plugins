@@ -1,6 +1,6 @@
 # 提炼要点 · Key points
 
-[下载插件 · Download](https://jeffguo7.github.io/Snapling-Plugins/plugins/official/studio.summary/studio.summary.snapling) · Snapling 0.9.0+ · 搜索 `summary`
+[下载插件 · Download](https://plugins.snapling.net/plugins/official/studio.summary/studio.summary.snapling) · Snapling 0.9.0+ · 搜索 `summary`
 
 用原文语言提炼最多三个要点，保留关键数字和日期。Get up to three key points in the original language, with dates and numbers.
 

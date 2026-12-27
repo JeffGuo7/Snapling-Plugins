@@ -1,6 +1,6 @@
 # 校对原文 · Proofread text
 
-[下载插件 · Download](https://jeffguo7.github.io/Snapling-Plugins/plugins/official/studio.proofread/studio.proofread.snapling) · Snapling 0.9.0+ · 搜索 `proofread`
+[下载插件 · Download](https://plugins.snapling.net/plugins/official/studio.proofread/studio.proofread.snapling) · Snapling 0.9.0+ · 搜索 `proofread`
 
 修正错字、语法和标点，保持原文语言与语气。Fix spelling, grammar and punctuation while keeping the original language and tone.
 
