@@ -10,7 +10,7 @@
 
 [JSON 정렬](https://plugins.snapling.net/?lang=ko-KR#id=example.json)을 비롯한 로컬 도구 8개를 설치 전에 사용해 보세요. 예시를 수정하면 바로 결과를 볼 수 있습니다. 입력한 내용은 브라우저 안에서만 처리됩니다.
 
-[Windows용 Snapling 0.9.0](https://snapling.net/ko/#start)은 기본 목록의 플러그인 12개를 모두 지원합니다. 다국어 표시, 일괄 가져오기, LAN 파일 전송을 사용할 수 있습니다. 0.8을 사용 중이라면 [구버전 호환 목록](https://plugins.snapling.net/?lang=ko-KR#v=0.8)에서 텍스트 도구 11개를 받을 수 있습니다. 같은 플러그인은 한 버전만 설치하세요.
+[Windows용 Snapling 0.9.1](https://snapling.net/ko/#start)은 기본 목록의 플러그인 12개를 모두 지원합니다. 다국어 표시, 일괄 가져오기, LAN 파일 전송을 사용할 수 있습니다. 0.8을 사용 중이라면 [구버전 호환 목록](https://plugins.snapling.net/?lang=ko-KR#v=0.8)에서 텍스트 도구 11개를 받을 수 있습니다. 같은 플러그인은 한 버전만 설치하세요.
 
 | 상세 정보 및 다운로드 | 검색어 | 실행 방식 | 소스 |
 | --- | --- | --- | --- |

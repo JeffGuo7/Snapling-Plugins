@@ -1,6 +1,6 @@
 // Built-in interface copy. Plugin-provided translations are display data only.
 export const tags = ['zh-CN', 'en-US', 'ja-JP', 'ko-KR']
-export const release = '0.9.0'
+export const release = '0.9.1'
 export const copy = {
   "name": ["轻划","Snapling","Snapling","Snapling"],
   "title": ["插件库","Plugins","プラグイン","플러그인"],
@@ -54,7 +54,7 @@ export const copy = {
   "instruction": ["发给模型的指令","Prompt sent to the model","モデルに送信する指示","모델에 보내는 프롬프트"],
   "lanHelp": ["在电脑上搜 lan，选好网卡，点击「开始共享」。手机连同一网络，扫码打开网页。收到文件后，在结束共享前另存为。","Search for lan, choose a network and start sharing. Scan the QR code on the same network. Save received files before you stop sharing.","lan を検索し、ネットワークを選んで共有を開始。同じネットワークのスマホで QR コードを読み取ります。共有終了前に受信ファイルを保存してください。","lan을 검색하고 네트워크를 선택한 후 공유를 시작하세요. 같은 네트워크에서 QR 코드를 스캔하세요. 종료 전에 받은 파일을 저장하세요."],
   "manifest": ["查看插件文件和 SHA-256","View file and SHA-256","ファイルと SHA-256 を表示","파일과 SHA-256 보기"],
-  "intro1": [`轻划 ${release} 可使用新版列表里的全部插件。还在用 0.8 时，请选择「旧版 0.8」。`,`Snapling ${release} supports all plugins in the latest catalog. On 0.8, choose Legacy 0.8.`,`Snapling ${release} は最新一覧の全プラグインに対応しています。0.8 をお使いの方は「旧版 0.8」を選択してください。`,`Snapling ${release}에서 최신 목록의 모든 플러그인을 쓸 수 있습니다. 0.8 사용자는 ‘구버전 0.8’을 선택하세요.`],
+  "intro1": ["轻划 0.9.0 及以上版本可使用全部插件。仍在用 0.8 时，请选择「旧版 0.8」。","Snapling 0.9.0 and later support every plugin. On 0.8, choose Legacy 0.8.","Snapling 0.9.0 以降では全プラグインを利用できます。0.8 をお使いの方は「旧版 0.8」を選択してください。","Snapling 0.9.0 이상에서는 모든 플러그인을 사용할 수 있습니다. 0.8 사용자는 ‘구버전 0.8’을 선택하세요."],
   "intro2": ["双击下载的 .snapling 文件。新版也可以拖入插件页，或按 Ctrl + I 批量导入。","Double-click the .snapling file. In the latest version, drag files into Plugins or press Ctrl + I to add several.",".snapling ファイルをダブルクリックします。最新版ではプラグイン画面にドラッグするか、Ctrl + I でまとめて追加できます。","내려받은 .snapling 파일을 두 번 클릭하세요. 최신 버전에서는 플러그인 화면으로 끌어오거나 Ctrl + I로 여러 파일을 가져올 수 있습니다."],
   "intro3": ["核对用途和权限后确认。按 Alt+Q 搜索名称，回车运行。","Review what it does and confirm. Press Alt+Q, search for its name and hit Enter.","内容と権限を確認します。Alt+Q で名前を検索し、Enter で実行します。","기능과 권한을 확인하세요. Alt+Q로 이름을 검색한 다음 Enter를 누르세요."],
   "compatible": ["下载 0.8.0 兼容版","Download for 0.8.0","0.8.0 互換版を入手","0.8.0 호환 버전 다운로드"],

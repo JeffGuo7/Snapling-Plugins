@@ -5,6 +5,7 @@ from contextlib import contextmanager
 import hashlib
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import re
 from pathlib import Path
 import threading
 from urllib.parse import urlsplit
@@ -12,6 +13,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+RELEASE = re.search(r"export const release = '(\d+\.\d+\.\d+)'", (ROOT / 'site/strings.mjs').read_text(encoding='utf-8')).group(1)
 LANGS = ["zh-CN", "en-US", "ja-JP", "ko-KR"]
 
 
@@ -42,7 +44,7 @@ def check(page, lang, width, theme, save, issues):
     assert page.locator("html").get_attribute("lang") == lang
     assert page.locator(".brand").get_attribute("href") == f"https://snapling.net/{lang[:2]}/"
     assert page.locator(".get-app").first.get_attribute("href") == f"https://snapling.net/{lang[:2]}/#start"
-    assert "0.9.0" in page.locator('#versions [data-version="current"]').inner_text()
+    assert RELEASE in page.locator('#versions [data-version="current"]').inner_text()
     assert not page.locator("img").evaluate_all("els=>els.some(i=>i.complete && !i.naturalWidth)")
     failures = page.evaluate("""() => Array.from(document.querySelectorAll(
       'body, .wrap, .top, .filterbar, #versions, #versions button, .intro, .detail, .description,.foot,.language, .credit, .sorting, .card'

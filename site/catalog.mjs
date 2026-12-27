@@ -1,4 +1,4 @@
-import {tags, copy} from './strings.mjs?v=3'
+import {tags, copy} from './strings.mjs?v=4'
 import {display, filename, groups, modes, index, select, verify, draft, packageFor} from './model.mjs?v=3'
 import {canTry, exampleFor} from './examples.mjs'
 

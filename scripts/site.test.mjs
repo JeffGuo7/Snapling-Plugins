@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { display, filename, draft, index, select, verify, packageFor } from '../site/model.mjs'
 import { exampleFor } from '../site/examples.mjs'
-import { tags, copy } from '../site/strings.mjs'
+import { tags, copy, release } from '../site/strings.mjs'
 
 const file = name => readFile(new URL('../' + name, import.meta.url))
 const catalog = JSON.parse(await file('catalog.json'))
@@ -20,6 +20,12 @@ test('four complete translations with matching placeholders', async () => {
     }
   }
   const html = String(await file('index.html'))
+  assert.ok(html.includes('data-version="current" data-t="current" aria-pressed="true">' + copy.current[0] + '</button>'))
+  for (const label of copy.current) assert.ok(label.includes(release))
+  for (const page of ['README.md', 'README.en.md', 'README.ja.md', 'README.ko.md']) {
+    const link = String(await file(page)).split('\n').find(line => line.includes('/#start)'))
+    assert.ok(link?.includes(release), page)
+  }
   for (const [, key] of html.matchAll(/data-t="([^"]+)"/g)) assert.ok(copy[key], key)
   assert.equal(display(local, 'ja-JP').name, 'スラッグ作成')
   assert.equal(display(local, 'zh-CN').name, local.name)
