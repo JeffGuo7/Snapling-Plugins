@@ -43,6 +43,7 @@ def check(page, lang, width, theme, save, issues):
     page.select_option("#lang", lang)
     assert page.locator("html").get_attribute("lang") == lang
     assert page.locator(".brand").get_attribute("href") == f"https://snapling.net/{lang[:2]}/"
+    assert page.locator("#contact").get_attribute("href") == f"https://snapling.net/{lang[:2]}/#contact"
     assert page.locator(".get-app").first.get_attribute("href") == f"https://snapling.net/{lang[:2]}/#start"
     assert RELEASE in page.locator('#versions [data-version="current"]').inner_text()
     assert not page.locator("img").evaluate_all("els=>els.some(i=>i.complete && !i.naturalWidth)")

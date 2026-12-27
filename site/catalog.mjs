@@ -1,4 +1,4 @@
-import {tags, copy} from './strings.mjs?v=4'
+import {tags, copy} from './strings.mjs?v=5'
 import {display, filename, groups, modes, index, select, verify, draft, packageFor} from './model.mjs?v=3'
 import {canTry, exampleFor} from './examples.mjs'
 
@@ -61,6 +61,7 @@ function localize() {
   document.title = t('title') + ' · ' + t('name')
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t)
   $('.brand').href = home + lang.split('-')[0] + '/'
+  $('#contact').href = $('.brand').href + '#contact'
   for (const el of document.querySelectorAll('.get-app')) el.href = $('.brand').href + '#start'
   label($('#versions'), t('versionFilter'))
   $('#lang').value = lang

@@ -9,6 +9,7 @@ export const copy = {
   "app": ["下载轻划","Get Snapling","本体を入手","Snapling 받기"],
   "skill": ["制作插件","Authoring skill","プラグイン制作","플러그인 만들기"],
   "contribute": ["提交插件","Contribute","投稿する","플러그인 제출"],
+  "contact": ["联系作者","Contact","お問い合わせ","개발자 문의"],
   "feedback": ["反馈","Feedback","フィードバック","피드백"],
   "search": ["搜索插件、用途或关键词","Find a plugin or task","名前や用途で検索","이름이나 용도로 검색"],
   "clear": ["清空搜索","Clear search","検索をクリア","검색어 지우기"],

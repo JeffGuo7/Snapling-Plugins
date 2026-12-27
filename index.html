@@ -20,7 +20,10 @@
   <link rel="preload" as="font" type="font/woff2" href="./site/assets/en.woff2" crossorigin>
   <link rel="stylesheet" href="./site/catalog.css?v=3">
   <title>插件库 · 轻划 Snapling</title>
-  <script type="module" src="./site/catalog.mjs?v=4"></script>
+  <link rel="modulepreload" href="./site/strings.mjs?v=5">
+  <link rel="modulepreload" href="./site/model.mjs?v=3">
+  <link rel="modulepreload" href="./site/examples.mjs">
+  <script type="module" src="./site/catalog.mjs?v=5"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -105,6 +108,7 @@
     <span>Snapling <span aria-hidden="true">·</span> <a href="./LICENSE">MIT</a></span>
     <a class="get-app" href="https://snapling.net/#start" data-t="app">下载轻划</a>
     <a href="https://github.com/JeffGuo7/Snapling-Plugins/tree/main/skills/snapling-plugin" data-t="skill">制作插件</a>
+    <a id="contact" href="https://snapling.net/#contact" data-t="contact">联系作者</a>
     <a href="https://github.com/JeffGuo7/Snapling-Plugins/issues/new/choose" data-t="feedback">反馈</a>
     <a class="mobile-repo" href="https://github.com/JeffGuo7/Snapling-Plugins">GitHub</a>
   </footer>
