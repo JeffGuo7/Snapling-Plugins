@@ -1,8 +1,8 @@
 // Pure catalog operations shared by the UI and node --test.
-export const modes = ['all', 'steps', 'prompt', 'lan-transfer']
+export const modes = ['all', 'steps', 'prompt', 'lan-transfer', 'inventory-check']
 export const groups = ['all', 'official', 'community']
 export const pageSize = 6
-const picks = ['studio.lan-transfer', 'example.json', 'example.polish', 'studio.character-count',
+const picks = ['studio.lan-transfer', 'shopdesk.inventory-check', 'example.json', 'example.polish', 'studio.character-count',
   'example.slug', 'studio.summary', 'studio.url-encode', 'studio.url-decode', 'studio.tidy-space',
   'studio.proofread', 'studio.json-minify', 'shopdesk.new-product-title']
 
@@ -22,7 +22,8 @@ export function index(plugins) {
   return plugins.map(item => {
     const {id, mode, group, icon, sha256, bytes, file} = item
     if (typeof id !== 'string' || !filename(id) || id.length > 64 || seen.has(id) ||
-        !['0.8.0', '0.9.0'].includes(item.minVersion) ||
+        !['0.8.0', '0.9.0', '0.10.0'].includes(item.minVersion) ||
+        ((mode === 'inventory-check' || icon === 'inventory') && item.minVersion !== '0.10.0') ||
         (mode === 'lan-transfer' && item.minVersion === '0.8.0') ||
         !modes.slice(1).includes(mode) || !groups.slice(1).includes(group) ||
         !/^[a-z-]+$/.test(icon) || !/^[a-f0-9]{64}$/.test(sha256) ||
@@ -32,7 +33,7 @@ export function index(plugins) {
     }
     if (item.legacy !== undefined) {
       const old = item.legacy
-      if (group !== 'official' || item.minVersion === '0.8.0' || mode === 'lan-transfer' || !old ||
+      if (group !== 'official' || item.minVersion === '0.8.0' || !['steps','prompt'].includes(mode) || !old ||
           old.file !== 'legacy/' + id + '-0.8.snapling' ||
           !Number.isInteger(old.bytes) || old.bytes <= 0 || old.bytes > 32768 ||
           !/^[a-f0-9]{64}$/.test(old.sha256)) throw Error('Invalid compatibility file')
@@ -47,6 +48,7 @@ export function index(plugins) {
 // A community package can support 0.8 natively. The legacy descriptor is
 // only used when there really is a separate, independently verified file.
 export function packageFor(item, version) {
+  if (version === '0.9' && item.minVersion === '0.10.0') return null
   if (version !== '0.8' || item.minVersion === '0.8.0') return item
   if (!item.legacy) return null
   const {file, bytes, sha256} = item.legacy
@@ -55,7 +57,7 @@ export function packageFor(item, version) {
 
 export function select(items, {query = '', group, mode, page, version}) {
   const terms = fold(query).split(/\s+/).filter(Boolean)
-  const matching = items.filter(item => (version !== '0.8' || item.minVersion === '0.8.0' || item.legacy)
+  const matching = items.filter(item => packageFor(item, version)
     && (!group || group === 'all' || item.group === group)
     && terms.every(term => item.searchText.includes(term)))
   const counts = modes.map(key => key === 'all' ? matching.length : matching.filter(p => p.mode === key).length)
@@ -90,7 +92,7 @@ export function draft(name, buffer) {
       !Array.isArray(data.aliases) || !data.aliases.every(x => typeof x === 'string') ||
       Object.keys(data).some(k => !allowed.includes(k)) ||
       ['steps', 'prompt', 'capability'].filter(k => Object.hasOwn(data, k)).length !== 1 ||
-      'capability' in data && data.capability !== 'lan-transfer' ||
+      'capability' in data && (!['lan-transfer', 'inventory-check'].includes(data.capability) || 'example' in data) ||
       'steps' in data && (!Array.isArray(data.steps) || !data.example) ||
       'prompt' in data && typeof data.prompt !== 'string' ||
       /[\u061c\u200b-\u200f\u2028-\u202e\u2066-\u2069\ufeff]/u.test(text)) throw Error('Invalid draft')

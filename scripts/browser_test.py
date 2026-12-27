@@ -140,6 +140,24 @@ def test(browser, base, save):
         page.wait_for_url(lambda address: 'id=' not in address)
     # The legacy link is reusable and the compatibility switch survives
     # full navigation, languages, history and clean detail links.
+    page.goto(base + "?lang=en-US#v=0.9&id=shopdesk.inventory-check")
+    page.wait_for_selector('#body')
+    assert "0.10.0" in page.locator("#body").inner_text()
+    assert page.locator('#body button.download').count() == 0
+    page.keyboard.press("Escape")
+    page.fill("#search", "shopdesk.inventory-check")
+    page.wait_for_selector("#empty button")
+    page.click("#empty button")
+    page.wait_for_selector(".detail")
+    assert page.locator(".detail").count() == 1 and "v=0.9" not in page.url
+    page.click(".detail")
+    page.wait_for_selector("#body .privacy")
+    page.wait_for_selector("#body .stock-preview")
+    page.wait_for_function("document.querySelector('.stock-preview').naturalWidth > 800")
+    details = page.locator("#body").inner_text()
+    assert page.locator("#body .stock-feedback").get_attribute('href').endswith("template=inventory.yml")
+    assert "Try sample" in details and "B minus A" in details and "HTTP" not in details
+    page.keyboard.press("Escape")
     page.goto(base + "?lang=en-US#v=0.8")
     page.wait_for_selector("article.card")
     assert page.locator('#versions [aria-pressed="true"]').get_attribute('data-version') == "0.8"

@@ -126,6 +126,51 @@
       "sha256": "ac24ca6a7e237caf449d926e2ebd37453ac873e344e85e5d140605757d4b2806"
     },
     {
+      "id": "shopdesk.inventory-check",
+      "version": "1.0.0",
+      "name": "库存核对",
+      "description": "对比两张库存表，按货号找数量变化、缺项和重复项，可导出 Excel",
+      "aliases": [
+        "库存",
+        "盘点",
+        "对账",
+        "库存对比",
+        "库存差异",
+        "SKU",
+        "kucun",
+        "kchd",
+        "stock",
+        "inventory",
+        "stocktake",
+        "stock check"
+      ],
+      "icon": "inventory",
+      "locales": {
+        "en-US": {
+          "name": "Inventory check",
+          "description": "Compare stock by SKU, review missing or duplicate items and export differences to Excel."
+        },
+        "ja-JP": {
+          "name": "在庫照合",
+          "description": "2つの表を品番で照合し、数量の差、欠落、重複を確認して Excel に出力します。"
+        },
+        "ko-KR": {
+          "name": "재고 대조",
+          "description": "두 표의 상품 코드를 기준으로 수량 차이, 누락, 중복을 확인하고 Excel로 내보냅니다."
+        }
+      },
+      "group": "official",
+      "mode": "inventory-check",
+      "host": "windows-0.10.0+",
+      "minVersion": "0.10.0",
+      "author": "JeffGuo7",
+      "source": "https://github.com/JeffGuo7/Snapling-Plugins",
+      "license": "MIT",
+      "file": "plugins/official/shopdesk.inventory-check/shopdesk.inventory-check.snapling",
+      "bytes": 1029,
+      "sha256": "023a45e531146328018f9e2b2911953b1368fe1a17ed26089706e41b8eb17da8"
+    },
+    {
       "id": "shopdesk.new-product-title",
       "version": "1.1.0",
       "name": "新品商品名",

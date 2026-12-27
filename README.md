@@ -16,12 +16,15 @@
 
 先试再装。[JSON 美化](https://plugins.snapling.net/?lang=zh-CN#id=example.json)等 8 款本机工具支持直接改写示例，输入只在当前浏览器中处理。
 
-使用 [轻划 0.9.2 正式版](https://snapling.net/zh/#start) 可直接安装默认列表中的 12 款插件，支持四语名称、批量导入和局域网传文件。仍在使用 0.8 的用户可从 [旧版兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.8) 下载 11 个[兼容文件](legacy/)。同一插件只安装一个版本。
+使用 [轻划 0.10.0 正式版](https://snapling.net/zh/#start) 可直接安装默认列表中的 13 款插件，支持四语名称、批量导入和局域网传文件。仍在使用 0.8 的用户可从 [旧版兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.8) 下载 11 个[兼容文件](legacy/)。同一插件只安装一个版本。
+
+**新增 · 库存核对** 需要 0.10.0+。搜索 `SKU` 并载入示例，或拖入两张表，按货号比较数量，导出差异。只在本机处理，无需 API 密钥。
 
 ## 官方插件
 
 | 详情与下载 | 关键词 | 运行方式 | 仓库 |
 | --- | --- | --- | --- |
+| [库存核对](https://plugins.snapling.net/?lang=zh-CN#id=shopdesk.inventory-check) | `SKU` | 本机表格 | [说明与源文件](plugins/official/shopdesk.inventory-check/) |
 | [局域网传文件](https://plugins.snapling.net/?lang=zh-CN#id=studio.lan-transfer) | `lan` | 局域网 | [说明与源文件](plugins/official/studio.lan-transfer/) |
 | [JSON 美化](https://plugins.snapling.net/?lang=zh-CN#id=example.json) | `json` | 本机 | [说明与源文件](plugins/official/example.json/) |
 | [JSON 压缩](https://plugins.snapling.net/?lang=zh-CN#id=studio.json-minify) | `minify` | 本机 | [说明与源文件](plugins/official/studio.json-minify/) |

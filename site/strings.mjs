@@ -1,6 +1,6 @@
 // Built-in interface copy. Plugin-provided translations are display data only.
 export const tags = ['zh-CN', 'en-US', 'ja-JP', 'ko-KR']
-export const release = '0.9.2'
+export const release = '0.10.0'
 export const copy = {
   "name": ["轻划","Snapling","Snapling","Snapling"],
   "title": ["插件库","Plugins","プラグイン","플러그인"],
@@ -20,6 +20,7 @@ export const copy = {
   "all": ["全部","All","すべて","전체"],
   "steps": ["本机处理","Local","ローカル","로컬"],
   "prompt": ["在线模型","AI model","AI モデル","AI 모델"],
+  "inventory-check": ["表格","Tables","表計算","표"],
   "lan-transfer": ["局域网","LAN","LAN","LAN"],
   "categories": ["按数据去向筛选","Filter by data use","データの扱いで絞り込む","데이터 처리 방식 필터"],
   "authorFilter": ["按来源筛选","Filter by author","作者で絞り込む","작성자 필터"],
@@ -50,12 +51,15 @@ export const copy = {
   "privacy": ["数据去向","Data use","データの扱い","데이터 처리"],
   "privacy-steps": ["输入只在本机处理，无需密钥。","Your text stays on this device. No API key required.","テキストは端末内で処理します。API キーは不要です。","텍스트는 기기에서만 처리합니다. API 키가 필요 없습니다."],
   "privacy-prompt": ["每次确认后，轻划会将指令和输入发给所选服务商，可能计费。请勿输入敏感信息。","After you confirm each run, Snapling sends the prompt and text to your provider. Fees may apply. Keep sensitive data out.","実行ごとに確認後、指示文と入力を指定のプロバイダーに送信します。料金がかかる場合があります。機密情報を入力しないでください。","실행할 때마다 확인 후 프롬프트와 입력을 선택한 제공업체로 전송합니다. 요금이 발생할 수 있으니 민감한 정보는 입력하지 마세요."],
+  "stockFeedback": ["反馈使用体验（公开，请勿附原表）","Give feedback publicly without sharing your files","利用感を共有する（公開・実データ不要）","사용 후기 남기기 (공개, 원본 첨부 금지)"],
+  "stockHelp": ["差值为 B 减 A。点任一行可核对原表行号。重复货号不会自动相加，按 Ctrl + S 可将筛选的所有页另存为新工作簿。","The difference is B minus A. Select a row to see its source row numbers. Duplicate SKUs stay separate. Press Ctrl + S to save every filtered page to a new workbook.","差分は B から A を引いた値です。行をクリックすると元の行番号を確認できます。重複する品番は合算しません。Ctrl + S で絞り込んだ全ページを新しいブックに保存できます。","차이는 B에서 A를 뺀 값입니다. 행을 누르면 원본 행 번호를 볼 수 있습니다. 중복 코드는 합산하지 않습니다. Ctrl + S로 필터링된 모든 페이지를 새 통합 문서에 저장하세요."],
+  "privacy-inventory-check": ["在轻划中搜索 SKU，可先点「载入示例」。拖入两张 XLSX、CSV 或 TSV 表，核对货号和数量列。数据仅在本机处理，差异可另存为 Excel，原文件保持不变。","Search for SKU in Snapling and choose Try sample. Drop two XLSX, CSV or TSV files and confirm the SKU and quantity columns. Processing stays on your device. Save differences to a new Excel file without changing the originals.","Snapling で SKU を検索し、サンプルを試せます。XLSX・CSV・TSV の表を2つドロップして品番と数量の列を確認します。照合は端末内で行い、差分は新しい Excel ファイルに保存できます。","Snapling에서 SKU를 검색해 예시를 불러오세요. XLSX, CSV, TSV 파일 두 개를 끌어 놓고 상품 코드와 수량 열을 확인하세요. 기기에서만 처리하며 원본을 유지한 채 차이를 새 Excel 파일로 저장합니다."],
   "privacy-lan-transfer": ["手动开启共享后，持有链接的设备可通过明文 HTTP 传输文件。只在可信局域网使用，30 分钟后自动结束。","Sharing starts when you choose. Anyone with the link can transfer files over unencrypted HTTP on the network. Use trusted networks only. Sessions expire after 30 minutes.","共有開始後、リンクを持つ端末と暗号化されていない HTTP で送受信します。信頼できる LAN のみで利用してください。30 分で終了します。","공유를 시작하면 링크가 있는 기기가 암호화되지 않은 HTTP로 파일을 주고받을 수 있습니다. 신뢰할 수 있는 네트워크에서만 사용하세요. 30분 후 종료됩니다."],
   "example": ["输入与结果","Input and output","入力と出力の例","입력과 결과"],
   "instruction": ["发给模型的指令","Prompt sent to the model","モデルに送信する指示","모델에 보내는 프롬프트"],
   "lanHelp": ["在电脑上搜 lan，选好网卡，点击「开始共享」。手机连同一网络，扫码打开网页。收到文件后，在结束共享前另存为。","Search for lan, choose a network and start sharing. Scan the QR code on the same network. Save received files before you stop sharing.","lan を検索し、ネットワークを選んで共有を開始。同じネットワークのスマホで QR コードを読み取ります。共有終了前に受信ファイルを保存してください。","lan을 검색하고 네트워크를 선택한 후 공유를 시작하세요. 같은 네트워크에서 QR 코드를 스캔하세요. 종료 전에 받은 파일을 저장하세요."],
   "manifest": ["查看插件文件和 SHA-256","View file and SHA-256","ファイルと SHA-256 を表示","파일과 SHA-256 보기"],
-  "intro1": ["轻划 0.9.0 及以上版本可使用全部插件。仍在用 0.8 时，请选择「旧版 0.8」。","Snapling 0.9.0 and later support every plugin. On 0.8, choose Legacy 0.8.","Snapling 0.9.0 以降では全プラグインを利用できます。0.8 をお使いの方は「旧版 0.8」を選択してください。","Snapling 0.9.0 이상에서는 모든 플러그인을 사용할 수 있습니다. 0.8 사용자는 ‘구버전 0.8’을 선택하세요."],
+  "intro1": ["请先选择已安装的轻划版本。库存核对需要 0.10.0 或更新版本。","Choose your installed Snapling version. Inventory check requires 0.10.0 or later.","お使いの Snapling のバージョンを選択してください。在庫照合には 0.10.0 以降が必要です。","설치한 Snapling 버전을 선택하세요. 재고 대조는 0.10.0 이상에서 지원됩니다."],
   "intro2": ["双击下载的 .snapling 文件。新版也可以拖入插件页，或按 Ctrl + I 批量导入。","Double-click the .snapling file. In the latest version, drag files into Plugins or press Ctrl + I to add several.",".snapling ファイルをダブルクリックします。最新版ではプラグイン画面にドラッグするか、Ctrl + I でまとめて追加できます。","내려받은 .snapling 파일을 두 번 클릭하세요. 최신 버전에서는 플러그인 화면으로 끌어오거나 Ctrl + I로 여러 파일을 가져올 수 있습니다."],
   "intro3": ["核对用途和权限后确认。按 Alt+Q 搜索名称，回车运行。","Review what it does and confirm. Press Alt+Q, search for its name and hit Enter.","内容と権限を確認します。Alt+Q で名前を検索し、Enter で実行します。","기능과 권한을 확인하세요. Alt+Q로 이름을 검색한 다음 Enter를 누르세요."],
   "compatible": ["下载 0.8.0 兼容版","Download for 0.8.0","0.8.0 互換版を入手","0.8.0 호환 버전 다운로드"],
@@ -81,7 +85,7 @@ export const copy = {
   "forVersion": ["适用轻划 {0}","For Snapling {0}","Snapling {0} 用","Snapling {0}용"],
   "legacyOnly": ["使用 0.8.0 默认名称和图标。","Uses the original 0.8.0 name and icon.","0.8.0 の標準名とアイコンを使用します。","0.8.0 기본 이름과 아이콘을 사용합니다."],
   "newOnly": ["需要轻划 {0} 或更高版本。","Requires Snapling {0} or later.","Snapling {0} 以降が必要です。","Snapling {0} 이상이 필요합니다."],
-  "onlyCurrent": ["旧版 0.8 没有匹配的插件，切换到新版即可查看。","No results for 0.8. Switch to the latest version to see matching plugins.","旧版 0.8 では見つかりません。最新版に切り替えると表示できます。","구버전 0.8에 맞는 결과가 없습니다. 최신 버전으로 전환하면 볼 수 있습니다."],
+  "onlyCurrent": ["这个版本没有匹配的插件，切换到最新版即可查看。","No matches for this version. Switch to the latest version to see matching plugins.","このバージョンでは見つかりません。最新版に切り替えると表示できます。","이 버전에 맞는 결과가 없습니다. 최신 버전으로 전환하면 볼 수 있습니다."],
   "showCurrent": ["查看新版插件","Show latest plugins","最新版のプラグインを表示","최신 플러그인 보기"],
   "currentDownload": ["下载插件","Download plugin","プラグインを入手","플러그인 받기"],
   "tryLabel": ["在浏览器里试一试","Try it in your browser","ブラウザで試す","브라우저에서 체험하기"],

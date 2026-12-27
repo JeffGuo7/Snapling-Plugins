@@ -128,3 +128,23 @@ test('local demos match the published files and decline untrusted definitions', 
   assert.equal(run['example.slug']('  Summit   Lake ' ).result, 'summit-lake')
   assert.equal(run['shopdesk.new-product-title']('  New\t hat').result, '【新品】 NEW HAT')
 })
+
+test('inventory stays on supported hosts and can be found in four languages', async () => {
+  const stock = items.find(i => i.id === 'shopdesk.inventory-check')
+  assert.equal(stock.minVersion, '0.10.0')
+  assert.equal(stock.host, 'windows-0.10.0+')
+  assert.throws(() => index([{...stock, minVersion:'0.9.0'}]))
+  assert.throws(() => index([{...stock, legacy:local.legacy}]))
+  for (const version of ['0.8','0.9']) {
+    assert.equal(packageFor(stock, version), null)
+    assert.equal(select(items, {mode:'inventory-check', version}).total, 0)
+  }
+  assert.equal(packageFor(lan, '0.9'), lan)
+  for (const tag of tags) {
+    assert.equal(select(items, {query:display(stock, tag).name}).rows[0].id, stock.id)
+  }
+  const data = await file(stock.file)
+  assert.equal(draft(filename(stock.id), data).id, stock.id)
+  assert.throws(() => draft(filename(stock.id), Buffer.from(
+    JSON.stringify({...JSON.parse(data),path:'prices.csv'}))))
+})

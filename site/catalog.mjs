@@ -1,5 +1,5 @@
-import {tags, copy} from './strings.mjs?v=6'
-import {display, filename, groups, modes, index, select, verify, draft, packageFor} from './model.mjs?v=3'
+import {tags, copy} from './strings.mjs?v=7'
+import {display, filename, groups, modes, index, select, verify, draft, packageFor} from './model.mjs?v=7'
 import {canTry, exampleFor} from './examples.mjs'
 
 const $ = selector => document.querySelector(selector)
@@ -90,7 +90,7 @@ function url(detailOnly = false) {
   const href = new URL(location.pathname, location.origin)
   href.searchParams.set('lang', lang)
   const hash = new URLSearchParams()
-  if (state.version === '0.8') hash.set('v', '0.8')
+  if (state.version !== 'current') hash.set('v', state.version)
   if (!detailOnly) {
     if (state.mode !== 'all') hash.set('mode', state.mode)
     if (state.group !== 'all') hash.set('group', state.group)
@@ -107,7 +107,7 @@ function restore() {
   const args = new URLSearchParams(location.hash.slice(1))
   const requested = new URLSearchParams(location.search).get('lang')
   if (tags.includes(requested)) lang = requested
-  state.version = args.get('v') === '0.8' ? '0.8' : 'current'
+  state.version = ['0.9', '0.8'].includes(args.get('v')) ? args.get('v') : 'current'
   state.group = groups.includes(args.get('group')) ? args.get('group') : 'all'
   state.mode = modes.includes(args.get('mode')) ? args.get('mode') : 'all'
   state.query = (args.get('q') || '').slice(0, 120)
@@ -376,7 +376,7 @@ async function details(item) {
   const content = node('div')
   const preview = verified(pkg)
   const primary = download(pkg, 'primary' + (old ? ' compatible' : ''), preview,
-    old ? t('compatible') : item.minVersion === '0.9.0' ? t('currentDownload') : t('download'))
+    old ? t('compatible') : item.minVersion !== '0.8.0' ? t('currentDownload') : t('download'))
   const action = actions(primary, button(t('copy'), () => copyText(url(true)), 'plain', 'copy'),
     link(t('more'), repo + '/tree/main/' + item.file.slice(0, item.file.lastIndexOf('/'))))
   if (old) support.append(node('span', t('legacyOnly')))
@@ -399,7 +399,17 @@ async function details(item) {
       content.append(sample(item, data))
     } else if (item.mode === 'prompt') {
       content.append(node('h3', t('instruction')), node('pre', data.prompt))
-    } else {
+    } else if (item.mode === 'inventory-check') {
+      const image = node('img', null, 'stock-preview')
+      image.src = './previews/inventory-check' + (lang === 'zh-CN' ? '' : '-' + lang.slice(0, 2)) + '.png'
+      image.alt = value.name + ' · ' + t('example')
+      image.width = 1320
+      image.height = 927
+      const full = link('', image.src, 'stock-sample')
+      full.replaceChildren(image)
+      content.append(node('h3', t('example')), node('p', t('stockHelp')), full,
+        link(t('stockFeedback'), repo + '/issues/new?template=inventory.yml', 'link stock-feedback'))
+    } else if (item.mode === 'lan-transfer') {
       content.append(node('h3', t('how')), node('p', t('lanHelp')))
     }
     const raw = node('details')
@@ -498,7 +508,7 @@ function render() {
   $('#empty').hidden = !!total
   if (!total) {
     $('#empty h2').textContent = t('missing')
-    const outside = state.version === '0.8' && select(plugins, {...state, version:'current'}).total > 0
+    const outside = state.version !== 'current' && select(plugins, {...state, version:'current'}).total > 0
     $('#empty p').textContent = t(outside ? 'onlyCurrent' : state.group === 'community' && !plugins.some(p => p.group === 'community') ? 'noCommunity' : 'noHits')
     $('#empty button').textContent = t(outside ? 'showCurrent' : 'reset')
     $('#empty button').onclick = () => {

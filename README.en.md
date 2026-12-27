@@ -16,12 +16,15 @@ Press <kbd>/</kbd> to search by name, description, alias or author in any of the
 
 Try [Format JSON](https://plugins.snapling.net/?lang=en-US#id=example.json) and seven other local tools before installing. Edit the sample and see the result in your browser. Your input stays on your device.
 
-[Snapling 0.9.2 for Windows](https://snapling.net/en/#start) supports all 12 plugins in the default catalog, including multilingual names, batch import and LAN transfer. Still on 0.8? Choose one of the 11 [compatible text tools](https://plugins.snapling.net/?lang=en-US#v=0.8). Install only one version of each plugin.
+[Snapling 0.10.0 for Windows](https://snapling.net/en/#start) supports all 13 plugins in the default catalog, including multilingual names, batch import and LAN transfer. Still on 0.8? Choose one of the 11 [compatible text tools](https://plugins.snapling.net/?lang=en-US#v=0.8). Install only one version of each plugin.
+
+**New in 0.10.0 · Inventory check**. Search for `SKU` and try the sample or drop two tables. Compare quantities by SKU and export differences. Everything runs on your device without an API key.
 
 ## Official collection
 
 | Details and download | Search | Runs via | Repository |
 | --- | --- | --- | --- |
+| [Inventory check](https://plugins.snapling.net/?lang=en-US#id=shopdesk.inventory-check) | `SKU` | Local tables | [Files](plugins/official/shopdesk.inventory-check/) |
 | [LAN transfer](https://plugins.snapling.net/?lang=en-US#id=studio.lan-transfer) | `lan` | LAN | [Files](plugins/official/studio.lan-transfer/) |
 | [Format JSON](https://plugins.snapling.net/?lang=en-US#id=example.json) | `json` | Local | [Files](plugins/official/example.json/) |
 | [Minify JSON](https://plugins.snapling.net/?lang=en-US#id=studio.json-minify) | `minify` | Local | [Files](plugins/official/studio.json-minify/) |

@@ -1,0 +1,40 @@
+name: "库存核对 · Inventory check · 在庫照合 · 재고 대조"
+description: "反馈核对结果或日常使用情况。Feedback on stock comparison. Please use fictional data only."
+title: "[Inventory check] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **公开反馈 · Public issue · 公開されます · 공개 게시물**
+        请勿上传原表、真实货号、价格、截图、客户信息或 API 密钥。请用虚构数据说明问题。
+        Use made-up examples. Omit files, screenshots, real SKUs, prices, customer information and API keys.
+        実際の在庫表、品番、価格、画像、個人情報、API キーは投稿しないでください。架空の例で説明できます。
+        실제 재고표, 상품 코드, 가격, 화면 캡처, 개인 정보, API 키를 게시하지 마세요. 가상 데이터만 사용해 주세요.
+  - type: dropdown
+    id: context
+    attributes:
+      label: 使用场景 / Workflow / 使用場面 / 사용 상황
+      options:
+        - "试了示例 / Tried sample / サンプル / 예시"
+        - "盘点前后 / Before and after / 棚卸し前後 / 실사 전후"
+        - "两个系统 / Two systems / 2つのシステム / 두 시스템"
+        - "两个仓库或门店 / Two locations / 2拠点 / 두 지점"
+        - "其他 / Other / その他 / 기타"
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 哪一步有帮助，哪一步还费时？ / What helped or slowed you down?
+      description: "如有差异请写预期和实际结果。Expected vs actual results. 期待した結果と実際の結果を書いてください. 예상 결과와 실제 결과를 알려 주세요."
+      placeholder: "A = 12, B = 9, B − A = −3"
+    validations:
+      required: true
+  - type: input
+    id: frequency
+    attributes:
+      label: 核对频率与耗时 / Frequency and time / 頻度と所要時間 / 빈도와 소요 시간
+      description: "大约多久做一次，原来和现在各用多久？ Rough estimates before and after are enough."
+  - type: input
+    id: environment
+    attributes:
+      label: 版本与表格格式 / Version and format / バージョンと形式 / 버전과 형식
+      placeholder: "Snapling 0.10.0 · Windows 11 · XLSX + CSV · ~500 rows"

@@ -47,13 +47,13 @@ class PluginTests(unittest.TestCase):
             raw = (ROOT / item["file"]).read_bytes()
             self.assertEqual(len(raw), item["bytes"])
             self.assertEqual(hashlib.sha256(raw).hexdigest(), item["sha256"])
-            self.assertIn(item["mode"], {"steps", "prompt", "lan-transfer"})
+            self.assertIn(item["mode"], {"steps", "prompt", "lan-transfer", "inventory-check"})
 
     def test_compatibility_files(self):
         data = CAT["collect"]()
         CAT["check_legacy"](data, False)
         for row in data["plugins"]:
-            if row["group"] != "official" or row["mode"] == "lan-transfer":
+            if row["group"] != "official" or row["mode"] in {"lan-transfer", "inventory-check"}:
                 self.assertNotIn("legacy", row)
                 continue
             old = row["legacy"]
