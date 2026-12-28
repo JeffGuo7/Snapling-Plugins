@@ -115,7 +115,15 @@ test('local demos match the published files and decline untrusted definitions', 
     assert.equal(exampleFor({...item, group:'community'}, example), null)
     assert.equal(exampleFor(item, {...example, output:'!wrong'}), null)
   }
-  assert.ok(Object.keys(run).length >= 8)
+  assert.ok(Object.keys(run).length >= 12)
+  const split = run['studio.list-lines']
+  assert.equal(split(' 甲， New  York、乙;丙；丁| 戊｜甲,, ').result, '甲\nNew York\n乙\n丙\n丁\n戊\n甲\n\n')
+  assert.equal(split('A , , B').result, 'A\n\nB')
+  assert.equal(split('a\u200bb').error, 'plainText')
+  assert.equal(run['studio.filename']('  a\\/b:*?"<>|.txt  ').result, 'a＼／b：＊？＂＜＞｜.txt')
+  assert.equal(run['studio.halfwidth-numbers']('Ａ００１２３４５６７８９＋－，．％／円').result, 'Ａ00123456789+-,.%/円')
+  assert.equal(run['studio.html-escape']('<a>"&amp;\'').result, '&lt;a&gt;&quot;&amp;amp;&#39;')
+  assert.equal(run['studio.html-escape']('"'.repeat(3000)).error, 'limit')
   assert.equal(run['studio.character-count']('🙋‍♀️').error, 'plainText')
   assert.equal(run['studio.character-count']('a😄字').result, '3')
   assert.equal(run['studio.character-count']('x'.repeat(4097)).error, 'plainText')

@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "id": "studio.halfwidth-numbers",
+  "version": "1.0.0",
+  "name": "数字转半角",
+  "description": "把全角数字及 ＋－，．％／ 换成半角，保留前导零和单位，不做数值计算",
+  "aliases": [
+    "halfnum",
+    "半角",
+    "全角",
+    "数字转换",
+    "全角转半角",
+    "banjiao",
+    "半角変換",
+    "반각"
+  ],
+  "icon": "units",
+  "steps": [
+    {
+      "op": "replace",
+      "from": "０",
+      "to": "0"
+    },
+    {
+      "op": "replace",
+      "from": "１",
+      "to": "1"
+    },
+    {
+      "op": "replace",
+      "from": "２",
+      "to": "2"
+    },
+    {
+      "op": "replace",
+      "from": "３",
+      "to": "3"
+    },
+    {
+      "op": "replace",
+      "from": "４",
+      "to": "4"
+    },
+    {
+      "op": "replace",
+      "from": "５",
+      "to": "5"
+    },
+    {
+      "op": "replace",
+      "from": "６",
+      "to": "6"
+    },
+    {
+      "op": "replace",
+      "from": "７",
+      "to": "7"
+    },
+    {
+      "op": "replace",
+      "from": "８",
+      "to": "8"
+    },
+    {
+      "op": "replace",
+      "from": "９",
+      "to": "9"
+    },
+    {
+      "op": "replace",
+      "from": "＋",
+      "to": "+"
+    },
+    {
+      "op": "replace",
+      "from": "－",
+      "to": "-"
+    },
+    {
+      "op": "replace",
+      "from": "，",
+      "to": ","
+    },
+    {
+      "op": "replace",
+      "from": "．",
+      "to": "."
+    },
+    {
+      "op": "replace",
+      "from": "％",
+      "to": "%"
+    },
+    {
+      "op": "replace",
+      "from": "／",
+      "to": "/"
+    }
+  ],
+  "example": {
+    "input": "编号 ００７／１２　折扣 １２．５％",
+    "output": "编号 007/12　折扣 12.5%"
+  },
+  "locales": {
+    "en-US": {
+      "name": "Half-width numbers",
+      "description": "Convert wide digits and ＋－，．％／ to ASCII. Keep leading zeros, text and units."
+    },
+    "ja-JP": {
+      "name": "数字を半角に変換",
+      "description": "全角数字と ＋－，．％／ を半角にします。先頭のゼロや単位はそのままです。"
+    },
+    "ko-KR": {
+      "name": "숫자를 반각으로",
+      "description": "전각 숫자와 ＋－，．％／ 기호를 반각으로 바꿉니다. 앞자리 0과 단위는 유지합니다."
+    }
+  }
+}

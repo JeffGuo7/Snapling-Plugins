@@ -14,9 +14,9 @@
 2. 在 Windows 上双击文件。也可以按 **Alt + Q** 打开「插件」，按 **Ctrl + I** 多选，或直接拖入文件。
 3. 核对用途和权限，确认导入。以后在搜索框输入名称或关键词，按回车运行。用 **Ctrl + D** 固定到首页。
 
-先试再装。[JSON 美化](https://plugins.snapling.net/?lang=zh-CN#id=example.json)等 8 款本机工具支持直接改写示例，输入只在当前浏览器中处理。
+先试再装。[JSON 美化](https://plugins.snapling.net/?lang=zh-CN#id=example.json)等 12 款本机工具支持直接改写示例，输入只在当前浏览器中处理。
 
-使用 [轻划 0.10.0 正式版](https://snapling.net/zh/#start) 可直接安装默认列表中的 13 款插件，支持四语名称、批量导入和局域网传文件。仍在使用 0.8 的用户可从 [旧版兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.8) 下载 11 个[兼容文件](legacy/)。同一插件只安装一个版本。
+使用 [轻划 0.10.0 正式版](https://snapling.net/zh/#start) 可直接安装默认列表中的 20 款插件，支持四语名称、批量导入和局域网传文件。仍在使用 0.8 的用户可从 [旧版兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.8) 下载 18 个[兼容文件](legacy/)。同一插件只安装一个版本。
 
 **新增 · 库存核对** 需要 0.10.0+。搜索 `SKU` 并载入示例，或拖入两张表，按货号比较数量，导出差异。只在本机处理，无需 API 密钥。
 
@@ -30,10 +30,17 @@
 | [JSON 压缩](https://plugins.snapling.net/?lang=zh-CN#id=studio.json-minify) | `minify` | 本机 | [说明与源文件](plugins/official/studio.json-minify/) |
 | [字符统计](https://plugins.snapling.net/?lang=zh-CN#id=studio.character-count) | `count` | 本机 | [说明与源文件](plugins/official/studio.character-count/) |
 | [整理空格](https://plugins.snapling.net/?lang=zh-CN#id=studio.tidy-space) | `squeeze` | 本机 | [说明与源文件](plugins/official/studio.tidy-space/) |
+| [清单分行](https://plugins.snapling.net/?lang=zh-CN#id=studio.list-lines) | `splitlist` | 本机 | [说明与源文件](plugins/official/studio.list-lines/) |
+| [标题转文件名](https://plugins.snapling.net/?lang=zh-CN#id=studio.filename) | `filename` | 本机 | [说明与源文件](plugins/official/studio.filename/) |
+| [数字转半角](https://plugins.snapling.net/?lang=zh-CN#id=studio.halfwidth-numbers) | `halfnum` | 本机 | [说明与源文件](plugins/official/studio.halfwidth-numbers/) |
+| [HTML 文本转义](https://plugins.snapling.net/?lang=zh-CN#id=studio.html-escape) | `html` | 本机 | [说明与源文件](plugins/official/studio.html-escape/) |
 | [标题转短链名](https://plugins.snapling.net/?lang=zh-CN#id=example.slug) | `slug` | 本机 | [说明与源文件](plugins/official/example.slug/) |
 | [URL 编码](https://plugins.snapling.net/?lang=zh-CN#id=studio.url-encode) | `encode` | 本机 | [说明与源文件](plugins/official/studio.url-encode/) |
 | [URL 解码](https://plugins.snapling.net/?lang=zh-CN#id=studio.url-decode) | `decode` | 本机 | [说明与源文件](plugins/official/studio.url-decode/) |
 | [新品商品名](https://plugins.snapling.net/?lang=zh-CN#id=shopdesk.new-product-title) | `xinpin` | 本机 | [说明与源文件](plugins/official/shopdesk.new-product-title/) |
+| [聊天提待办](https://plugins.snapling.net/?lang=zh-CN#id=studio.action-items) | `todo` | 模型 | [说明与源文件](plugins/official/studio.action-items/) |
+| [工作记录转周报](https://plugins.snapling.net/?lang=zh-CN#id=studio.work-report) | `weekly` | 模型 | [说明与源文件](plugins/official/studio.work-report/) |
+| [代码命名助手](https://plugins.snapling.net/?lang=zh-CN#id=studio.code-names) | `naming` | 模型 | [说明与源文件](plugins/official/studio.code-names/) |
 | [提炼要点](https://plugins.snapling.net/?lang=zh-CN#id=studio.summary) | `summary` | 模型 | [说明与源文件](plugins/official/studio.summary/) |
 | [校对原文](https://plugins.snapling.net/?lang=zh-CN#id=studio.proofread) | `proofread` | 模型 | [说明与源文件](plugins/official/studio.proofread/) |
 | [中文润色](https://plugins.snapling.net/?lang=zh-CN#id=example.polish) | `polish` | 模型 | [说明与源文件](plugins/official/example.polish/) |

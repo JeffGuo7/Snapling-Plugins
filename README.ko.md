@@ -14,9 +14,9 @@
 2. Windows에서 `.snapling` 파일을 두 번 클릭하고 내용을 검토한 뒤 추가하세요. 0.9.0부터 플러그인 화면에 파일을 끌어 놓거나 Ctrl + I로 여러 파일을 선택할 수 있습니다.
 3. Alt + Q로 검색하고 Enter로 실행하세요. 플러그인 목록에서 Ctrl + D를 누르면 홈에 고정됩니다.
 
-[JSON 정렬](https://plugins.snapling.net/?lang=ko-KR#id=example.json)을 비롯한 로컬 도구 8개를 설치 전에 사용해 보세요. 예시를 수정하면 바로 결과를 볼 수 있습니다. 입력한 내용은 브라우저 안에서만 처리됩니다.
+[JSON 정렬](https://plugins.snapling.net/?lang=ko-KR#id=example.json)을 비롯한 로컬 도구 12개를 설치 전에 사용해 보세요. 예시를 수정하면 바로 결과를 볼 수 있습니다. 입력한 내용은 브라우저 안에서만 처리됩니다.
 
-[Windows용 Snapling 0.10.0](https://snapling.net/ko/#start)은 기본 목록의 플러그인 13개를 모두 지원합니다. 다국어 표시, 일괄 가져오기, LAN 파일 전송을 사용할 수 있습니다. 0.8을 사용 중이라면 [구버전 호환 목록](https://plugins.snapling.net/?lang=ko-KR#v=0.8)에서 텍스트 도구 11개를 받을 수 있습니다. 같은 플러그인은 한 버전만 설치하세요.
+[Windows용 Snapling 0.10.0](https://snapling.net/ko/#start)은 기본 목록의 플러그인 20개를 모두 지원합니다. 다국어 표시, 일괄 가져오기, LAN 파일 전송을 사용할 수 있습니다. 0.8을 사용 중이라면 [구버전 호환 목록](https://plugins.snapling.net/?lang=ko-KR#v=0.8)에서 텍스트 도구 18개를 받을 수 있습니다. 같은 플러그인은 한 버전만 설치하세요.
 
 **0.10.0의 새 기능 · 재고 대조**. `SKU`를 검색하고 예시를 불러오거나 표 두 개를 끌어 놓으세요. 상품 코드별 수량을 비교하고 차이를 내보냅니다. 기기에서만 처리하므로 API 키가 필요 없습니다.
 
@@ -30,10 +30,17 @@
 | [JSON 압축](https://plugins.snapling.net/?lang=ko-KR#id=studio.json-minify) | `minify` | 로컬 | [파일](plugins/official/studio.json-minify/) |
 | [글자 수 세기](https://plugins.snapling.net/?lang=ko-KR#id=studio.character-count) | `count` | 로컬 | [파일](plugins/official/studio.character-count/) |
 | [공백 정리](https://plugins.snapling.net/?lang=ko-KR#id=studio.tidy-space) | `squeeze` | 로컬 | [파일](plugins/official/studio.tidy-space/) |
+| [목록 줄 나누기](https://plugins.snapling.net/?lang=ko-KR#id=studio.list-lines) | `splitlist` | 로컬 | [파일](plugins/official/studio.list-lines/) |
+| [제목을 파일 이름으로](https://plugins.snapling.net/?lang=ko-KR#id=studio.filename) | `filename` | 로컬 | [파일](plugins/official/studio.filename/) |
+| [숫자를 반각으로](https://plugins.snapling.net/?lang=ko-KR#id=studio.halfwidth-numbers) | `halfnum` | 로컬 | [파일](plugins/official/studio.halfwidth-numbers/) |
+| [HTML 문자 이스케이프](https://plugins.snapling.net/?lang=ko-KR#id=studio.html-escape) | `html` | 로컬 | [파일](plugins/official/studio.html-escape/) |
 | [슬러그 만들기](https://plugins.snapling.net/?lang=ko-KR#id=example.slug) | `slug` | 로컬 | [파일](plugins/official/example.slug/) |
 | [URL 인코딩](https://plugins.snapling.net/?lang=ko-KR#id=studio.url-encode) | `encode` | 로컬 | [파일](plugins/official/studio.url-encode/) |
 | [URL 디코딩](https://plugins.snapling.net/?lang=ko-KR#id=studio.url-decode) | `decode` | 로컬 | [파일](plugins/official/studio.url-decode/) |
 | [신상품 라벨](https://plugins.snapling.net/?lang=ko-KR#id=shopdesk.new-product-title) | `xinpin` | 로컬 | [파일](plugins/official/shopdesk.new-product-title/) |
+| [대화에서 할 일 추출](https://plugins.snapling.net/?lang=ko-KR#id=studio.action-items) | `todo` | AI 모델 | [파일](plugins/official/studio.action-items/) |
+| [업무 메모로 주간 보고 작성](https://plugins.snapling.net/?lang=ko-KR#id=studio.work-report) | `weekly` | AI 모델 | [파일](plugins/official/studio.work-report/) |
+| [코드 이름 짓기](https://plugins.snapling.net/?lang=ko-KR#id=studio.code-names) | `naming` | AI 모델 | [파일](plugins/official/studio.code-names/) |
 | [핵심 요약](https://plugins.snapling.net/?lang=ko-KR#id=studio.summary) | `summary` | AI 모델 | [파일](plugins/official/studio.summary/) |
 | [원문 교정](https://plugins.snapling.net/?lang=ko-KR#id=studio.proofread) | `proofread` | AI 모델 | [파일](plugins/official/studio.proofread/) |
 | [중국어 다듬기](https://plugins.snapling.net/?lang=ko-KR#id=example.polish) | `polish` | AI 모델 | [파일](plugins/official/example.polish/) |

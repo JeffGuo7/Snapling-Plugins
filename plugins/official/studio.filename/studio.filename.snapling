@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "id": "studio.filename",
+  "version": "1.0.0",
+  "name": "标题转文件名",
+  "description": "将标题中的 Windows 文件名禁用符号换成全角字符，保留扩展名，不改动文件",
+  "aliases": [
+    "filename",
+    "文件名",
+    "重命名",
+    "wenjianming",
+    "文件名清理",
+    "rename",
+    "ファイル名",
+    "파일명"
+  ],
+  "icon": "package",
+  "steps": [
+    "squeeze",
+    {
+      "op": "replace",
+      "from": "\\",
+      "to": "＼"
+    },
+    {
+      "op": "replace",
+      "from": "/",
+      "to": "／"
+    },
+    {
+      "op": "replace",
+      "from": ":",
+      "to": "："
+    },
+    {
+      "op": "replace",
+      "from": "*",
+      "to": "＊"
+    },
+    {
+      "op": "replace",
+      "from": "?",
+      "to": "？"
+    },
+    {
+      "op": "replace",
+      "from": "\"",
+      "to": "＂"
+    },
+    {
+      "op": "replace",
+      "from": "<",
+      "to": "＜"
+    },
+    {
+      "op": "replace",
+      "from": ">",
+      "to": "＞"
+    },
+    {
+      "op": "replace",
+      "from": "|",
+      "to": "｜"
+    }
+  ],
+  "example": {
+    "input": "复盘  12/28: 方案 A|B?.pdf",
+    "output": "复盘 12／28： 方案 A｜B？.pdf"
+  },
+  "locales": {
+    "en-US": {
+      "name": "Title to filename",
+      "description": "Replace Windows filename punctuation with full-width forms. No files are changed."
+    },
+    "ja-JP": {
+      "name": "見出しをファイル名に",
+      "description": "Windows のファイル名に使えない記号を全角にします。ファイルは変更しません。"
+    },
+    "ko-KR": {
+      "name": "제목을 파일 이름으로",
+      "description": "Windows 파일 이름에 쓸 수 없는 기호를 전각으로 바꿉니다. 실제 파일은 변경하지 않습니다."
+    }
+  }
+}

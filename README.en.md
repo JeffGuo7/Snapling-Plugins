@@ -14,9 +14,9 @@ Press <kbd>/</kbd> to search by name, description, alias or author in any of the
 2. Double-click the downloaded file on Windows. With Snapling 0.9.0+, open Plugins from **Alt + Q**, then drag files in or use **Ctrl + I** to select several.
 3. Review and confirm. Type a keyword and press Enter. Press **Ctrl + D** in Plugins to pin a favorite.
 
-Try [Format JSON](https://plugins.snapling.net/?lang=en-US#id=example.json) and seven other local tools before installing. Edit the sample and see the result in your browser. Your input stays on your device.
+Try [Format JSON](https://plugins.snapling.net/?lang=en-US#id=example.json) and eleven other local tools before installing. Edit the sample and see the result in your browser. Your input stays on your device.
 
-[Snapling 0.10.0 for Windows](https://snapling.net/en/#start) supports all 13 plugins in the default catalog, including multilingual names, batch import and LAN transfer. Still on 0.8? Choose one of the 11 [compatible text tools](https://plugins.snapling.net/?lang=en-US#v=0.8). Install only one version of each plugin.
+[Snapling 0.10.0 for Windows](https://snapling.net/en/#start) supports all 20 plugins in the default catalog, including multilingual names, batch import and LAN transfer. Still on 0.8? Choose one of the 18 [compatible text tools](https://plugins.snapling.net/?lang=en-US#v=0.8). Install only one version of each plugin.
 
 **New in 0.10.0 · Inventory check**. Search for `SKU` and try the sample or drop two tables. Compare quantities by SKU and export differences. Everything runs on your device without an API key.
 
@@ -30,10 +30,17 @@ Try [Format JSON](https://plugins.snapling.net/?lang=en-US#id=example.json) and 
 | [Minify JSON](https://plugins.snapling.net/?lang=en-US#id=studio.json-minify) | `minify` | Local | [Files](plugins/official/studio.json-minify/) |
 | [Character count](https://plugins.snapling.net/?lang=en-US#id=studio.character-count) | `count` | Local | [Files](plugins/official/studio.character-count/) |
 | [Clean up spacing](https://plugins.snapling.net/?lang=en-US#id=studio.tidy-space) | `squeeze` | Local | [Files](plugins/official/studio.tidy-space/) |
+| [List to lines](https://plugins.snapling.net/?lang=en-US#id=studio.list-lines) | `splitlist` | Local | [Files](plugins/official/studio.list-lines/) |
+| [Title to filename](https://plugins.snapling.net/?lang=en-US#id=studio.filename) | `filename` | Local | [Files](plugins/official/studio.filename/) |
+| [Half-width numbers](https://plugins.snapling.net/?lang=en-US#id=studio.halfwidth-numbers) | `halfnum` | Local | [Files](plugins/official/studio.halfwidth-numbers/) |
+| [Escape HTML text](https://plugins.snapling.net/?lang=en-US#id=studio.html-escape) | `html` | Local | [Files](plugins/official/studio.html-escape/) |
 | [Title to slug](https://plugins.snapling.net/?lang=en-US#id=example.slug) | `slug` | Local | [Files](plugins/official/example.slug/) |
 | [URL encode](https://plugins.snapling.net/?lang=en-US#id=studio.url-encode) | `encode` | Local | [Files](plugins/official/studio.url-encode/) |
 | [URL decode](https://plugins.snapling.net/?lang=en-US#id=studio.url-decode) | `decode` | Local | [Files](plugins/official/studio.url-decode/) |
 | [New product label](https://plugins.snapling.net/?lang=en-US#id=shopdesk.new-product-title) | `xinpin` | Local | [Files](plugins/official/shopdesk.new-product-title/) |
+| [Chat to tasks](https://plugins.snapling.net/?lang=en-US#id=studio.action-items) | `todo` | Model | [Files](plugins/official/studio.action-items/) |
+| [Notes to weekly report](https://plugins.snapling.net/?lang=en-US#id=studio.work-report) | `weekly` | Model | [Files](plugins/official/studio.work-report/) |
+| [Code name helper](https://plugins.snapling.net/?lang=en-US#id=studio.code-names) | `naming` | Model | [Files](plugins/official/studio.code-names/) |
 | [Key points](https://plugins.snapling.net/?lang=en-US#id=studio.summary) | `summary` | Model | [Files](plugins/official/studio.summary/) |
 | [Proofread text](https://plugins.snapling.net/?lang=en-US#id=studio.proofread) | `proofread` | Model | [Files](plugins/official/studio.proofread/) |
 | [Polish Chinese](https://plugins.snapling.net/?lang=en-US#id=example.polish) | `polish` | Model | [Files](plugins/official/example.polish/) |

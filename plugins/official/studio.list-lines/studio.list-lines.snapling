@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "id": "studio.list-lines",
+  "version": "1.0.0",
+  "name": "清单分行",
+  "description": "把逗号、顿号、分号或竖线分隔的名单转成每行一项，保留空项和重复项",
+  "aliases": [
+    "splitlist",
+    "分行",
+    "逗号换行",
+    "名单",
+    "一行一项",
+    "清单拆分",
+    "fenhang",
+    "改行",
+    "줄바꿈"
+  ],
+  "icon": "notes",
+  "steps": [
+    "squeeze",
+    {
+      "op": "replace",
+      "from": "，",
+      "to": ","
+    },
+    {
+      "op": "replace",
+      "from": "、",
+      "to": ","
+    },
+    {
+      "op": "replace",
+      "from": ";",
+      "to": ","
+    },
+    {
+      "op": "replace",
+      "from": "；",
+      "to": ","
+    },
+    {
+      "op": "replace",
+      "from": "|",
+      "to": ","
+    },
+    {
+      "op": "replace",
+      "from": "｜",
+      "to": ","
+    },
+    {
+      "op": "replace",
+      "from": " ,",
+      "to": ","
+    },
+    {
+      "op": "replace",
+      "from": ", ",
+      "to": ","
+    },
+    {
+      "op": "replace",
+      "from": ",",
+      "to": "\n"
+    }
+  ],
+  "example": {
+    "input": "杭州市，New York、東京；서울 | 杭州市",
+    "output": "杭州市\nNew York\n東京\n서울\n杭州市"
+  },
+  "locales": {
+    "en-US": {
+      "name": "List to lines",
+      "description": "Split on commas, semicolons, 、 or |. Keep empty entries and duplicates."
+    },
+    "ja-JP": {
+      "name": "リストを行に分割",
+      "description": "コンマ、読点、セミコロン、縦線で改行します。空の項目と重複も残します。"
+    },
+    "ko-KR": {
+      "name": "목록 줄 나누기",
+      "description": "쉼표, 모점(、), 세미콜론, 세로줄로 항목을 나눕니다. 빈 항목과 중복도 유지합니다."
+    }
+  }
+}

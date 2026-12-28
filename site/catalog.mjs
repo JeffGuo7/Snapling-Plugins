@@ -1,6 +1,6 @@
-import {tags, copy} from './strings.mjs?v=7'
-import {display, filename, groups, modes, index, select, verify, draft, packageFor} from './model.mjs?v=7'
-import {canTry, exampleFor} from './examples.mjs'
+import {tags, copy} from './strings.mjs?v=8'
+import {display, filename, groups, modes, index, select, verify, draft, packageFor} from './model.mjs?v=8'
+import {canTry, exampleFor} from './examples.mjs?v=8'
 
 const $ = selector => document.querySelector(selector)
 const repo = 'https://github.com/JeffGuo7/Snapling-Plugins'
@@ -198,12 +198,18 @@ function openPlugin(item) {
   details(item)
 }
 
+const artwork = new Set([
+  'studio.list-lines', 'studio.filename', 'studio.html-escape', 'studio.halfwidth-numbers',
+  'studio.action-items', 'studio.work-report', 'studio.code-names'
+])
+
 function identity(item, big = false) {
   const el = node('div', null, 'identity')
   const image = node('img')
   image.alt = ''
   image.width = image.height = big ? 54 : 48
-  image.src = './site/icons/' + item.icon + '.svg'
+  const glyph = item.group === 'official' && artwork.has(item.id) ? item.id : item.icon
+  image.src = './site/icons/' + glyph + '.svg'
   const content = node('div')
   const value = display(item, lang)
   let title
@@ -398,6 +404,10 @@ async function details(item) {
     if (item.mode === 'steps') {
       content.append(sample(item, data))
     } else if (item.mode === 'prompt') {
+      const key = 'sample-' + item.id
+      if (item.group === 'official' && copy[key]) {
+        content.append(node('h3', t('modelExample')), node('pre', t(key), 'model-example'))
+      }
       content.append(node('h3', t('instruction')), node('pre', data.prompt))
     } else if (item.mode === 'inventory-check') {
       const image = node('img', null, 'stock-preview')

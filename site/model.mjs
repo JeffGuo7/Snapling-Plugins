@@ -2,7 +2,9 @@
 export const modes = ['all', 'steps', 'prompt', 'lan-transfer', 'inventory-check']
 export const groups = ['all', 'official', 'community']
 export const pageSize = 6
-const picks = ['studio.lan-transfer', 'shopdesk.inventory-check', 'example.json', 'example.polish', 'studio.character-count',
+const picks = ['studio.lan-transfer', 'shopdesk.inventory-check', 'studio.list-lines', 'studio.action-items',
+  'studio.filename', 'example.json', 'studio.work-report', 'studio.halfwidth-numbers',
+  'studio.code-names', 'studio.html-escape', 'example.polish', 'studio.character-count',
   'example.slug', 'studio.summary', 'studio.url-encode', 'studio.url-decode', 'studio.tidy-space',
   'studio.proofread', 'studio.json-minify', 'shopdesk.new-product-title']
 

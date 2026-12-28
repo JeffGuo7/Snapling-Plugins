@@ -25,7 +25,16 @@ function format(text, pretty) {
   return write(value, 0)
 }
 
+// Keep these transformations aligned with the single-line desktop input.
+const entities = {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}
+const fullWidth = c => String.fromCharCode(c.charCodeAt(0) + 0xfee0)
+const halfWidth = c => String.fromCharCode(c.charCodeAt(0) - 0xfee0)
+
 const examples = new Map([
+  ['studio.list-lines', text => squeeze(text).replace(/ ?[,，、;；|｜] ?/g, '\n')],
+  ['studio.filename', text => squeeze(text).replace(/[\\/:*?"<>|]/g, fullWidth)],
+  ['studio.halfwidth-numbers', text => text.replace(/[０-９＋－，．％／]/g, halfWidth)],
+  ['studio.html-escape', text => text.replace(/[&<>"']/g, c => entities[c])],
   ['studio.character-count', text => String([...text].length)],
   ['studio.tidy-space', squeeze],
   ['example.slug', text => squeeze(text).toLowerCase().replaceAll(' ', '-')],

@@ -84,7 +84,7 @@ def test(browser, base, save):
     page.emulate_media(color_scheme="light")
     page.select_option("#lang", "ja-JP")
     page.locator("#filters button").nth(2).click()
-    assert page.locator(".card").count() == sum(p["mode"] == "prompt" for p in catalog)
+    assert page.locator(".card").count() == min(6, sum(p["mode"] == "prompt" for p in catalog))
     page.locator("#filters button").first.click()
     page.keyboard.press("/")
     assert page.evaluate("document.activeElement.id") == "search"
@@ -138,6 +138,29 @@ def test(browser, base, save):
             assert hashlib.sha256(Path(old.path()).read_bytes()).hexdigest() == row["legacy"]["sha256"]
         page.click("#close")
         page.wait_for_url(lambda address: 'id=' not in address)
+    # Exercise both types of preview on the published deep links.
+    for code in LANGS:
+        for key in ("action-items", "code-names", "work-report"):
+            page.goto(base + f"?lang={code}#id=studio.{key}")
+            expect(page.locator("dialog .model-example")).to_be_visible()
+            assert page.locator("#trial").count() == 0
+            page.keyboard.press("Escape")
+            expect(page.locator("dialog")).to_be_hidden()
+    for key, source, result in [
+        ("list-lines", "東京、北京；New York | 서울", "東京\n北京\nNew York\n서울"),
+        ("filename", "今日: 1/2?.png", "今日： 1／2？.png"),
+        ("halfwidth-numbers", "折扣 ００．５０％", "折扣 00.50%"),
+        ("html-escape", "<em>A&B</em>", "&lt;em&gt;A&amp;B&lt;/em&gt;"),
+    ]:
+        page.goto(base + f"?lang=zh-CN#id=studio.{key}")
+        page.wait_for_selector("#trial")
+        page.wait_for_load_state("networkidle")
+        before = len(urls)
+        page.fill("#trial", source)
+        assert page.locator("#output").text_content() == result
+        assert len(urls) == before, "Trying a tool must not send text over the network"
+        page.keyboard.press("Escape")
+        expect(page.locator("dialog")).to_be_hidden()
     # Check actual localized previews on a cold navigation.
     for code in LANGS:
         page.goto(base + "?lang=" + code + "#id=shopdesk.inventory-check")

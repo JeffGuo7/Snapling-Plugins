@@ -14,9 +14,9 @@
 2. Windows で `.snapling` ファイルをダブルクリックし、内容を確認して追加します。0.9.0 以降ではプラグイン画面にドラッグするか、Ctrl + I で複数のファイルを選択できます。
 3. Alt + Q で検索し、Enter で実行します。プラグイン画面で Ctrl + D を押すとホームに固定できます。
 
-[JSON 整形](https://plugins.snapling.net/?lang=ja-JP#id=example.json) など、8 種類のローカルツールはインストール前に試せます。サンプルを書き換えると、その場で結果を確認できます。入力内容はブラウザー内だけで処理されます。
+[JSON 整形](https://plugins.snapling.net/?lang=ja-JP#id=example.json) など、12 種類のローカルツールはインストール前に試せます。サンプルを書き換えると、その場で結果を確認できます。入力内容はブラウザー内だけで処理されます。
 
-[Windows 版 Snapling 0.10.0](https://snapling.net/ja/#start) は標準一覧の 13 種類すべてに対応し、表示言語の切り替え、一括インポート、LAN 転送が利用できます。0.8 をお使いの方は [旧版対応一覧](https://plugins.snapling.net/?lang=ja-JP#v=0.8) から 11 種類のテキストツールをダウンロードできます。同じプラグインはどちらか一方だけをインストールしてください。
+[Windows 版 Snapling 0.10.0](https://snapling.net/ja/#start) は標準一覧の 20 種類すべてに対応し、表示言語の切り替え、一括インポート、LAN 転送が利用できます。0.8 をお使いの方は [旧版対応一覧](https://plugins.snapling.net/?lang=ja-JP#v=0.8) から 18 種類のテキストツールをダウンロードできます。同じプラグインはどちらか一方だけをインストールしてください。
 
 **0.10.0 からの新機能・在庫照合**。`SKU` を検索してサンプルを試すか、2つの表をドロップします。品番別に数量を照合し、差分を出力できます。端末内で処理し、API キーは不要です。
 
@@ -30,10 +30,17 @@
 | [JSON 圧縮](https://plugins.snapling.net/?lang=ja-JP#id=studio.json-minify) | `minify` | ローカル | [ファイル](plugins/official/studio.json-minify/) |
 | [文字数カウント](https://plugins.snapling.net/?lang=ja-JP#id=studio.character-count) | `count` | ローカル | [ファイル](plugins/official/studio.character-count/) |
 | [空白を整理](https://plugins.snapling.net/?lang=ja-JP#id=studio.tidy-space) | `squeeze` | ローカル | [ファイル](plugins/official/studio.tidy-space/) |
+| [リストを行に分割](https://plugins.snapling.net/?lang=ja-JP#id=studio.list-lines) | `splitlist` | ローカル | [ファイル](plugins/official/studio.list-lines/) |
+| [見出しをファイル名に](https://plugins.snapling.net/?lang=ja-JP#id=studio.filename) | `filename` | ローカル | [ファイル](plugins/official/studio.filename/) |
+| [数字を半角に変換](https://plugins.snapling.net/?lang=ja-JP#id=studio.halfwidth-numbers) | `halfnum` | ローカル | [ファイル](plugins/official/studio.halfwidth-numbers/) |
+| [HTML 文字のエスケープ](https://plugins.snapling.net/?lang=ja-JP#id=studio.html-escape) | `html` | ローカル | [ファイル](plugins/official/studio.html-escape/) |
 | [スラッグ作成](https://plugins.snapling.net/?lang=ja-JP#id=example.slug) | `slug` | ローカル | [ファイル](plugins/official/example.slug/) |
 | [URL エンコード](https://plugins.snapling.net/?lang=ja-JP#id=studio.url-encode) | `encode` | ローカル | [ファイル](plugins/official/studio.url-encode/) |
 | [URL デコード](https://plugins.snapling.net/?lang=ja-JP#id=studio.url-decode) | `decode` | ローカル | [ファイル](plugins/official/studio.url-decode/) |
 | [新商品ラベル](https://plugins.snapling.net/?lang=ja-JP#id=shopdesk.new-product-title) | `xinpin` | ローカル | [ファイル](plugins/official/shopdesk.new-product-title/) |
+| [会話からタスクを抽出](https://plugins.snapling.net/?lang=ja-JP#id=studio.action-items) | `todo` | AI モデル | [ファイル](plugins/official/studio.action-items/) |
+| [作業メモから週報を作成](https://plugins.snapling.net/?lang=ja-JP#id=studio.work-report) | `weekly` | AI モデル | [ファイル](plugins/official/studio.work-report/) |
+| [コードの命名支援](https://plugins.snapling.net/?lang=ja-JP#id=studio.code-names) | `naming` | AI モデル | [ファイル](plugins/official/studio.code-names/) |
 | [要点を抽出](https://plugins.snapling.net/?lang=ja-JP#id=studio.summary) | `summary` | AI モデル | [ファイル](plugins/official/studio.summary/) |
 | [原文を校正](https://plugins.snapling.net/?lang=ja-JP#id=studio.proofread) | `proofread` | AI モデル | [ファイル](plugins/official/studio.proofread/) |
 | [中国語の推敲](https://plugins.snapling.net/?lang=ja-JP#id=example.polish) | `polish` | AI モデル | [ファイル](plugins/official/example.polish/) |

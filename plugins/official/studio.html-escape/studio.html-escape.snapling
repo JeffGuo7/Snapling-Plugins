@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "studio.html-escape",
+  "version": "1.0.0",
+  "name": "HTML 文本转义",
+  "description": "把 &、尖括号和单双引号转成 HTML 实体，方便在网页正文中展示代码",
+  "aliases": [
+    "html",
+    "HTML转义",
+    "实体编码",
+    "escape",
+    "htmlencode",
+    "标签转义",
+    "エスケープ",
+    "이스케이프"
+  ],
+  "icon": "code",
+  "steps": [
+    {
+      "op": "replace",
+      "from": "&",
+      "to": "&amp;"
+    },
+    {
+      "op": "replace",
+      "from": "<",
+      "to": "&lt;"
+    },
+    {
+      "op": "replace",
+      "from": ">",
+      "to": "&gt;"
+    },
+    {
+      "op": "replace",
+      "from": "\"",
+      "to": "&quot;"
+    },
+    {
+      "op": "replace",
+      "from": "'",
+      "to": "&#39;"
+    }
+  ],
+  "example": {
+    "input": "<b title=\"A&B\">Hi</b>",
+    "output": "&lt;b title=&quot;A&amp;B&quot;&gt;Hi&lt;/b&gt;"
+  },
+  "locales": {
+    "en-US": {
+      "name": "Escape HTML text",
+      "description": "Show code as text on a page by escaping ampersands, angle brackets and both quotes."
+    },
+    "ja-JP": {
+      "name": "HTML 文字のエスケープ",
+      "description": "コードを本文に表示できるように、&、山括弧、引用符を文字参照に変換します。"
+    },
+    "ko-KR": {
+      "name": "HTML 문자 이스케이프",
+      "description": "코드를 본문에 표시할 수 있도록 앰퍼샌드, 꺾쇠괄호와 따옴표를 HTML 엔티티로 바꿉니다."
+    }
+  }
+}
