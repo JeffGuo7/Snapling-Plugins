@@ -25,11 +25,19 @@ def guide(plugin, meta, tested):
     elif "prompt" in plugin:
         use = "Windows. The selected provider receives the input and prompt after confirmation. Fees may apply."
         example = "<pre>" + html.escape(plugin["prompt"]) + "</pre>"
+    elif plugin.get("capability") in build["LOCAL_WINDOWS"] + ["inventory-check"]:
+        use = "Local Windows panel. No online provider."
+        example = ("Renames selected files in place after confirmation. Undo before closing."
+                   if plugin["capability"] == "batch-rename" else "Only processes user-provided input.")
     else:
         use = "Windows. LAN sharing only starts on request. Anyone with the link can transfer files over HTTP."
         example = "Use a trusted network. Save received files before stopping the session."
     keyword = escape((plugin["aliases"] or [plugin["name"]])[0])
     minimum = "0.9.0" if plugin.keys() & {"capability", "locales"} or plugin["icon"] not in build["LEGACY_ICONS"] else "0.8.0"
+    if plugin.get("capability") == "inventory-check" or plugin["icon"] == "inventory":
+        minimum = "0.10.0"
+    if plugin.get("capability") in build["LOCAL_WINDOWS"] or plugin["icon"] in build["LOCAL_WINDOWS"]:
+        minimum = "0.11.0"
     return (f"# {escape(plugin['name'])}\n\n{escape(plugin['description'])}\n\n"
             f"Snapling {minimum}+ · {plugin['id']} · v{plugin['version']}\n\n"
             f"Import the .snapling file, search for <code>{keyword}</code> and press Enter.\n\n"

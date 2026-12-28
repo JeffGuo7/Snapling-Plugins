@@ -137,6 +137,22 @@ test('local demos match the published files and decline untrusted definitions', 
   assert.equal(run['shopdesk.new-product-title']('  New\t hat').result, '【新品】 NEW HAT')
 })
 
+test('five native panels require 0.11, show local previews and reject parameters', async () => {
+  for (const name of ['pdf-tools','batch-images','batch-rename','qr-code','text-diff']) {
+    const item = items.find(x => x.id === 'studio.' + name)
+    assert.equal(item.mode, name)
+    assert.equal(item.minVersion,'0.11.0')
+    for (const v of ['0.8','0.9','0.10']) assert.equal(packageFor(item,v), null)
+    assert.ok(select(items, {mode:'steps',query:item.id}).total)
+    assert.throws(() => index([{...item,minVersion:'0.10.0'}]))
+    const data = JSON.parse(await file(item.file))
+    assert.throws(() => draft(filename(item.id),Buffer.from(JSON.stringify({...data, path:'test'}))))
+    assert.ok(copy['privacy-' + name] && copy['guide-' + name])
+    for (const tag of tags) assert.ok((await file('previews/' + name + '-' + tag.slice(0,2) + '.png')).length)
+  }
+  assert.ok(packageFor(items.find(p=>p.id==='shopdesk.inventory-check'),'0.10'))
+})
+
 test('inventory stays on supported hosts and can be found in four languages', async () => {
   const stock = items.find(i => i.id === 'shopdesk.inventory-check')
   assert.equal(stock.minVersion, '0.10.0')

@@ -138,6 +138,14 @@ def test(browser, base, save):
             assert hashlib.sha256(Path(old.path()).read_bytes()).hexdigest() == row["legacy"]["sha256"]
         page.click("#close")
         page.wait_for_url(lambda address: 'id=' not in address)
+    for tool in ("pdf-tools", "batch-images", "batch-rename", "text-diff", "qr-code"):
+        page.goto(base + "?lang=zh-CN#v=0.10&id=studio." + tool)
+        expect(page.locator("dialog")).to_contain_text("0.11.0")
+        assert not page.locator("dialog .download").count()
+        page.click("dialog .primary")
+        expect(page.locator("#body .stock-preview")).to_have_js_property("naturalWidth", 1098)
+        page.keyboard.press("Escape")
+        expect(page.locator("dialog")).to_be_hidden()
     # Exercise both types of preview on the published deep links.
     for code in LANGS:
         for key in ("action-items", "code-names", "work-report"):

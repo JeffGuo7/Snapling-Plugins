@@ -89,6 +89,8 @@ def entry(folder, group):
     minimum = "0.9.0" if labels or mode == "capability" or data["icon"] not in RULES["LEGACY_ICONS"] else "0.8.0"
     if plugin.get("capability") == "inventory-check" or data["icon"] == "inventory":
         minimum = "0.10.0"
+    if plugin.get("capability") in RULES["LOCAL_WINDOWS"] or data["icon"] in RULES["LOCAL_WINDOWS"]:
+        minimum = "0.11.0"
     raw = file.read_bytes()
     compatibility = {}
     if group == "official" and mode != "capability":

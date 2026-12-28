@@ -16,7 +16,7 @@
 
 [JSON 整形](https://plugins.snapling.net/?lang=ja-JP#id=example.json) など、12 種類のローカルツールはインストール前に試せます。サンプルを書き換えると、その場で結果を確認できます。入力内容はブラウザー内だけで処理されます。
 
-[Windows 版 Snapling 0.10.0](https://snapling.net/ja/#start) は標準一覧の 20 種類すべてに対応し、表示言語の切り替え、一括インポート、LAN 転送が利用できます。0.8 をお使いの方は [旧版対応一覧](https://plugins.snapling.net/?lang=ja-JP#v=0.8) から 18 種類のテキストツールをダウンロードできます。同じプラグインはどちらか一方だけをインストールしてください。
+[Windows 版 Snapling 0.11.0](https://snapling.net/ja/#start) は標準一覧の 25 種類すべてに対応し、表示言語の切り替え、一括インポート、LAN 転送が利用できます。0.8 をお使いの方は [旧版対応一覧](https://plugins.snapling.net/?lang=ja-JP#v=0.8) から 18 種類のテキストツールをダウンロードできます。同じプラグインはどちらか一方だけをインストールしてください。
 
 **0.10.0 からの新機能・在庫照合**。`SKU` を検索してサンプルを試すか、2つの表をドロップします。品番別に数量を照合し、差分を出力できます。端末内で処理し、API キーは不要です。
 
@@ -24,6 +24,11 @@
 
 | 詳細とダウンロード | 検索語 | 処理 | ソース |
 | --- | --- | --- | --- |
+| [テキスト比較](https://plugins.snapling.net/?lang=ja-JP#id=studio.text-diff) | `diff` | ローカル | [ファイル](plugins/official/studio.text-diff/) |
+| [QR コード作成](https://plugins.snapling.net/?lang=ja-JP#id=studio.qr-code) | `qr` | ローカル | [ファイル](plugins/official/studio.qr-code/) |
+| [一括リネーム](https://plugins.snapling.net/?lang=ja-JP#id=studio.batch-rename) | `batchrename` | ローカル | [ファイル](plugins/official/studio.batch-rename/) |
+| [画像の一括処理](https://plugins.snapling.net/?lang=ja-JP#id=studio.batch-images) | `图片压缩` | ローカル | [ファイル](plugins/official/studio.batch-images/) |
+| [PDF ツール](https://plugins.snapling.net/?lang=ja-JP#id=studio.pdf-tools) | `pdf` | ローカル | [ファイル](plugins/official/studio.pdf-tools/) |
 | [在庫照合](https://plugins.snapling.net/?lang=ja-JP#id=shopdesk.inventory-check) | `SKU` | ローカル表計算 | [ファイル](plugins/official/shopdesk.inventory-check/) |
 | [LAN ファイル転送](https://plugins.snapling.net/?lang=ja-JP#id=studio.lan-transfer) | `lan` | LAN | [ファイル](plugins/official/studio.lan-transfer/) |
 | [JSON 整形](https://plugins.snapling.net/?lang=ja-JP#id=example.json) | `json` | ローカル | [ファイル](plugins/official/example.json/) |

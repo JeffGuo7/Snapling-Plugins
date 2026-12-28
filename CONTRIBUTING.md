@@ -20,7 +20,7 @@ python skills/snapling-plugin/scripts/build.py my-tool.json -o mystudio.clean-te
 python skills/snapling-plugin/scripts/build.py --check mystudio.clean-text.snapling
 ```
 
-`steps` 必须带 `example`。`prompt` 插件应写清发给服务商的内容及可能的费用。`capability` 仅接受 `lan-transfer`（0.9.0+）和 `inventory-check`（0.10.0+）。清单只能打开固定的系统窗口，不能指定文件、参数或请求路径。文件不超过 32 KiB，不得包含可执行脚本。支持 0.9.0+ 时可在 `locales` 里添加四语名称和描述。缺少的语言使用顶层字段。
+`steps` 必须带 `example`。`prompt` 插件应写清发给服务商的内容及可能的费用。`capability` 仅接受 `lan-transfer`（0.9.0+）、`inventory-check`（0.10.0+）和[五种本机窗口](skills/snapling-plugin/SKILL.md)（0.11.0+）。清单只能打开固定的系统窗口，不能指定文件、参数或请求路径。文件不超过 32 KiB，不得包含可执行脚本。支持 0.9.0+ 时可在 `locales` 里添加四语名称和描述。缺少的语言使用顶层字段。
 
 ## 2. 生成社区目录
 
@@ -72,7 +72,7 @@ node --test scripts/site.test.mjs
 
 ## Contribute a plugin
 
-1. Use the [authoring skill](skills/snapling-plugin/) and its examples to build a UTF-8 manifest up to 32 KiB. Include a reproducible example for local steps. Explain any provider calls, charges or LAN access. The only host capabilities are `lan-transfer` (0.9.0+) and `inventory-check` (0.10.0+). Neither accepts paths or parameters. Localized names and descriptions are optional for community plugins.
+1. Use the [authoring skill](skills/snapling-plugin/) and its examples to build a UTF-8 manifest up to 32 KiB. Include a reproducible example for local steps. Explain any provider calls, charges or LAN access. Host capabilities include `lan-transfer` (0.9.0+), `inventory-check` (0.10.0+) and five local windows (0.11.0+). None accepts paths or parameters. Localized names and descriptions are optional for community plugins.
 2. If redistribution is unclear, [recommend the original link](https://github.com/JeffGuo7/Snapling-Plugins/issues/new?template=recommend.yml) only. With permission, use the catalog’s local preview and [submit a reviewed draft](https://github.com/JeffGuo7/Snapling-Plugins/issues/new?template=submit.yml). Issues are public. Remove private data first.
 3. For a pull request, fork this repository. Run the `submit.py` example above with your own values. The CLI checks and previews locally. Add `--write` to create the manifest, guide, original license and provenance in `plugins/community/<id>/` and update `catalog.json`. Use `--readme` to supply your own guide. You can also prepare these files manually.
 4. Run the validation commands above. Commit the plugin directory and generated index. Open a pull request with your tests and data handling notes. For updates edit the existing directory, keep the ID and increment the version. Automated checks and maintainer review precede publication.

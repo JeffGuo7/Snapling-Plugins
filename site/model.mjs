@@ -2,7 +2,9 @@
 export const modes = ['all', 'steps', 'prompt', 'lan-transfer', 'inventory-check']
 export const groups = ['all', 'official', 'community']
 export const pageSize = 6
-const picks = ['studio.lan-transfer', 'shopdesk.inventory-check', 'studio.list-lines', 'studio.action-items',
+export const windows = ["pdf-tools","batch-images","batch-rename","qr-code","text-diff"]
+const category = item => windows.includes(item.mode) ? 'steps' : item.mode
+const picks = [...windows.map(k => 'studio.' + k), 'studio.lan-transfer', 'shopdesk.inventory-check', 'studio.list-lines', 'studio.action-items',
   'studio.filename', 'example.json', 'studio.work-report', 'studio.halfwidth-numbers',
   'studio.code-names', 'studio.html-escape', 'example.polish', 'studio.character-count',
   'example.slug', 'studio.summary', 'studio.url-encode', 'studio.url-decode', 'studio.tidy-space',
@@ -24,10 +26,11 @@ export function index(plugins) {
   return plugins.map(item => {
     const {id, mode, group, icon, sha256, bytes, file} = item
     if (typeof id !== 'string' || !filename(id) || id.length > 64 || seen.has(id) ||
-        !['0.8.0', '0.9.0', '0.10.0'].includes(item.minVersion) ||
-        ((mode === 'inventory-check' || icon === 'inventory') && item.minVersion !== '0.10.0') ||
+        !['0.8.0', '0.9.0', '0.10.0', '0.11.0'].includes(item.minVersion) ||
+        ((windows.includes(mode) || windows.includes(icon)) && item.minVersion !== '0.11.0') ||
+        ((mode === 'inventory-check' || icon === 'inventory') && !['0.10.0','0.11.0'].includes(item.minVersion)) ||
         (mode === 'lan-transfer' && item.minVersion === '0.8.0') ||
-        !modes.slice(1).includes(mode) || !groups.slice(1).includes(group) ||
+        !modes.slice(1).includes(category(item)) || !groups.slice(1).includes(group) ||
         !/^[a-z-]+$/.test(icon) || !/^[a-f0-9]{64}$/.test(sha256) ||
         !Number.isInteger(bytes) || bytes <= 0 || bytes > 32768 ||
         file !== ['plugins', group, id, filename(id)].join('/')) {
@@ -50,6 +53,7 @@ export function index(plugins) {
 // A community package can support 0.8 natively. The legacy descriptor is
 // only used when there really is a separate, independently verified file.
 export function packageFor(item, version) {
+  if (['0.9','0.10'].includes(version) && item.minVersion === '0.11.0') return null
   if (version === '0.9' && item.minVersion === '0.10.0') return null
   if (version !== '0.8' || item.minVersion === '0.8.0') return item
   if (!item.legacy) return null
@@ -62,8 +66,8 @@ export function select(items, {query = '', group, mode, page, version}) {
   const matching = items.filter(item => packageFor(item, version)
     && (!group || group === 'all' || item.group === group)
     && terms.every(term => item.searchText.includes(term)))
-  const counts = modes.map(key => key === 'all' ? matching.length : matching.filter(p => p.mode === key).length)
-  const selected = matching.filter(p => !mode || mode === 'all' || p.mode === mode)
+  const counts = modes.map(key => key === 'all' ? matching.length : matching.filter(p => category(p) === key).length)
+  const selected = matching.filter(p => !mode || mode === 'all' || category(p) === mode)
   const pages = Math.max(1, Math.ceil(selected.length / pageSize))
   const current = Math.min(pages, Math.max(1, Number.isSafeInteger(page) ? page : 1))
   const start = (current - 1) * pageSize
@@ -78,6 +82,7 @@ export async function verify(item, bytes) {
   const text = new TextDecoder('utf-8', {fatal: true}).decode(bytes)
   const data = JSON.parse(text)
   if (data.id !== item.id || data.version !== item.version || data.schema !== 1) throw Error('Manifest mismatch')
+  if (data.capability !== (['steps','prompt'].includes(item.mode) ? undefined : item.mode)) throw Error('Capability mismatch')
   return {bytes, text, data}
 }
 
@@ -94,7 +99,7 @@ export function draft(name, buffer) {
       !Array.isArray(data.aliases) || !data.aliases.every(x => typeof x === 'string') ||
       Object.keys(data).some(k => !allowed.includes(k)) ||
       ['steps', 'prompt', 'capability'].filter(k => Object.hasOwn(data, k)).length !== 1 ||
-      'capability' in data && (!['lan-transfer', 'inventory-check'].includes(data.capability) || 'example' in data) ||
+      'capability' in data && (!['lan-transfer', 'inventory-check', ...windows].includes(data.capability) || 'example' in data) ||
       'steps' in data && (!Array.isArray(data.steps) || !data.example) ||
       'prompt' in data && typeof data.prompt !== 'string' ||
       /[\u061c\u200b-\u200f\u2028-\u202e\u2066-\u2069\ufeff]/u.test(text)) throw Error('Invalid draft')

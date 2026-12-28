@@ -16,7 +16,7 @@
 
 [JSON 정렬](https://plugins.snapling.net/?lang=ko-KR#id=example.json)을 비롯한 로컬 도구 12개를 설치 전에 사용해 보세요. 예시를 수정하면 바로 결과를 볼 수 있습니다. 입력한 내용은 브라우저 안에서만 처리됩니다.
 
-[Windows용 Snapling 0.10.0](https://snapling.net/ko/#start)은 기본 목록의 플러그인 20개를 모두 지원합니다. 다국어 표시, 일괄 가져오기, LAN 파일 전송을 사용할 수 있습니다. 0.8을 사용 중이라면 [구버전 호환 목록](https://plugins.snapling.net/?lang=ko-KR#v=0.8)에서 텍스트 도구 18개를 받을 수 있습니다. 같은 플러그인은 한 버전만 설치하세요.
+[Windows용 Snapling 0.11.0](https://snapling.net/ko/#start)은 기본 목록의 플러그인 25개를 모두 지원합니다. 다국어 표시, 일괄 가져오기, LAN 파일 전송을 사용할 수 있습니다. 0.8을 사용 중이라면 [구버전 호환 목록](https://plugins.snapling.net/?lang=ko-KR#v=0.8)에서 텍스트 도구 18개를 받을 수 있습니다. 같은 플러그인은 한 버전만 설치하세요.
 
 **0.10.0의 새 기능 · 재고 대조**. `SKU`를 검색하고 예시를 불러오거나 표 두 개를 끌어 놓으세요. 상품 코드별 수량을 비교하고 차이를 내보냅니다. 기기에서만 처리하므로 API 키가 필요 없습니다.
 
@@ -24,6 +24,11 @@
 
 | 상세 정보 및 다운로드 | 검색어 | 실행 방식 | 소스 |
 | --- | --- | --- | --- |
+| [텍스트 비교](https://plugins.snapling.net/?lang=ko-KR#id=studio.text-diff) | `diff` | 로컬 | [파일](plugins/official/studio.text-diff/) |
+| [QR 코드 생성](https://plugins.snapling.net/?lang=ko-KR#id=studio.qr-code) | `qr` | 로컬 | [파일](plugins/official/studio.qr-code/) |
+| [일괄 이름 변경](https://plugins.snapling.net/?lang=ko-KR#id=studio.batch-rename) | `batchrename` | 로컬 | [파일](plugins/official/studio.batch-rename/) |
+| [이미지 일괄 처리](https://plugins.snapling.net/?lang=ko-KR#id=studio.batch-images) | `图片压缩` | 로컬 | [파일](plugins/official/studio.batch-images/) |
+| [PDF 도구](https://plugins.snapling.net/?lang=ko-KR#id=studio.pdf-tools) | `pdf` | 로컬 | [파일](plugins/official/studio.pdf-tools/) |
 | [재고 대조](https://plugins.snapling.net/?lang=ko-KR#id=shopdesk.inventory-check) | `SKU` | 로컬 표 | [파일](plugins/official/shopdesk.inventory-check/) |
 | [LAN 파일 전송](https://plugins.snapling.net/?lang=ko-KR#id=studio.lan-transfer) | `lan` | LAN | [파일](plugins/official/studio.lan-transfer/) |
 | [JSON 정렬](https://plugins.snapling.net/?lang=ko-KR#id=example.json) | `json` | 로컬 | [파일](plugins/official/example.json/) |

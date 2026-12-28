@@ -1,6 +1,6 @@
 // Built-in interface copy. Plugin-provided translations are display data only.
 export const tags = ['zh-CN', 'en-US', 'ja-JP', 'ko-KR']
-export const release = '0.10.0'
+export const release = '0.11.0'
 export const copy = {
   "name": ["轻划","Snapling","Snapling","Snapling"],
   "title": ["插件库","Plugins","プラグイン","플러그인"],
@@ -49,6 +49,16 @@ export const copy = {
   "keywords": ["搜索词","Keywords","キーワード","검색어"],
   "more": ["说明与源码","Guide & source","使い方とソース","안내 및 소스"],
   "privacy": ["数据去向","Data use","データの扱い","데이터 처리"],
+  "guide-pdf-tools": ["拖入 PDF，按列表顺序合并。留空导出全部，输入 3,1-2 可重排。共限 96 MiB、2000 页，不支持加密文件。仅复制页面，不保留签名、表单等文档功能。","Drop PDFs in order. Leave blank for all pages or try 3,1-2. Up to 96 MiB and 2,000 pages. No encrypted files. Page copies do not preserve signatures or interactive forms.","PDF を順にドロップ。空欄で全ページ、3,1-2 で並べ替え。合計 96 MiB・2000 ページまで。暗号化、署名やフォームの維持には非対応。","PDF를 순서대로 놓으세요. 빈칸은 전체, 3,1-2는 순서 지정입니다. 총 96 MiB 및 2,000페이지까지 지원합니다. 암호화 파일, 서명과 양식 보존은 지원하지 않습니다."],
+  "privacy-pdf-tools": ["仅在本机处理，不上传，不覆盖已有文件。","Runs locally. No uploads or overwriting existing files.","端末内のみで処理し、送信や上書きはしません。","기기에서만 처리합니다. 업로드하거나 기존 파일을 덮어쓰지 않습니다."],
+  "guide-batch-images": ["拖入 PNG 或 JPEG，设置最长边（0 保持尺寸），切换 JPEG 85% 或 PNG。最多 64 张，原目录另存 -snapling 副本，跳过同名目标。JPEG 透明区域转为白色。","Drop up to 64 PNG or JPEG images. Set the longest edge (0 for original size). Choose JPEG 85% or PNG. Copies use -snapling beside each original. Conflicts are skipped. JPEG uses a white background.","PNG・JPEG を最大64枚ドロップ。長辺（0は原寸）と JPEG 85% または PNG を選び、元の場所に -snapling 付きで保存。同名はスキップし、JPEG は白背景です。","PNG 또는 JPEG 최대 64개를 놓고 긴 변(0은 원본)과 JPEG 85% 또는 PNG를 고르세요. 같은 폴더에 -snapling 사본을 저장하며 중복은 건너뜁니다. JPEG 배경은 흰색입니다."],
+  "privacy-batch-images": ["仅在本机处理，不上传，不覆盖已有文件。","Runs locally. No uploads or overwriting existing files.","端末内のみで処理し、送信や上書きはしません。","기기에서만 처리합니다. 업로드하거나 기존 파일을 덮어쓰지 않습니다."],
+  "guide-batch-rename": ["模板 {n}-{name} 表示三位序号和原文件名，扩展名不变。最多 64 个文件。确认后直接改名，遇到重名停止。关闭小窗前可以撤销最近一批。","Use {n}-{name} for a three-digit number and original stem. Extensions stay. Confirm to rename up to 64 files in place. Conflicts stop the batch. Undo the latest batch before closing.","{n}-{name} で3桁の連番と元の名前。拡張子は維持。確認後に最大64件を直接変更。重複時は停止し、閉じる前に直前の変更を取り消せます。","{n}-{name}은 세 자리 번호와 원래 이름입니다. 확장자는 유지됩니다. 확인 후 최대 64개를 직접 변경하며 중복 시 멈춥니다. 닫기 전 마지막 작업을 취소할 수 있습니다."],
+  "privacy-batch-rename": ["确认后会修改选中的本机文件名。可在关闭前撤销最近一次操作。","Changes local filenames after confirmation. Undo the latest batch before closing.","確認後にファイル名を変更。閉じる前に直前の変更を取り消せます。","확인 후 파일 이름을 바꿉니다. 창을 닫기 전 마지막 작업을 취소할 수 있습니다."],
+  "guide-qr-code": ["粘贴文字或链接，预览后复制图片或另存 PNG。不会访问链接。任何能看见二维码的人都可以读取其中内容。","Paste text or a link. Copy the image or save a PNG. No link is opened. Anyone with the code can read its contents.","文字やリンクを貼り付け、画像をコピーまたは PNG で保存。リンクにはアクセスしません。コードを見た人は内容を読み取れます。","글이나 링크를 붙여 넣고 이미지를 복사하거나 PNG로 저장하세요. 링크에 접속하지 않습니다. 코드를 보는 사람은 내용을 읽을 수 있습니다."],
+  "privacy-qr-code": ["仅在本机处理，不上传，不覆盖已有文件。","Runs locally. No uploads or overwriting existing files.","端末内のみで処理し、送信や上書きはしません。","기기에서만 처리합니다. 업로드하거나 기존 파일을 덮어쓰지 않습니다."],
+  "guide-text-diff": ["左右粘贴原文和修改稿，按 Ctrl + Enter 对比。− 为删除，+ 为新增。保留空格和行号，支持交换两侧、复制结果。","Paste the original and revision. Press Ctrl + Enter. − marks deletions and + additions. Spaces and line numbers are shown. Swap panes or copy the result.","左右に貼り付けて Ctrl + Enter。− は削除、+ は追加。空白と行番号を表示し、入れ替えや結果のコピーができます。","원문과 수정본을 붙여 넣고 Ctrl + Enter를 누르세요. −는 삭제, +는 추가입니다. 공백과 줄 번호를 표시합니다. 좌우 교환과 결과 복사를 지원합니다."],
+  "privacy-text-diff": ["仅在本机处理，不上传，不覆盖已有文件。","Runs locally. No uploads or overwriting existing files.","端末内のみで処理し、送信や上書きはしません。","기기에서만 처리합니다. 업로드하거나 기존 파일을 덮어쓰지 않습니다."],
   "privacy-steps": ["输入只在本机处理，无需密钥。","Your text stays on this device. No API key required.","テキストは端末内で処理します。API キーは不要です。","텍스트는 기기에서만 처리합니다. API 키가 필요 없습니다."],
   "privacy-prompt": ["每次确认后，轻划会将指令和输入发给所选服务商，可能计费。请勿输入敏感信息。","After you confirm each run, Snapling sends the prompt and text to your provider. Fees may apply. Keep sensitive data out.","実行ごとに確認後、指示文と入力を指定のプロバイダーに送信します。料金がかかる場合があります。機密情報を入力しないでください。","실행할 때마다 확인 후 프롬프트와 입력을 선택한 제공업체로 전송합니다. 요금이 발생할 수 있으니 민감한 정보는 입력하지 마세요."],
   "stockFeedback": ["反馈使用体验（公开，请勿附原表）","Give feedback publicly without sharing your files","利用感を共有する（公開・実データ不要）","사용 후기 남기기 (공개, 원본 첨부 금지)"],
