@@ -16,7 +16,9 @@ Press <kbd>/</kbd> to search by name, description, alias or author in any of the
 
 Try [Format JSON](https://plugins.snapling.net/?lang=en-US#id=example.json) and eleven other local tools before installing. Edit the sample and see the result in your browser. Your input stays on your device.
 
-[Snapling 0.13.0 for Windows](https://snapling.net/en/#start) supports all 25 plugins in the default catalog, including multilingual names, batch import and LAN transfer. Still on 0.8? Choose one of the 18 [compatible text tools](https://plugins.snapling.net/?lang=en-US#v=0.8). Install only one version of each plugin.
+[Snapling 0.14.0 for Windows](https://snapling.net/en/#start) supports all 28 plugins in the default catalog, including multilingual names, batch import and LAN transfer. Still on 0.8? Choose one of the 18 [compatible text tools](https://plugins.snapling.net/?lang=en-US#v=0.8). Install only one version of each plugin.
+
+Snapling 0.14.0 adds File search, Recent screenshots and Clipboard shelf. Select 0.11–0.13 to browse compatible plugins for those versions.
 
 The Mac and Linux previews use the same plugin files. Open Plugin Store or press Ctrl + I in Manage plugins to import files.
 
@@ -29,6 +31,9 @@ Press Alt + Q, open Plugin Store and search for a tool. Choose Install or Update
 | Details and download | Search | Runs via | Repository |
 | --- | --- | --- | --- |
 | [Compare text](https://plugins.snapling.net/?lang=en-US#id=studio.text-diff) | `diff` | Local | [Files](plugins/official/studio.text-diff/) |
+| [File search · 0.14](https://plugins.snapling.net/?lang=en-US#id=studio.file-search) | `file finder` | Local | [Files](plugins/official/studio.file-search/) |
+| [Recent screenshots · 0.14](https://plugins.snapling.net/?lang=en-US#id=studio.recent-shots) | `screenshot history` | Local | [Files](plugins/official/studio.recent-shots/) |
+| [Clipboard shelf · 0.14](https://plugins.snapling.net/?lang=en-US#id=studio.clip-shelf) | `clip stash` | Local | [Files](plugins/official/studio.clip-shelf/) |
 | [QR code generator](https://plugins.snapling.net/?lang=en-US#id=studio.qr-code) | `qr` | Local | [Files](plugins/official/studio.qr-code/) |
 | [Batch rename](https://plugins.snapling.net/?lang=en-US#id=studio.batch-rename) | `batchrename` | Local | [Files](plugins/official/studio.batch-rename/) |
 | [Batch images](https://plugins.snapling.net/?lang=en-US#id=studio.batch-images) | `图片压缩` | Local | [Files](plugins/official/studio.batch-images/) |

@@ -16,7 +16,9 @@
 
 [JSON 정렬](https://plugins.snapling.net/?lang=ko-KR#id=example.json)을 비롯한 로컬 도구 12개를 설치 전에 사용해 보세요. 예시를 수정하면 바로 결과를 볼 수 있습니다. 입력한 내용은 브라우저 안에서만 처리됩니다.
 
-[Windows용 Snapling 0.13.0](https://snapling.net/ko/#start)은 기본 목록의 플러그인 25개를 모두 지원합니다. 다국어 표시, 일괄 가져오기, LAN 파일 전송을 사용할 수 있습니다. 0.8을 사용 중이라면 [구버전 호환 목록](https://plugins.snapling.net/?lang=ko-KR#v=0.8)에서 텍스트 도구 18개를 받을 수 있습니다. 같은 플러그인은 한 버전만 설치하세요.
+[Windows용 Snapling 0.14.0](https://snapling.net/ko/#start)은 기본 목록의 플러그인 28개를 모두 지원합니다. 다국어 표시, 일괄 가져오기, LAN 파일 전송을 사용할 수 있습니다. 0.8을 사용 중이라면 [구버전 호환 목록](https://plugins.snapling.net/?lang=ko-KR#v=0.8)에서 텍스트 도구 18개를 받을 수 있습니다. 같은 플러그인은 한 버전만 설치하세요.
+
+0.14.0에서 파일 검색, 최근 스크린샷, 클립보드 보관함이 추가되었습니다. 이전 버전은 0.11–0.13을 선택해 호환 플러그인을 확인하세요.
 
 Mac 및 Linux 미리 보기 버전도 동일한 플러그인 파일을 사용합니다. 스토어에서 설치하거나 관리 화면에서 Ctrl + I로 가져오세요.
 
@@ -29,6 +31,9 @@ Alt + Q로 플러그인 스토어를 열고 도구를 검색해 설치하거나 
 | 상세 정보 및 다운로드 | 검색어 | 실행 방식 | 소스 |
 | --- | --- | --- | --- |
 | [텍스트 비교](https://plugins.snapling.net/?lang=ko-KR#id=studio.text-diff) | `diff` | 로컬 | [파일](plugins/official/studio.text-diff/) |
+| [파일 검색 · 0.14](https://plugins.snapling.net/?lang=ko-KR#id=studio.file-search) | `파일 찾기` | 로컬 | [파일](plugins/official/studio.file-search/) |
+| [최근 스크린샷 · 0.14](https://plugins.snapling.net/?lang=ko-KR#id=studio.recent-shots) | `캡처 기록` | 로컬 | [파일](plugins/official/studio.recent-shots/) |
+| [클립보드 보관함 · 0.14](https://plugins.snapling.net/?lang=ko-KR#id=studio.clip-shelf) | `문구 보관` | 로컬 | [파일](plugins/official/studio.clip-shelf/) |
 | [QR 코드 생성](https://plugins.snapling.net/?lang=ko-KR#id=studio.qr-code) | `qr` | 로컬 | [파일](plugins/official/studio.qr-code/) |
 | [일괄 이름 변경](https://plugins.snapling.net/?lang=ko-KR#id=studio.batch-rename) | `batchrename` | 로컬 | [파일](plugins/official/studio.batch-rename/) |
 | [이미지 일괄 처리](https://plugins.snapling.net/?lang=ko-KR#id=studio.batch-images) | `图片压缩` | 로컬 | [파일](plugins/official/studio.batch-images/) |

@@ -1,6 +1,6 @@
-import {tags, copy} from './strings.mjs?v=10'
-import {display, filename, groups, windows, modes, index, select, verify, draft, packageFor} from './model.mjs?v=10'
-import {canTry, exampleFor} from './examples.mjs?v=10'
+import {tags, copy} from './strings.mjs?v=11'
+import {display, filename, groups, sessionTools, windows, modes, index, select, verify, draft, packageFor} from './model.mjs?v=11'
+import {canTry, exampleFor} from './examples.mjs?v=11'
 
 const $ = selector => document.querySelector(selector)
 const repo = 'https://github.com/JeffGuo7/Snapling-Plugins'
@@ -107,7 +107,9 @@ function restore() {
   const args = new URLSearchParams(location.hash.slice(1))
   const requested = new URLSearchParams(location.search).get('lang')
   if (tags.includes(requested)) lang = requested
-  state.version = ['0.11', '0.10', '0.9', '0.8'].includes(args.get('v')) ? args.get('v') : 'current'
+  const version = args.get('v')
+  state.version = ['0.12','0.13'].includes(version) ? '0.11'
+    : ['0.11','0.10','0.9','0.8'].includes(version) ? version : 'current'
   state.group = groups.includes(args.get('group')) ? args.get('group') : 'all'
   state.mode = modes.includes(args.get('mode')) ? args.get('mode') : 'all'
   state.query = (args.get('q') || '').slice(0, 120)
@@ -362,7 +364,7 @@ async function details(item) {
   const support = node('div', null, 'support')
   const getApp = () => link(t('app'), $('.get-app').href)
   if (!pkg) {
-    const change = button(t('showCurrent'), () => {
+    const change = button(t("showCurrent"), () => {
       state.version = 'current'
       render()
       history.replaceState(history.state, '', url())
@@ -375,7 +377,7 @@ async function details(item) {
 
   const old = pkg.file === item.legacy?.file
   const info = node('dl')
-  pair(info, t('version'), 'Snapling ' + pkg.minVersion + (old ? '' : '+') + ' · Windows')
+  pair(info, t('version'), 'Snapling ' + pkg.minVersion + (old ? '' : '+') + (old ? ' · Windows' : ' · Windows / macOS / Linux'))
   pair(info, t('author'), item.author + ' · ' + t(item.group))
   pair(info, t('license'), item.license)
   pair(info, 'ID', item.id + ' · v' + item.version)
@@ -410,6 +412,8 @@ async function details(item) {
         content.append(node('h3', t('modelExample')), node('pre', t(key), 'model-example'))
       }
       content.append(node('h3', t('instruction')), node('pre', data.prompt))
+    } else if (sessionTools.includes(item.mode)) {
+      content.append(node('h3', t('how')), node('p', t('guide-' + item.mode)))
     } else if (windows.includes(item.mode)) {
       const image = node('img', null, 'stock-preview')
       image.src = './previews/' + item.mode + '-' + lang.slice(0,2) + '.png'

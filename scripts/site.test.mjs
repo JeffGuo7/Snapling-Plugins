@@ -173,3 +173,18 @@ test('inventory stays on supported hosts and can be found in four languages', as
   assert.throws(() => draft(filename(stock.id), Buffer.from(
     JSON.stringify({...JSON.parse(data),path:'prices.csv'}))))
 })
+
+test('0.14 tools are offered on current and excluded from older downloads', async () => {
+  for (const name of ['file-search','recent-shots','clip-shelf']) {
+    const item = items.find(row => row.mode === name)
+    assert.equal(item.minVersion, '0.14.0')
+    for (const level of ['0.8','0.9','0.10','0.11','0.12','0.13']) assert.equal(packageFor(item, level), null)
+    assert.equal(packageFor(item, '0.14'), item)
+    assert.equal(packageFor(item, 'current'), item)
+    const {data} = await verify(item, await file(item.file))
+    assert.equal(data.icon, name)
+    assert.equal(copy['guide-'+name].length,4)
+    assert.equal(copy['privacy-'+name].length,4)
+    assert.throws(() => draft('x.snapling',Buffer.from(JSON.stringify({...data,path:'/tmp'}))))
+  }
+})

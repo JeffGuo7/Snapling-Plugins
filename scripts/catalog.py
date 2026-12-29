@@ -91,6 +91,8 @@ def entry(folder, group):
         minimum = "0.10.0"
     if plugin.get("capability") in RULES["LOCAL_WINDOWS"] or data["icon"] in RULES["LOCAL_WINDOWS"]:
         minimum = "0.11.0"
+    if plugin.get("capability") in RULES["SESSION_TOOLS"] or plugin["icon"] in RULES["SESSION_TOOLS"]:
+        minimum = "0.14.0"
     raw = file.read_bytes()
     compatibility = {}
     if group == "official" and mode != "capability":

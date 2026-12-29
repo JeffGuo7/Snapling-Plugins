@@ -1,8 +1,9 @@
-// Pure catalog operations shared by the UI and node --test.
+import {release} from './strings.mjs?v=11'
 export const modes = ['all', 'steps', 'prompt', 'lan-transfer', 'inventory-check']
 export const groups = ['all', 'official', 'community']
 export const pageSize = 6
-export const windows = ["pdf-tools","batch-images","batch-rename","qr-code","text-diff"]
+export const sessionTools = ["file-search","recent-shots","clip-shelf"]
+export const windows = ["pdf-tools","batch-images","batch-rename","qr-code","text-diff",...sessionTools]
 const category = item => windows.includes(item.mode) ? 'steps' : item.mode
 const picks = [...windows.map(k => 'studio.' + k), 'studio.lan-transfer', 'shopdesk.inventory-check', 'studio.list-lines', 'studio.action-items',
   'studio.filename', 'example.json', 'studio.work-report', 'studio.halfwidth-numbers',
@@ -26,8 +27,8 @@ export function index(plugins) {
   return plugins.map(item => {
     const {id, mode, group, icon, sha256, bytes, file} = item
     if (typeof id !== 'string' || !filename(id) || id.length > 64 || seen.has(id) ||
-        !['0.8.0', '0.9.0', '0.10.0', '0.11.0'].includes(item.minVersion) ||
-        ((windows.includes(mode) || windows.includes(icon)) && item.minVersion !== '0.11.0') ||
+        !['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.14.0'].includes(item.minVersion) ||
+        ((windows.includes(mode) || windows.includes(icon)) && item.minVersion !== ([mode,icon].some(v=>sessionTools.includes(v)) ? '0.14.0' : '0.11.0')) ||
         ((mode === 'inventory-check' || icon === 'inventory') && !['0.10.0','0.11.0'].includes(item.minVersion)) ||
         (mode === 'lan-transfer' && item.minVersion === '0.8.0') ||
         !modes.slice(1).includes(category(item)) || !groups.slice(1).includes(group) ||
@@ -53,9 +54,10 @@ export function index(plugins) {
 // A community package can support 0.8 natively. The legacy descriptor is
 // only used when there really is a separate, independently verified file.
 export function packageFor(item, version) {
-  if (['0.9','0.10'].includes(version) && item.minVersion === '0.11.0') return null
-  if (version === '0.9' && item.minVersion === '0.10.0') return null
-  if (version !== '0.8' || item.minVersion === '0.8.0') return item
+  const target = !version || version === 'current' ? release : version
+  const minor = Number(target.split('.')[1])
+  if (minor >= Number(item.minVersion.split('.')[1])) return item
+  if (minor !== 8) return null
   if (!item.legacy) return null
   const {file, bytes, sha256} = item.legacy
   return {...item, file, bytes, sha256, minVersion: '0.8.0', host: 'windows-0.8.0+'}

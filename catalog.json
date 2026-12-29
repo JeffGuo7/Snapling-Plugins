@@ -384,6 +384,44 @@
       "sha256": "8358a88eb1a760d1dc384dfee420b08ea3d53724442cb75e7bbda647b06951a7"
     },
     {
+      "id": "studio.clip-shelf",
+      "version": "1.0.0",
+      "name": "剪贴板暂存",
+      "description": "主动粘贴并暂存 20 条文字，随时回拷，关闭即清空",
+      "aliases": [
+        "文字暂存",
+        "jiantieban",
+        "clip stash",
+        "テキスト一時保存",
+        "문구 보관"
+      ],
+      "icon": "clip-shelf",
+      "locales": {
+        "en-US": {
+          "name": "Clipboard shelf",
+          "description": "Paste and reuse up to 20 snippets. Closing the tool clears them."
+        },
+        "ja-JP": {
+          "name": "クリップ一時保存",
+          "description": "文字を貼り付けて最大20件を再利用。閉じると消去されます。"
+        },
+        "ko-KR": {
+          "name": "클립보드 보관함",
+          "description": "직접 붙여넣은 문구를 최대 20개 보관합니다. 닫으면 삭제됩니다."
+        }
+      },
+      "group": "official",
+      "mode": "clip-shelf",
+      "host": "windows-0.14.0+",
+      "minVersion": "0.14.0",
+      "author": "JeffGuo7",
+      "source": "https://github.com/JeffGuo7/Snapling-Plugins",
+      "license": "MIT",
+      "file": "plugins/official/studio.clip-shelf/studio.clip-shelf.snapling",
+      "bytes": 873,
+      "sha256": "9ed4610ae4c9b0d8f060f8c2a5f275bd99f6245b00c16326a68c76e49a4a5685"
+    },
+    {
       "id": "studio.code-names",
       "version": "1.0.0",
       "name": "代码命名助手",
@@ -429,6 +467,44 @@
       "file": "plugins/official/studio.code-names/studio.code-names.snapling",
       "bytes": 1804,
       "sha256": "9094f3551035ad0c6fd0d4f9ae96c5689bf9f557926e1c380fda4377ae63c4a3"
+    },
+    {
+      "id": "studio.file-search",
+      "version": "1.0.0",
+      "name": "文件搜索",
+      "description": "按文件名和多个关键词查找所选目录的最近文件",
+      "aliases": [
+        "找文件",
+        "wenjiansousuo",
+        "file finder",
+        "ファイル探し",
+        "파일 찾기"
+      ],
+      "icon": "file-search",
+      "locales": {
+        "en-US": {
+          "name": "File search",
+          "description": "Find recent files in a folder by one or more words in the name."
+        },
+        "ja-JP": {
+          "name": "ファイル検索",
+          "description": "フォルダ内のファイル名を複数のキーワードで検索。"
+        },
+        "ko-KR": {
+          "name": "파일 검색",
+          "description": "선택한 폴더에서 파일 이름의 여러 단어로 검색합니다."
+        }
+      },
+      "group": "official",
+      "mode": "file-search",
+      "host": "windows-0.14.0+",
+      "minVersion": "0.14.0",
+      "author": "JeffGuo7",
+      "source": "https://github.com/JeffGuo7/Snapling-Plugins",
+      "license": "MIT",
+      "file": "plugins/official/studio.file-search/studio.file-search.snapling",
+      "bytes": 820,
+      "sha256": "097f072202cfbfe34bc8af7347b1ad75f9e528b3920337105d2e2c148af81c8e"
     },
     {
       "id": "studio.filename",
@@ -785,30 +861,35 @@
     },
     {
       "id": "studio.qr-code",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "name": "二维码生成",
-      "description": "将文字或链接生成二维码，预览并保存为 PNG",
+      "description": "生成二维码并保存为 PNG。轻划 0.14+ 还可离线识别 PNG 或 JPEG。",
       "aliases": [
         "qr",
         "qrcode",
         "二维码",
         "erweima",
         "QRコード",
-        "큐알"
+        "큐알",
+        "扫码",
+        "二维码识别",
+        "scan qr",
+        "QR 読み取り",
+        "QR 인식"
       ],
       "icon": "qr-code",
       "locales": {
         "en-US": {
           "name": "QR code generator",
-          "description": "Turn text or a link into a QR code, preview it and save as PNG."
+          "description": "Create QR codes and save as PNG. With Snapling 0.14+, read PNG or JPEG codes offline."
         },
         "ja-JP": {
           "name": "QR コード作成",
-          "description": "テキストやリンクの QR コードをプレビューし、PNG で保存します。"
+          "description": "QR コードを作成し PNG で保存。Snapling 0.14 以降では PNG・JPEG のオフライン読み取りにも対応。"
         },
         "ko-KR": {
           "name": "QR 코드 생성",
-          "description": "글이나 링크를 QR 코드로 만들고 미리 본 뒤 PNG로 저장합니다."
+          "description": "QR 코드를 만들어 PNG로 저장합니다. Snapling 0.14부터 PNG와 JPEG의 QR 코드를 오프라인으로 읽을 수 있습니다."
         }
       },
       "group": "official",
@@ -819,8 +900,47 @@
       "source": "https://github.com/JeffGuo7/Snapling-Plugins",
       "license": "MIT",
       "file": "plugins/official/studio.qr-code/studio.qr-code.snapling",
-      "bytes": 825,
-      "sha256": "4568c97d2a8be0e4f36822dc58eb5d19c1caf43417191cac1b5f441e5198e0c4"
+      "bytes": 1054,
+      "sha256": "75220d13e645e4e9df1a28ebcfff4f965bc0d8901c8f3c70b1a23d12277f82c9"
+    },
+    {
+      "id": "studio.recent-shots",
+      "version": "1.0.0",
+      "name": "截图回看",
+      "description": "选择截图文件夹，按时间找回已保存的 PNG、JPEG 图片",
+      "aliases": [
+        "历史截图",
+        "截图历史",
+        "jietuhuikan",
+        "screenshot history",
+        "スクショ履歴",
+        "캡처 기록"
+      ],
+      "icon": "recent-shots",
+      "locales": {
+        "en-US": {
+          "name": "Recent screenshots",
+          "description": "Browse saved PNG and JPEG files by date in a screenshot folder."
+        },
+        "ja-JP": {
+          "name": "最近のスクリーンショット",
+          "description": "選択したフォルダ内の PNG と JPEG を新しい順に一覧表示。"
+        },
+        "ko-KR": {
+          "name": "최근 스크린샷",
+          "description": "선택한 폴더에 저장된 PNG 및 JPEG를 최신순으로 찾습니다."
+        }
+      },
+      "group": "official",
+      "mode": "recent-shots",
+      "host": "windows-0.14.0+",
+      "minVersion": "0.14.0",
+      "author": "JeffGuo7",
+      "source": "https://github.com/JeffGuo7/Snapling-Plugins",
+      "license": "MIT",
+      "file": "plugins/official/studio.recent-shots/studio.recent-shots.snapling",
+      "bytes": 895,
+      "sha256": "626b49a92723c9c4519f7bd2e25612c17fb2555f733bf656974230a499f305c5"
     },
     {
       "id": "studio.summary",

@@ -16,7 +16,9 @@
 
 先试再装。[JSON 美化](https://plugins.snapling.net/?lang=zh-CN#id=example.json)等 12 款本机工具支持直接改写示例，输入只在当前浏览器中处理。
 
-使用 [轻划 0.13.0 正式版](https://snapling.net/zh/#start) 可直接安装默认列表中的 25 款插件，支持四语名称、批量导入和局域网传文件。仍在使用 0.8 的用户可从 [旧版兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.8) 下载 18 个[兼容文件](legacy/)。同一插件只安装一个版本。
+使用 [轻划 0.14.0 正式版](https://snapling.net/zh/#start) 可直接安装默认列表中的 28 款插件，支持四语名称、批量导入和局域网传文件。仍在使用 0.8 的用户可从 [旧版兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.8) 下载 18 个[兼容文件](legacy/)。同一插件只安装一个版本。
+
+0.14.0 新增文件搜索、截图回看和剪贴板暂存。使用 0.11 至 0.13 的用户可选择「0.11–0.13」查看兼容插件。
 
 Mac 和 Linux 预览版使用相同的插件文件。打开「插件商店」安装，或用 Ctrl + I 在插件管理中导入。
 
@@ -29,6 +31,9 @@ Mac 和 Linux 预览版使用相同的插件文件。打开「插件商店」安
 | 详情与下载 | 关键词 | 运行方式 | 仓库 |
 | --- | --- | --- | --- |
 | [文本差异对比](https://plugins.snapling.net/?lang=zh-CN#id=studio.text-diff) | `diff` | 本机 | [说明与源文件](plugins/official/studio.text-diff/) |
+| [文件搜索 · 0.14](https://plugins.snapling.net/?lang=zh-CN#id=studio.file-search) | `找文件` | 本机 | [说明与源文件](plugins/official/studio.file-search/) |
+| [截图回看 · 0.14](https://plugins.snapling.net/?lang=zh-CN#id=studio.recent-shots) | `历史截图` | 本机 | [说明与源文件](plugins/official/studio.recent-shots/) |
+| [剪贴板暂存 · 0.14](https://plugins.snapling.net/?lang=zh-CN#id=studio.clip-shelf) | `文字暂存` | 本机 | [说明与源文件](plugins/official/studio.clip-shelf/) |
 | [二维码生成](https://plugins.snapling.net/?lang=zh-CN#id=studio.qr-code) | `qr` | 本机 | [说明与源文件](plugins/official/studio.qr-code/) |
 | [批量重命名](https://plugins.snapling.net/?lang=zh-CN#id=studio.batch-rename) | `batchrename` | 本机 | [说明与源文件](plugins/official/studio.batch-rename/) |
 | [图片批量处理](https://plugins.snapling.net/?lang=zh-CN#id=studio.batch-images) | `图片压缩` | 本机 | [说明与源文件](plugins/official/studio.batch-images/) |

@@ -115,6 +115,11 @@ def test(browser, base, save):
     assert "page=2" in page.url
     page.keyboard.press("PageUp")
     assert page.locator("#pages [aria-current=page]").inner_text() == "1"
+    page.click('[data-version="0.11"]')
+    page.fill("#search", "studio.recent-shots")
+    expect(page.locator("article.card")).to_have_count(0)
+    page.click('[data-version="current"]')
+    expect(page.locator("article.card")).to_have_count(1)
     for row in catalog:
         page.fill("#search", "")
         page.fill("#search", row["id"])
