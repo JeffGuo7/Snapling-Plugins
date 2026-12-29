@@ -16,7 +16,9 @@ Press <kbd>/</kbd> to search by name, description, alias or author in any of the
 
 Try [Format JSON](https://plugins.snapling.net/?lang=en-US#id=example.json) and eleven other local tools before installing. Edit the sample and see the result in your browser. Your input stays on your device.
 
-[Snapling 0.12.0 for Windows](https://snapling.net/en/#start) supports all 25 plugins in the default catalog, including multilingual names, batch import and LAN transfer. Still on 0.8? Choose one of the 18 [compatible text tools](https://plugins.snapling.net/?lang=en-US#v=0.8). Install only one version of each plugin.
+[Snapling 0.13.0 for Windows](https://snapling.net/en/#start) supports all 25 plugins in the default catalog, including multilingual names, batch import and LAN transfer. Still on 0.8? Choose one of the 18 [compatible text tools](https://plugins.snapling.net/?lang=en-US#v=0.8). Install only one version of each plugin.
+
+The Mac and Linux previews use the same plugin files. Open Plugin Store or press Ctrl + I in Manage plugins to import files.
 
 Press Alt + Q, open Plugin Store and search for a tool. Choose Install or Update and review the permissions. Press Ctrl + D to pin it.
 

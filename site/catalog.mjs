@@ -1,6 +1,6 @@
-import {tags, copy} from './strings.mjs?v=9'
-import {display, filename, groups, windows, modes, index, select, verify, draft, packageFor} from './model.mjs?v=9'
-import {canTry, exampleFor} from './examples.mjs?v=9'
+import {tags, copy} from './strings.mjs?v=10'
+import {display, filename, groups, windows, modes, index, select, verify, draft, packageFor} from './model.mjs?v=10'
+import {canTry, exampleFor} from './examples.mjs?v=10'
 
 const $ = selector => document.querySelector(selector)
 const repo = 'https://github.com/JeffGuo7/Snapling-Plugins'
@@ -456,7 +456,9 @@ function install() {
     update({version:'0.8', query:'', mode:'all', group:'all'})
     field.focus()
   }, 'link')
-  showDialog(heading(t('how')), list, actions(link(t('app'), $('.get-app').href, 'primary'), compatible))
+  const notes = node('p', t('desktopPreview') + ' ')
+  notes.append(link(t('desktopGuide'), 'https://github.com/JeffGuo7/Snapling/blob/main/docs/%E8%B7%A8%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84.md', 'link'))
+  showDialog(heading(t('how')), list, notes, actions(link(t('app'), $('.get-app').href, 'primary'), compatible))
 }
 
 function contribute() {

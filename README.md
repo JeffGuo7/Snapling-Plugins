@@ -16,7 +16,9 @@
 
 先试再装。[JSON 美化](https://plugins.snapling.net/?lang=zh-CN#id=example.json)等 12 款本机工具支持直接改写示例，输入只在当前浏览器中处理。
 
-使用 [轻划 0.12.0 正式版](https://snapling.net/zh/#start) 可直接安装默认列表中的 25 款插件，支持四语名称、批量导入和局域网传文件。仍在使用 0.8 的用户可从 [旧版兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.8) 下载 18 个[兼容文件](legacy/)。同一插件只安装一个版本。
+使用 [轻划 0.13.0 正式版](https://snapling.net/zh/#start) 可直接安装默认列表中的 25 款插件，支持四语名称、批量导入和局域网传文件。仍在使用 0.8 的用户可从 [旧版兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.8) 下载 18 个[兼容文件](legacy/)。同一插件只安装一个版本。
+
+Mac 和 Linux 预览版使用相同的插件文件。打开「插件商店」安装，或用 Ctrl + I 在插件管理中导入。
 
 按 Alt + Q 打开「插件商店」，搜索后点「安装」或「更新」。确认用途和权限后即可打开，Ctrl + D 可固定到首页。
 
