@@ -93,6 +93,9 @@ def entry(folder, group):
         minimum = "0.11.0"
     if plugin.get("capability") in RULES["SESSION_TOOLS"] or plugin["icon"] in RULES["SESSION_TOOLS"]:
         minimum = "0.14.0"
+    if plugin.get("capability") == "voiceover":
+        require(group=="official" and slug=="studio.voiceover","Only signed official components are supported")
+        minimum = "0.15.0"
     raw = file.read_bytes()
     compatibility = {}
     if group == "official" and mode != "capability":

@@ -1,7 +1,7 @@
 <p align="center"><img src="site/icons/swift.svg" width="72" alt="Snapling"></p>
 <h1 align="center">Snapling プラグイン</h1>
 <p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <strong>日本語</strong> · <a href="README.ko.md">한국어</a></p>
-<p align="center">ローカルツールをブラウザーで試して、使いたいものだけ <code>.snapling</code> ファイルで追加できます。</p>
+<p align="center">ローカルツールをブラウザーで試し、使いたいものだけアプリ内のストアから追加できます。</p>
 <p align="center"><strong><a href="https://plugins.snapling.net/?lang=ja-JP">プラグインを探す</a></strong> · <a href="https://snapling.net/ja/">公式サイト</a> · <a href="https://github.com/JeffGuo7/Snapling">本体のソースコード</a> · <a href="skills/snapling-plugin/SKILL.md">作成用スキル</a> · <a href="CONTRIBUTING.md">投稿方法</a> · <a href="https://snapling.net/ja/#contact">お問い合わせ</a></p>
 
 [![プラグイン一覧の検索、絞り込み、プレビューとダウンロード](previews/catalog-ja.png)](https://plugins.snapling.net/?lang=ja-JP)
@@ -16,20 +16,21 @@
 
 [JSON 整形](https://plugins.snapling.net/?lang=ja-JP#id=example.json) など、12 種類のローカルツールはインストール前に試せます。サンプルを書き換えると、その場で結果を確認できます。入力内容はブラウザー内だけで処理されます。
 
-[Windows 版 Snapling 0.14.0](https://snapling.net/ja/#start) は標準一覧の 28 種類すべてに対応し、表示言語の切り替え、一括インポート、LAN 転送が利用できます。0.8 をお使いの方は [旧版対応一覧](https://plugins.snapling.net/?lang=ja-JP#v=0.8) から 18 種類のテキストツールをダウンロードできます。同じプラグインはどちらか一方だけをインストールしてください。
+[Snapling 0.15.0](https://snapling.net/ja/#start) は全 29 種類のプラグインに対応しています。0.8 をお使いの方は [旧版対応一覧](https://plugins.snapling.net/?lang=ja-JP#v=0.8) から 18 種類のテキストツールをダウンロードできます。同じプラグインはどちらか一方だけをインストールしてください。
 
-0.14.0 にファイル検索、最近のスクリーンショット、クリップ一時保存を追加しました。旧版では「0.11–0.13」を選ぶと対応プラグインを表示できます。
+画面表示は中国語・英語・日本語・韓国語に対応しています。旧版では [0.14](https://plugins.snapling.net/?lang=ja-JP#v=0.14) または「0.11–0.13」を選ぶと対応プラグインを表示できます。
 
-Mac と Linux のプレビュー版も同じプラグインファイルを使います。ストアから追加するか、管理画面で Ctrl + I を押してください。
+各 OS のアプリ内ストアから追加できます。ナレーションを手動で追加する場合は、対応する `.slc` と `.snapling` を同じフォルダーに置き、`.snapling` だけを読み込んでください。
 
 Alt + Q で「ストア」を開き、検索してインストールまたは更新します。権限を確認したらすぐに開けます。Ctrl + D でホームに固定できます。
 
-**0.10.0 からの新機能・在庫照合**。`SKU` を検索してサンプルを試すか、2つの表をドロップします。品番別に数量を照合し、差分を出力できます。端末内で処理し、API キーは不要です。
+**新機能・ナレーション**　アプリ内のストアで `tts` を検索してください。Kokoro は中国語（普通話）と英語の読み上げ、ZipVoice は普通話の音声クローンに対応しています。本人または許可を得た声だけを使用してください。[ZipVoice の学習済みモデル](https://huggingface.co/k2-fsa/ZipVoice) は非営利目的に限ります（CC BY-NC）。
 
 ## 公式プラグイン
 
 | 詳細とダウンロード | 検索語 | 処理 | ソース |
 | --- | --- | --- | --- |
+| [ナレーション · 0.15](https://plugins.snapling.net/?lang=ja-JP#id=studio.voiceover) | `tts` | ローカルコンポーネント | [音声パックと許諾](plugins/official/studio.voiceover/) |
 | [テキスト比較](https://plugins.snapling.net/?lang=ja-JP#id=studio.text-diff) | `diff` | ローカル | [ファイル](plugins/official/studio.text-diff/) |
 | [ファイル検索 · 0.14](https://plugins.snapling.net/?lang=ja-JP#id=studio.file-search) | `ファイル探し` | ローカル | [ファイル](plugins/official/studio.file-search/) |
 | [最近のスクリーンショット · 0.14](https://plugins.snapling.net/?lang=ja-JP#id=studio.recent-shots) | `スクショ履歴` | ローカル | [ファイル](plugins/official/studio.recent-shots/) |

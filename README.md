@@ -1,7 +1,7 @@
 <p align="center"><img src="site/icons/swift.svg" width="72" alt="Snapling"></p>
 <h1 align="center">轻划插件库</h1>
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
-<p align="center">一个工具，一个 <code>.snapling</code> 文件。先在浏览器里试用本机工具，再选需要的装进轻划。</p>
+<p align="center">在浏览器里试用本机工具，再到轻划插件商店安装需要的插件。</p>
 <p align="center"><strong><a href="https://plugins.snapling.net/?lang=zh-CN">打开插件库</a></strong> · <a href="https://snapling.net/zh/">轻划官网</a> · <a href="https://github.com/JeffGuo7/Snapling">主程序源码</a> · <a href="skills/snapling-plugin/SKILL.md">制作插件</a> · <a href="CONTRIBUTING.md">投稿与推荐</a> · <a href="https://snapling.net/zh/#contact">联系作者</a></p>
 
 [![轻划插件库，按名称搜索，按运行方式筛选，查看示例和下载插件](previews/catalog-zh.png)](https://plugins.snapling.net/?lang=zh-CN)
@@ -16,20 +16,21 @@
 
 先试再装。[JSON 美化](https://plugins.snapling.net/?lang=zh-CN#id=example.json)等 12 款本机工具支持直接改写示例，输入只在当前浏览器中处理。
 
-使用 [轻划 0.14.0 正式版](https://snapling.net/zh/#start) 可直接安装默认列表中的 28 款插件，支持四语名称、批量导入和局域网传文件。仍在使用 0.8 的用户可从 [旧版兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.8) 下载 18 个[兼容文件](legacy/)。同一插件只安装一个版本。
+使用 [轻划 0.15.0](https://snapling.net/zh/#start) 可安装全部 29 款插件。仍在使用 0.8 的用户可从 [旧版兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.8) 下载 18 个[兼容文件](legacy/)。同一插件只安装一个版本。
 
-0.14.0 新增文件搜索、截图回看和剪贴板暂存。使用 0.11 至 0.13 的用户可选择「0.11–0.13」查看兼容插件。
+界面提供中英日韩四语。0.14 用户可选 [0.14 兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.14)，0.11 至 0.13 用户请选择「0.11–0.13」。
 
-Mac 和 Linux 预览版使用相同的插件文件。打开「插件商店」安装，或用 Ctrl + I 在插件管理中导入。
+三端都可从商店安装。手动安装配音插件请将对应平台的 `.slc` 和 `.snapling` 放到同一文件夹，只导入 `.snapling`。
 
 按 Alt + Q 打开「插件商店」，搜索后点「安装」或「更新」。确认用途和权限后即可打开，Ctrl + D 可固定到首页。
 
-**新增 · 库存核对** 需要 0.10.0+。搜索 `SKU` 并载入示例，或拖入两张表，按货号比较数量，导出差异。只在本机处理，无需 API 密钥。
+**新增 · 离线配音**　在内置商店搜索 `tts`。Kokoro 支持中英配音，ZipVoice 支持普通话声音克隆。仅使用本人或获授权的声音。[ZipVoice 预训练模型](https://huggingface.co/k2-fsa/ZipVoice) 仅限非商业用途（CC BY-NC）。
 
 ## 官方插件
 
 | 详情与下载 | 关键词 | 运行方式 | 仓库 |
 | --- | --- | --- | --- |
+| [离线配音 · 0.15](https://plugins.snapling.net/?lang=zh-CN#id=studio.voiceover) | `tts` | 本机独立组件 | [声音包与授权说明](plugins/official/studio.voiceover/) |
 | [文本差异对比](https://plugins.snapling.net/?lang=zh-CN#id=studio.text-diff) | `diff` | 本机 | [说明与源文件](plugins/official/studio.text-diff/) |
 | [文件搜索 · 0.14](https://plugins.snapling.net/?lang=zh-CN#id=studio.file-search) | `找文件` | 本机 | [说明与源文件](plugins/official/studio.file-search/) |
 | [截图回看 · 0.14](https://plugins.snapling.net/?lang=zh-CN#id=studio.recent-shots) | `历史截图` | 本机 | [说明与源文件](plugins/official/studio.recent-shots/) |

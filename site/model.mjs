@@ -1,9 +1,9 @@
-import {release} from './strings.mjs?v=11'
+import {release} from './strings.mjs?v=12'
 export const modes = ['all', 'steps', 'prompt', 'lan-transfer', 'inventory-check']
 export const groups = ['all', 'official', 'community']
 export const pageSize = 6
 export const sessionTools = ["file-search","recent-shots","clip-shelf"]
-export const windows = ["pdf-tools","batch-images","batch-rename","qr-code","text-diff",...sessionTools]
+export const windows = ["voiceover","pdf-tools","batch-images","batch-rename","qr-code","text-diff",...sessionTools]
 const category = item => windows.includes(item.mode) ? 'steps' : item.mode
 const picks = [...windows.map(k => 'studio.' + k), 'studio.lan-transfer', 'shopdesk.inventory-check', 'studio.list-lines', 'studio.action-items',
   'studio.filename', 'example.json', 'studio.work-report', 'studio.halfwidth-numbers',
@@ -27,10 +27,13 @@ export function index(plugins) {
   return plugins.map(item => {
     const {id, mode, group, icon, sha256, bytes, file} = item
     if (typeof id !== 'string' || !filename(id) || id.length > 64 || seen.has(id) ||
-        !['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.14.0'].includes(item.minVersion) ||
-        ((windows.includes(mode) || windows.includes(icon)) && item.minVersion !== ([mode,icon].some(v=>sessionTools.includes(v)) ? '0.14.0' : '0.11.0')) ||
+        typeof item.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(item.version) ||
+        !['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.14.0', '0.15.0'].includes(item.minVersion) ||
+        ((windows.includes(mode) || windows.includes(icon)) && item.minVersion !== (mode==='voiceover' ? '0.15.0' : [mode,icon].some(v=>sessionTools.includes(v)) ? '0.14.0' : '0.11.0')) ||
         ((mode === 'inventory-check' || icon === 'inventory') && !['0.10.0','0.11.0'].includes(item.minVersion)) ||
         (mode === 'lan-transfer' && item.minVersion === '0.8.0') ||
+        ((id === 'studio.voiceover' || mode === 'voiceover' || icon === 'voiceover') &&
+          !(group==='official' && mode==='voiceover' && icon===mode && id==='studio.voiceover')) ||
         !modes.slice(1).includes(category(item)) || !groups.slice(1).includes(group) ||
         !/^[a-z-]+$/.test(icon) || !/^[a-f0-9]{64}$/.test(sha256) ||
         !Number.isInteger(bytes) || bytes <= 0 || bytes > 32768 ||
@@ -95,7 +98,7 @@ export function draft(name, buffer) {
   const text = new TextDecoder('utf-8', {fatal: true}).decode(buffer)
   const data = JSON.parse(text)
   const allowed = ['schema','id','version','name','description','aliases','icon','steps','prompt','capability','example','locales']
-  if (!data || data.schema !== 1 || typeof data.id !== 'string' || !filename(data.id) || data.id.length > 64 ||
+  if (!data || data.capability==='voiceover' || data.id==='studio.voiceover' || data.icon==='voiceover' || data.schema !== 1 || typeof data.id !== 'string' || !filename(data.id) || data.id.length > 64 ||
       typeof data.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(data.version) ||
       ![data.name, data.description, data.icon].every(value => typeof value === 'string' && value.trim()) ||
       !Array.isArray(data.aliases) || !data.aliases.every(x => typeof x === 'string') ||

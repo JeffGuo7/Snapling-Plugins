@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "studio.voiceover",
+  "version": "1.0.0",
+  "name": "离线配音",
+  "description": "文字配音、授权声音克隆与逐句试听，导出 WAV 和 SRT。声音包按需下载。",
+  "icon": "voiceover",
+  "capability": "voiceover",
+  "aliases": [
+    "peiyin",
+    "旁白",
+    "文字转语音",
+    "tts",
+    "narration",
+    "読み上げ",
+    "음성 합성",
+    "配音",
+    "声音克隆",
+    "voice clone"
+  ],
+  "locales": {
+    "en-US": {
+      "name": "Voiceover",
+      "description": "Narrate, clone authorized voices and save WAV and SRT. Download voice packs separately."
+    },
+    "ja-JP": {
+      "name": "ナレーション",
+      "description": "文ごとに試聴、許可済み音声のクローン、WAV・SRT 保存。音声パックは別途入手。"
+    },
+    "ko-KR": {
+      "name": "더빙",
+      "description": "문장별 더빙, 동의받은 음성 복제, WAV와 SRT 저장. 음성 팩은 별도 설치합니다."
+    }
+  }
+}

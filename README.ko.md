@@ -1,7 +1,7 @@
 <p align="center"><img src="site/icons/swift.svg" width="72" alt="Snapling"></p>
 <h1 align="center">Snapling 플러그인</h1>
 <p align="center"><a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <strong>한국어</strong></p>
-<p align="center">로컬 도구를 브라우저에서 먼저 써 보고, 필요한 도구의 <code>.snapling</code> 파일을 내려받아 설치하세요.</p>
+<p align="center">브라우저에서 로컬 도구를 먼저 써 보고 필요한 도구만 앱 내 스토어에서 설치하세요.</p>
 <p align="center"><strong><a href="https://plugins.snapling.net/?lang=ko-KR">플러그인 둘러보기</a></strong> · <a href="https://snapling.net/ko/">공식 사이트</a> · <a href="https://github.com/JeffGuo7/Snapling">앱 소스 코드</a> · <a href="skills/snapling-plugin/SKILL.md">제작 스킬</a> · <a href="CONTRIBUTING.md">기여 가이드</a> · <a href="https://snapling.net/ko/#contact">개발자 문의</a></p>
 
 [![플러그인 목록의 검색, 필터, 미리 보기 및 다운로드](previews/catalog-ko.png)](https://plugins.snapling.net/?lang=ko-KR)
@@ -16,20 +16,21 @@
 
 [JSON 정렬](https://plugins.snapling.net/?lang=ko-KR#id=example.json)을 비롯한 로컬 도구 12개를 설치 전에 사용해 보세요. 예시를 수정하면 바로 결과를 볼 수 있습니다. 입력한 내용은 브라우저 안에서만 처리됩니다.
 
-[Windows용 Snapling 0.14.0](https://snapling.net/ko/#start)은 기본 목록의 플러그인 28개를 모두 지원합니다. 다국어 표시, 일괄 가져오기, LAN 파일 전송을 사용할 수 있습니다. 0.8을 사용 중이라면 [구버전 호환 목록](https://plugins.snapling.net/?lang=ko-KR#v=0.8)에서 텍스트 도구 18개를 받을 수 있습니다. 같은 플러그인은 한 버전만 설치하세요.
+[Snapling 0.15.0](https://snapling.net/ko/#start)은 플러그인 29개를 모두 지원합니다. 0.8을 사용 중이라면 [구버전 호환 목록](https://plugins.snapling.net/?lang=ko-KR#v=0.8)에서 텍스트 도구 18개를 받을 수 있습니다. 같은 플러그인은 한 버전만 설치하세요.
 
-0.14.0에서 파일 검색, 최근 스크린샷, 클립보드 보관함이 추가되었습니다. 이전 버전은 0.11–0.13을 선택해 호환 플러그인을 확인하세요.
+화면은 중국어, 영어, 일본어, 한국어로 제공됩니다. 이전 버전에서는 [0.14](https://plugins.snapling.net/?lang=ko-KR#v=0.14) 또는 0.11–0.13을 선택해 호환 플러그인을 확인하세요.
 
-Mac 및 Linux 미리 보기 버전도 동일한 플러그인 파일을 사용합니다. 스토어에서 설치하거나 관리 화면에서 Ctrl + I로 가져오세요.
+세 플랫폼에서 모두 앱 내 스토어로 설치할 수 있습니다. 더빙을 수동 설치하려면 시스템에 맞는 `.slc`와 `.snapling`을 같은 폴더에 저장하고 `.snapling`만 가져오세요.
 
 Alt + Q로 플러그인 스토어를 열고 도구를 검색해 설치하거나 업데이트하세요. 권한을 확인한 후 바로 실행하거나 Ctrl + D로 홈에 고정할 수 있습니다.
 
-**0.10.0의 새 기능 · 재고 대조**. `SKU`를 검색하고 예시를 불러오거나 표 두 개를 끌어 놓으세요. 상품 코드별 수량을 비교하고 차이를 내보냅니다. 기기에서만 처리하므로 API 키가 필요 없습니다.
+**새 기능 · 더빙**　앱 내 스토어에서 `tts`를 검색하세요. Kokoro는 표준 중국어와 영어 더빙을, ZipVoice는 표준 중국어 음성 복제를 지원합니다. 본인 또는 허가받은 목소리만 사용하세요. [ZipVoice 사전 학습 모델](https://huggingface.co/k2-fsa/ZipVoice)은 비상업적 용도로만 사용할 수 있습니다(CC BY-NC).
 
 ## 공식 플러그인
 
 | 상세 정보 및 다운로드 | 검색어 | 실행 방식 | 소스 |
 | --- | --- | --- | --- |
+| [더빙 · 0.15](https://plugins.snapling.net/?lang=ko-KR#id=studio.voiceover) | `tts` | 로컬 구성 요소 | [음성 팩 및 동의](plugins/official/studio.voiceover/) |
 | [텍스트 비교](https://plugins.snapling.net/?lang=ko-KR#id=studio.text-diff) | `diff` | 로컬 | [파일](plugins/official/studio.text-diff/) |
 | [파일 검색 · 0.14](https://plugins.snapling.net/?lang=ko-KR#id=studio.file-search) | `파일 찾기` | 로컬 | [파일](plugins/official/studio.file-search/) |
 | [최근 스크린샷 · 0.14](https://plugins.snapling.net/?lang=ko-KR#id=studio.recent-shots) | `캡처 기록` | 로컬 | [파일](plugins/official/studio.recent-shots/) |

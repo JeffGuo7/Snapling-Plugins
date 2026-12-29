@@ -51,7 +51,12 @@ test('only verified catalog files are offered to the browser', async () => {
     const bytes = await file(item.file)
     const verified = await verify(item, bytes)
     assert.equal(verified.data.id, item.id)
-    assert.equal(draft(filename(item.id), bytes).id, item.id)
+    if (item.mode === 'voiceover') {
+      assert.throws(() => draft(filename(item.id), bytes), /Invalid draft/)
+      assert.equal(packageFor(item,'0.14.0'),null)
+      assert.equal(packageFor(item,'0.15.0'),item)
+      assert.throws(() => index([{...item, group:'community'}]))
+    } else assert.equal(draft(filename(item.id), bytes).id, item.id)
     const altered = Buffer.from(bytes)
     altered[0] ^= 1
     await assert.rejects(verify(item, altered), /Hash mismatch/)
@@ -187,4 +192,15 @@ test('0.14 tools are offered on current and excluded from older downloads', asyn
     assert.equal(copy['privacy-'+name].length,4)
     assert.throws(() => draft('x.snapling',Buffer.from(JSON.stringify({...data,path:'/tmp'}))))
   }
+})
+
+test('voiceover is a native component for 0.15+ with separate model terms', () => {
+  const voice = items.find(p => p.id === 'studio.voiceover')
+  assert.equal(voice.mode, 'voiceover')
+  assert.equal(voice.minVersion, '0.15.0')
+  assert.equal(select(items, {version:'0.14',query:voice.id}).total, 0)
+  assert.equal(select(items, {version:'current',query:'tts'}).rows[0].id, voice.id)
+  assert.throws(() => index([{...voice, version:'../custom'}]))
+  assert.throws(() => index([{...voice, minVersion:'0.14.0'}]))
+  for (const line of copy['privacy-voiceover']) assert.match(line,/CC BY-NC/)
 })

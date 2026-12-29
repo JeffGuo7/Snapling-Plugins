@@ -176,6 +176,9 @@ html:has(dialog[open]) { overflow: hidden }
 #body .privacy p { font-size: .9rem }
 #body .actions button { white-space: normal; padding-block: .4rem }
 #body .support .link { text-align: start }
+#body .components { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(12rem,100%),1fr)); gap: .4rem; width: 100%; margin-block: .45rem }
+#body .components .link { background: var(--tint); border-radius: .55rem; padding: .6rem .85rem; font-weight: 650 }
+#body .components .link:hover { background: var(--hover) }
 #body :is(summary,.actions .link) { min-height: 34px }
 #body .pair { display: flex; align-items: center; justify-content: space-between; margin-top: .8rem; gap: 1rem; font-size: .9rem; font-weight: 650 }
 #body .pair h3 { margin: 0 }

@@ -1,6 +1,6 @@
-import {tags, copy} from './strings.mjs?v=11'
-import {display, filename, groups, sessionTools, windows, modes, index, select, verify, draft, packageFor} from './model.mjs?v=11'
-import {canTry, exampleFor} from './examples.mjs?v=11'
+import {tags, copy} from './strings.mjs?v=12'
+import {display, filename, groups, sessionTools, windows, modes, index, select, verify, draft, packageFor} from './model.mjs?v=12'
+import {canTry, exampleFor} from './examples.mjs?v=12'
 
 const $ = selector => document.querySelector(selector)
 const repo = 'https://github.com/JeffGuo7/Snapling-Plugins'
@@ -109,7 +109,7 @@ function restore() {
   if (tags.includes(requested)) lang = requested
   const version = args.get('v')
   state.version = ['0.12','0.13'].includes(version) ? '0.11'
-    : ['0.11','0.10','0.9','0.8'].includes(version) ? version : 'current'
+    : ['0.14','0.11','0.10','0.9','0.8'].includes(version) ? version : 'current'
   state.group = groups.includes(args.get('group')) ? args.get('group') : 'all'
   state.mode = modes.includes(args.get('mode')) ? args.get('mode') : 'all'
   state.query = (args.get('q') || '').slice(0, 120)
@@ -273,7 +273,7 @@ function download(item, cls = 'download', preview, title = t('download')) {
       a.click()
       a.remove()
       setTimeout(() => URL.revokeObjectURL(address), 60000)
-      inform(t('checked'))
+      inform(t(item.mode === 'voiceover' ? 'manifestChecked' : 'checked'))
     } catch {
       if (b.isConnected) inform(t('failed'))
     } finally {
@@ -300,7 +300,13 @@ function card(item) {
   const pkg = packageFor(item, state.version)
   const old = pkg.file === item.legacy?.file
   const target = pkg.minVersion.replace(/\.0$/, '') + (old ? '' : '+')
-  foot.append(credit, download(pkg, 'download', null, t('download') + ' ' + target))
+  if (item.mode === 'voiceover') {
+    const how = button(t('how'), () => openPlugin(item), 'download', 'arrow')
+    how.setAttribute('aria-haspopup', 'dialog')
+    foot.append(credit, label(how, display(item, lang).name + ' · ' + t('how')))
+  } else {
+    foot.append(credit, download(pkg, 'download', null, t('download') + ' ' + target))
+  }
   el.append(identity(item), summary, foot)
   return el
 }
@@ -364,6 +370,11 @@ async function details(item) {
   const support = node('div', null, 'support')
   const getApp = () => link(t('app'), $('.get-app').href)
   if (!pkg) {
+    if (!packageFor(item, 'current')) {
+      showDialog(identity(item, true), summary, node('p', t('newOnly', item.minVersion)), actions(getApp()))
+      dialog.dataset.plugin = item.id
+      return
+    }
     const change = button(t("showCurrent"), () => {
       state.version = 'current'
       render()
@@ -379,15 +390,18 @@ async function details(item) {
   const info = node('dl')
   pair(info, t('version'), 'Snapling ' + pkg.minVersion + (old ? '' : '+') + (old ? ' · Windows' : ' · Windows / macOS / Linux'))
   pair(info, t('author'), item.author + ' · ' + t(item.group))
-  pair(info, t('license'), item.license)
+  const voice = item.mode === 'voiceover'
+  pair(info, t(voice ? 'sourceLicense' : 'license'), item.license)
   pair(info, 'ID', item.id + ' · v' + item.version)
   if (item.aliases.length) pair(info, t('keywords'), item.aliases.join(' · '))
   const content = node('div')
   const preview = verified(pkg)
   const primary = download(pkg, 'primary' + (old ? ' compatible' : ''), preview,
-    old ? t('compatible') : item.minVersion !== '0.8.0' ? t('currentDownload') : t('download'))
+    voice ? t('getManifest') : old ? t('compatible') : item.minVersion !== '0.8.0' ? t('currentDownload') : t('download'))
   const action = actions(primary, button(t('copy'), () => copyText(url(true)), 'plain', 'copy'),
     link(t('more'), repo + '/tree/main/' + item.file.slice(0, item.file.lastIndexOf('/'))))
+  const instructions = voice && node('p', t('sidecar'))
+  if (voice) support.append(instructions)
   if (old) support.append(node('span', t('legacyOnly')))
   else if (item.legacy) {
     support.append(download(packageFor(item, '0.8'), 'link compatible', null, t('compatible')),
@@ -412,6 +426,18 @@ async function details(item) {
         content.append(node('h3', t('modelExample')), node('pre', t(key), 'model-example'))
       }
       content.append(node('h3', t('instruction')), node('pre', data.prompt))
+    } else if (voice) {
+      const platforms = node('div', null, 'components')
+      for (const [target, title] of [
+        ['windows-x86_64', 'Windows x64'], ['macos-aarch64', 'Mac Apple Silicon'],
+        ['macos-x86_64', 'Mac Intel'], ['linux-x86_64', 'Linux x64']
+      ]) {
+        const name = 'studio.voiceover-' + item.version + '-' + target
+        platforms.append(link(title, repo + '/releases/download/components-' + name + '/' + name + '.slc'))
+      }
+      instructions.after(platforms)
+      content.append(node('h3', t('packs')), node('p', t('guide-voiceover')),
+        link(t('voiceTerms'), repo + '/blob/main/components/voiceover/NOTICES.md'))
     } else if (sessionTools.includes(item.mode)) {
       content.append(node('h3', t('how')), node('p', t('guide-' + item.mode)))
     } else if (windows.includes(item.mode)) {

@@ -1,0 +1,60 @@
+name: Voiceover native
+on:
+  push:
+    branches: ['candidate/v*', main]
+    paths: ['components/voiceover/**', '.github/workflows/voiceover.yml', 'scripts/sign_component.py']
+  pull_request:
+    paths: ['components/voiceover/**', '.github/workflows/voiceover.yml', 'scripts/sign_component.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15-intel, macos-26, ubuntu-24.04]
+    defaults:
+      run:
+        working-directory: components/voiceover
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libxkbcommon-dev libwayland-dev libx11-dev libgl1-mesa-dev pkg-config
+      - run: rustup toolchain install stable --profile minimal --component rustfmt --component clippy --no-self-update
+      - name: Verify pinned native speech libraries
+        shell: bash
+        run: |
+          set -eu
+          case "$RUNNER_OS-$RUNNER_ARCH" in
+            Linux-X64)   lib=linux-x64-static; sha=26b2dcc7d07885bf3d0662c656bd6f8bdd24f83dad024fead68b1571aba052ed ;;
+            macOS-ARM64) lib=osx-arm64-static; sha=9ad41dac6b0dec78a6750a494eb596c9eadce91e0f232bfe1b361b1ced7cd25e ;;
+            macOS-X64)   lib=osx-x64-static; sha=70a47de34c8a1708d80720940b3f197fefef690fd6837e1cbb1772527041a9a2 ;;
+            Windows-X64) lib=win-x64-static-MT-Release; sha=e20324f24f74efd6977b7b17bd21f0304e019c49f57f03fc81b40302c29a2be3 ;;
+            *) exit 1 ;;
+          esac
+          archive=sherpa-onnx-v2.0.4-$lib-lib.tar.bz2
+          curl -fsSL --retry 4 --proto '=https' -o "$archive" "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/$archive"
+          if [[ "$RUNNER_OS" == Windows ]]; then py=python; else py=python3; fi
+          "$py" -c 'import hashlib,sys; assert hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest()==sys.argv[2]' "$archive" "$sha"
+          echo "SHERPA_ONNX_ARCHIVE_DIR=$GITHUB_WORKSPACE/components/voiceover" >> "$GITHUB_ENV"
+      - run: cargo +stable fmt --check
+      - run: cargo +stable clippy --release --all-targets --locked -- -D warnings
+      - run: cargo +stable test --release --locked
+      - run: cargo +stable build --release --locked
+      - if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/heads/candidate/v')
+        run: cargo +stable test --release --locked online_packs -- --ignored --nocapture
+      - name: Save the tested binary for offline signing
+        if: startsWith(github.ref, 'refs/heads/candidate/v')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: voiceover-${{ matrix.os }}
+          path: components/voiceover/target/release/snapling-voiceover${{ runner.os == 'Windows' && '.exe' || '' }}
+          retention-days: 7
+          if-no-files-found: error

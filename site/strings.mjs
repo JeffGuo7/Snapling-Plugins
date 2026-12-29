@@ -1,7 +1,15 @@
 // Built-in interface copy. Plugin-provided translations are display data only.
 export const tags = ['zh-CN', 'en-US', 'ja-JP', 'ko-KR']
-export const release = '0.14.0'
+export const release = '0.15.0'
 export const copy = {
+  "getManifest": ["下载清单", "Get manifest", "定義ファイルを入手", "매니페스트 받기"],
+  "manifestChecked": ["清单已校验。将对应平台的 .slc 文件放到同一文件夹，再导入 .snapling。", "Manifest verified. Save the matching .slc beside it, then import the .snapling file.", "定義ファイルを確認しました。対応する .slc を同じフォルダーに置き、.snapling を読み込んでください。", "매니페스트를 확인했습니다. 해당 .slc를 같은 폴더에 저장한 뒤 .snapling을 가져오세요."],
+  "sidecar": ["推荐在轻划「插件商店」搜索 tts 安装。手动安装时，将清单和下方对应平台的 .slc 放在同一文件夹，只导入 .snapling 文件。", "Search for tts in Snapling’s Plugin Store for automatic setup. To install manually, save the manifest and one .slc file below together. Import only the .snapling file.", "アプリ内のストアで tts を検索して追加できます。手動の場合は、定義ファイルと下記の対応する .slc を同じフォルダーに保存し、.snapling だけを読み込んでください。", "앱 내 스토어에서 tts를 검색해 설치하세요. 수동으로 설치할 때는 매니페스트와 시스템에 맞는 .slc를 같은 폴더에 저장한 뒤 .snapling만 가져오세요."],
+  "packs": ["声音包", "Voice packs", "音声パック", "음성 팩"],
+  "sourceLicense": ["插件源码许可", "Plugin source license", "プラグインのコードライセンス", "플러그인 코드 라이선스"],
+  "voiceTerms": ["模型与第三方许可", "Model and third-party terms", "モデルと外部ライブラリの利用条件", "모델 및 타사 라이선스"],
+  "guide-voiceover": ["按需下载或从本机导入。Kokoro（约 365 MB）支持普通话和英语。ZipVoice（约 163 MB）用 1 至 12 秒的普通话 WAV 和对应逐字稿克隆声音。", "Download or import packs separately. Kokoro (365 MB) supports Mandarin and English. ZipVoice (163 MB) clones voices from 1–12 seconds of Mandarin WAV audio and a matching transcript.", "必要なパックをダウンロードするか、端末から読み込みます。Kokoro（約 365 MB）は中国語（普通話）と英語に対応。ZipVoice（約 163 MB）では 1〜12 秒の普通話の WAV と正確な書き起こしが必要です。", "필요한 팩만 받거나 기기에서 가져오세요. Kokoro(약 365 MB)는 표준 중국어와 영어를 지원합니다. ZipVoice(약 163 MB) 음성 복제에는 1~12초의 표준 중국어 WAV와 정확한 대본이 필요합니다."],
+  "privacy-voiceover": ["配音在本机完成。仅使用本人或获授权的声音。ZipVoice 预训练模型仅限非商业用途（CC BY-NC）。", "Audio stays on this device. Use only your own voice or one you have permission to use. The ZipVoice pretrained model is for noncommercial use only (CC BY-NC).", "音声は端末内で処理します。本人または許可を得た声だけを使用してください。ZipVoice の学習済みモデルは非営利目的に限ります（CC BY-NC）。", "음성은 기기에서 처리합니다. 본인 또는 허가받은 목소리만 사용하세요. ZipVoice 사전 학습 모델은 비상업적 용도로만 사용할 수 있습니다(CC BY-NC)."],
   "guide-file-search": ["选文件夹，输入多个词，用空格分隔。按修改时间列出最多 100 个匹配项。选择结果复制路径或查看目录。", "Choose a folder and enter words separated by spaces. Copy a path or show the folder for one of the 100 most recent matches.", "フォルダを選び、空白で区切った単語を入力します。新しい順に最大100件のパスをコピー、またはフォルダを開けます。", "폴더를 선택하고 공백으로 단어를 구분하세요. 최근 결과 100개 중 경로를 복사하거나 폴더를 열 수 있습니다."],
   "privacy-file-search": ["只列出所选文件夹和子目录中的文件名、路径和修改时间，不上传。", "Lists names, paths and modification times under the folder you select. No uploads.", "選択したフォルダ以下のファイル名、パス、更新日時のみ使用。送信しません。", "선택한 폴더 아래의 이름, 경로, 수정 시각만 확인하며 업로드하지 않습니다."],
   "guide-recent-shots": ["选截图目录查看最近 100 个 PNG 或 JPEG，可按名称筛选。不会捕获屏幕，也不恢复未保存的截图。", "Choose your screenshot folder to list up to 100 PNG or JPEG files. Filter by name. Unsaved captures are unavailable.", "保存先を選び、最大100件の PNG・JPEG を名前で絞り込みます。未保存の画像は対象外です。", "스크린샷 폴더를 선택하고 최대 100개의 PNG 또는 JPEG를 이름으로 필터링하세요. 저장하지 않은 캡처는 제외됩니다."],
@@ -81,7 +89,7 @@ export const copy = {
   "manifest": ["查看插件文件和 SHA-256","View file and SHA-256","ファイルと SHA-256 を表示","파일과 SHA-256 보기"],
   "desktopPreview": ["macOS 和 Linux 的实验版支持同一套 .snapling 插件。打开轻划后点「插件商店」，或用 snapling --store。系统依赖和权限请查看跨平台说明。","Experimental macOS and Linux builds use the same .snapling files. Open Plugin Store or run snapling --store. See platform notes for permissions and dependencies.","macOS・Linux の実験版でも同じ .snapling ファイルを使えます。「ストア」または snapling --store で開きます。権限と依存関係は対応環境をご覧ください。","macOS 및 Linux 테스트 버전에서도 같은 .snapling 파일을 사용합니다. 스토어를 열거나 snapling --store를 실행하세요. 권한과 필수 구성 요소는 플랫폼 안내를 확인하세요."],
   "desktopGuide": ["跨平台说明","Platform notes","対応環境","플랫폼 안내"],
-  "intro1": ["Windows 版轻划 0.14.0 中，按 Alt + Q 打开「插件商店」，搜索插件后点「安装」或「更新」。","In Snapling 0.14.0 for Windows, press Alt + Q, open Plugin Store and search for a plugin. Choose Install or Update.","Windows 版 Snapling 0.14.0 では Alt + Q で「ストア」を開き、プラグインを検索してインストールまたは更新します。","Windows용 Snapling 0.14.0에서 Alt + Q로 플러그인 스토어를 열고 원하는 도구를 검색해 설치하거나 업데이트하세요."],
+  "intro1": ["Windows 版轻划 0.15.0 中，按 Alt + Q 打开「插件商店」，搜索插件后点「安装」或「更新」。","In Snapling 0.15.0 for Windows, press Alt + Q, open Plugin Store and search for a plugin. Choose Install or Update.","Windows 版 Snapling 0.15.0 では Alt + Q で「ストア」を開き、プラグインを検索してインストールまたは更新します。","Windows용 Snapling 0.15.0에서 Alt + Q로 플러그인 스토어를 열고 원하는 도구를 검색해 설치하거나 업데이트하세요."],
   "intro2": ["已下载 .snapling 文件？在插件管理中按 Ctrl + I 批量导入。Windows 也可双击或拖入插件页。","For downloaded .snapling files, press Ctrl + I in Manage plugins. Windows also supports double-click and drag and drop.","ダウンロードした .snapling ファイルは管理画面で Ctrl + I を押して追加します。Windows ではダブルクリックやドラッグにも対応します。","다운로드한 .snapling 파일은 플러그인 관리에서 Ctrl + I로 가져오세요. Windows에서는 두 번 클릭하거나 끌어 놓을 수도 있습니다."],
   "intro3": ["核对用途和权限后确认。按 Alt+Q 搜索名称，回车运行。","Review what it does and confirm. Press Alt+Q, search for its name and hit Enter.","内容と権限を確認します。Alt+Q で名前を検索し、Enter で実行します。","기능과 권한을 확인하세요. Alt+Q로 이름을 검색한 다음 Enter를 누르세요."],
   "compatible": ["下载 0.8.0 兼容版","Download for 0.8.0","0.8.0 互換版を入手","0.8.0 호환 버전 다운로드"],

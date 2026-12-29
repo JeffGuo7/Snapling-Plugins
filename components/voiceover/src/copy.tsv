@@ -1,0 +1,66 @@
+title	轻划配音	Snapling Voiceover	軽划ナレーション	스냅링 더빙
+script	配音稿	Script	原稿	대본
+packs	声音包	Voice packs	音声パック	음성 팩
+local	本机离线	On device	オフライン	오프라인
+preset	预设配音	Voices	標準音声	기본 음성
+clone	声音克隆	Voice clone	音声クローン	음성 복제
+hint	粘贴文稿，按句生成配音…	Paste your script…	原稿を貼り付けてください…	대본을 붙여 넣으세요…
+install	下载	Download	ダウンロード	다운로드
+import	从文件夹导入	Import folder	フォルダから読み込む	폴더에서 가져오기
+repair	重新下载	Download again	再取得	다시 다운로드
+remove	删除	Delete	削除	삭제
+keep	保留	Keep	残す	유지
+confirm	确认删除	Confirm deletion	削除を確定	삭제 확인
+choose	使用此包	Use pack	このパックを使う	이 팩 사용
+installed	已安装	Installed	インストール済み	설치됨
+base	中文与英文 · 103 种音色	Mandarin and English · 103 voices	中国語・英語 · 103 種類	중국어 및 영어 · 음성 103개
+zip	普通话 · 需要参考录音及逐字稿	Mandarin · Reference WAV and transcript required	中国語 · 参照音声と書き起こしが必要	중국어 · 참조 WAV와 대본 필요
+intro	按需下载，装好后可断网使用。录音与文稿留在本机。	Install only what you need. Recordings and scripts stay on this device.	必要なものだけを取得。録音と原稿は端末内に保存されます。	필요한 팩만 설치하세요. 녹음과 대본은 기기에만 보관됩니다.
+source	从 sherpa-onnx 官方 GitHub 获取。离线导入时请选择包含下列原文件的目录。	From the official sherpa-onnx GitHub releases. For offline import, select a folder with these original files.	sherpa-onnx 公式 GitHub から取得。オフラインでは下記ファイルのあるフォルダを選択。	sherpa-onnx 공식 GitHub에서 받습니다. 오프라인에서는 아래 원본 파일이 있는 폴더를 선택하세요.
+disk	安装后	On disk	展開後	설치 후
+speed	语速	Speed	話速	속도
+gap	句间停顿	Pause	文間の間隔	문장 사이
+wav	选择参考 WAV	Choose reference WAV	参照 WAV を選択	참조 WAV 선택
+ref	请选择 1–12 秒的清晰人声 WAV（单声道或双声道）。	Choose a clear 1–12 second mono or stereo WAV.	1～12 秒の明瞭なモノラルかステレオの WAV を選択。	1~12초 길이의 선명한 모노 또는 스테레오 WAV를 선택하세요.
+consent	我拥有该声音或已获本人授权	I own this voice or have the speaker’s permission	本人の声、または本人の許可を得た声です	본인 목소리이거나 화자의 동의를 받았습니다
+transcript	逐字填写录音内容（普通话）	Exact transcript in Mandarin	録音の正確な書き起こし（中国語）	녹음과 일치하는 중국어 대본
+cloneText	请填写对应的中文逐字稿。克隆模式下请把数字和英文改成中文读法。	Enter a matching Mandarin transcript. Spell out digits and English in Chinese.	中国語で書き起こし、数字と英語も中国語の読みにしてください。	중국어 대본을 입력하고 숫자와 영어를 중국어 발음으로 바꾸세요.
+voiceName	我的声音名称	Voice name	音声名	음성 이름
+saveVoice	保存到本机	Save locally	端末に保存	기기에 저장
+library	我的声音	My voices	マイ音声	내 음성
+new	新声音	New voice	新しい音声	새 음성
+split	分句	Split	文に分割	문장 나누기
+generate	生成配音	Generate	音声を生成	생성
+redo	生成改动	Generate changes	変更箇所を生成	변경된 문장 생성
+preview	试听	Play	試聴	재생
+stop	停止	Stop	停止	중지
+cancel	取消	Cancel	キャンセル	취소
+line	请输入有效文稿，最多 3000 字，每句 300 字。	Use up to 3,000 characters, 300 per line.	原稿は 3000 文字以内、各文は 300 文字以内。	대본은 3,000자, 문장당 300자 이내로 입력하세요.
+pronounce	存在词典外的英文，请在「读作」中填写发音。	Unknown word. Set its pronunciation in Read as.	辞書にない英単語です。読み方を指定してください。	사전에 없는 영어 단어입니다. 읽는 방법을 지정하세요.
+language	当前声音包不支持此语言。	This pack does not support this language.	この言語には対応していません。	이 언어는 지원되지 않습니다.
+read	读作	Read as	読み方	읽는 방법
+undo	听上版	Play previous	前の音声	이전 음성 듣기
+restore	还原	Restore	元に戻す	되돌리기
+save	保存 WAV	Save WAV	WAV 保存	WAV 저장
+subs	同时导出 SRT	Include SRT	SRT も保存	SRT 포함
+saved	已保存	Saved	保存しました	저장됨
+exists	保存失败。请检查权限并选择未使用的文件名。	Cannot save. Check permissions and use a new file name.	保存できません。権限を確認し、新しい名前を指定してください。	저장 실패. 권한을 확인하고 새 파일 이름을 사용하세요.
+noAudio	无法打开音频设备，仍可保存 WAV。	Audio output unavailable. WAV export is still available.	再生機器がありません。WAV 保存は可能です。	재생 장치가 없습니다. WAV 저장은 가능합니다.
+network	下载中断。检查网络后重试，或从文件夹导入。	Download interrupted. Retry or import a folder.	取得が中断されました。再試行するかフォルダから読み込んでください。	다운로드가 중단되었습니다. 다시 시도하거나 폴더를 가져오세요.
+invalid	声音包缺失或校验失败，请核对文件或重新下载。	Voice pack missing or invalid. Check files or download again.	音声パックがないか検証に失敗しました。ファイルを確認してください。	음성 팩이 없거나 손상되었습니다. 파일을 확인하세요.
+space	可用磁盘空间不足。	Not enough free disk space.	空き容量が足りません。	디스크 공간이 부족합니다.
+failed	合成失败，请检查声音包和读稿。	Generation failed. Check the pack and pronunciation.	合成できません。パックと読み方を確認してください。	합성 실패. 팩과 읽는 방법을 확인하세요.
+busy	正在处理	Working	処理中	처리 중
+loading	校验并加载声音包	Checking and loading voices	音声を検証して読み込み中	음성 확인 및 로드 중
+stopped	已停止，已完成的句子仍可试听。	Stopped. Completed lines are available.	停止しました。生成済みの文は試聴できます。	중지했습니다. 생성된 문장은 유지됩니다.
+locked	配音已在运行，或无法访问数据目录。	Voiceover is running or storage is unavailable.	起動中、または保存先にアクセスできません。	이미 실행 중이거나 저장소에 접근할 수 없습니다.
+clear	清空	Clear	クリア	지우기
+discard	关闭后将丢弃当前文稿和未保存的音频。	Close and discard the script and unsaved audio?	閉じると原稿と未保存の音声が失われます。	닫으면 대본과 저장하지 않은 음성이 삭제됩니다.
+close	关闭	Close	閉じる	닫기
+details	来源与导入说明	Source & import instructions	入手先と読み込み方法	출처 및 가져오기 안내
+zh	中文	ZH	中国語	중국어
+sample	听示例	Sample	試聴	미리 듣기
+more	更多声音	More voices	他の音声	다른 음성
+privacy	仅下载声音包时联网	Online only for voice pack downloads	音声パックの取得時のみ通信します	음성 팩 다운로드 시에만 연결합니다
+nc	我仅将 ZipVoice 用于非商业用途（CC BY-NC）	I will use ZipVoice only for noncommercial purposes (CC BY-NC)	ZipVoice を非営利目的にのみ使用します（CC BY-NC）	ZipVoice를 비상업적으로만 사용합니다(CC BY-NC)
+licenses	保存许可说明	Save licenses	ライセンスを保存	라이선스 저장

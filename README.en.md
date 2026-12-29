@@ -1,7 +1,7 @@
 <p align="center"><img src="site/icons/swift.svg" width="72" alt="Snapling"></p>
 <h1 align="center">Snapling Plugins</h1>
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
-<p align="center">Each tool is one <code>.snapling</code> file. Try local tools in your browser, then install the ones you need.</p>
+<p align="center">Try local tools in your browser, then add the ones you need from Snapling’s Plugin Store.</p>
 <p align="center"><strong><a href="https://plugins.snapling.net/?lang=en-US">Browse plugins</a></strong> · <a href="https://snapling.net/en/">Website</a> · <a href="https://github.com/JeffGuo7/Snapling">App source</a> · <a href="skills/snapling-plugin/SKILL.md">Authoring skill</a> · <a href="CONTRIBUTING.md#contribute-a-plugin">Contribute</a> · <a href="https://snapling.net/en/#contact">Contact</a></p>
 
 [![Snapling catalog with search, filters, local previews and downloads](previews/catalog-en.png)](https://plugins.snapling.net/?lang=en-US)
@@ -16,20 +16,21 @@ Press <kbd>/</kbd> to search by name, description, alias or author in any of the
 
 Try [Format JSON](https://plugins.snapling.net/?lang=en-US#id=example.json) and eleven other local tools before installing. Edit the sample and see the result in your browser. Your input stays on your device.
 
-[Snapling 0.14.0 for Windows](https://snapling.net/en/#start) supports all 28 plugins in the default catalog, including multilingual names, batch import and LAN transfer. Still on 0.8? Choose one of the 18 [compatible text tools](https://plugins.snapling.net/?lang=en-US#v=0.8). Install only one version of each plugin.
+[Snapling 0.15.0](https://snapling.net/en/#start) supports all 29 plugins. Still on 0.8? Choose one of the 18 [compatible text tools](https://plugins.snapling.net/?lang=en-US#v=0.8). Install only one version of each plugin.
 
-Snapling 0.14.0 adds File search, Recent screenshots and Clipboard shelf. Select 0.11–0.13 to browse compatible plugins for those versions.
+The interface supports Chinese, English, Japanese and Korean. For an older release, choose [0.14](https://plugins.snapling.net/?lang=en-US#v=0.14) or 0.11–0.13 in the catalog.
 
-The Mac and Linux previews use the same plugin files. Open Plugin Store or press Ctrl + I in Manage plugins to import files.
+Install through the store on all three platforms. To add Voiceover manually, place the matching platform’s `.slc` and the `.snapling` file together. Import only the `.snapling` file.
 
 Press Alt + Q, open Plugin Store and search for a tool. Choose Install or Update and review the permissions. Press Ctrl + D to pin it.
 
-**New in 0.10.0 · Inventory check**. Search for `SKU` and try the sample or drop two tables. Compare quantities by SKU and export differences. Everything runs on your device without an API key.
+**New · Voiceover**　Search for `tts` in the in-app store. Kokoro speaks Mandarin and English. ZipVoice clones voices in Mandarin. Use only your own voice or one you have permission to use. The [ZipVoice pretrained model](https://huggingface.co/k2-fsa/ZipVoice) is for noncommercial use only (CC BY-NC).
 
 ## Official collection
 
 | Details and download | Search | Runs via | Repository |
 | --- | --- | --- | --- |
+| [Voiceover · 0.15](https://plugins.snapling.net/?lang=en-US#id=studio.voiceover) | `tts` | Local component | [Voice packs and consent](plugins/official/studio.voiceover/) |
 | [Compare text](https://plugins.snapling.net/?lang=en-US#id=studio.text-diff) | `diff` | Local | [Files](plugins/official/studio.text-diff/) |
 | [File search · 0.14](https://plugins.snapling.net/?lang=en-US#id=studio.file-search) | `file finder` | Local | [Files](plugins/official/studio.file-search/) |
 | [Recent screenshots · 0.14](https://plugins.snapling.net/?lang=en-US#id=studio.recent-shots) | `screenshot history` | Local | [Files](plugins/official/studio.recent-shots/) |

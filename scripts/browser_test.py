@@ -125,8 +125,19 @@ def test(browser, base, save):
         page.fill("#search", row["id"])
         target = page.locator("article.card").filter(has_text=row["locales"].get(
             "en-US", row)["name"]).first
-        with page.expect_download() as pending:
+        if tuple(map(int,row["minVersion"].split("."))) > tuple(map(int,RELEASE.split("."))):
+            expect(target).to_have_count(0)
+            continue
+        if row["mode"] == "voiceover":
             target.locator(".download").click()
+            expect(page.locator("dialog details")).to_be_visible()
+            with page.expect_download() as pending:
+                page.locator("dialog .actions .primary").click()
+            page.click("#close")
+            page.wait_for_url(lambda address: 'id=' not in address)
+        else:
+            with page.expect_download() as pending:
+                target.locator(".download").click()
         download = pending.value
         assert download.suggested_filename == row["id"] + ".snapling"
         content = Path(download.path()).read_bytes()
@@ -143,6 +154,24 @@ def test(browser, base, save):
             assert hashlib.sha256(Path(old.path()).read_bytes()).hexdigest() == row["legacy"]["sha256"]
         page.click("#close")
         page.wait_for_url(lambda address: 'id=' not in address)
+    voice = next(row for row in catalog if row["mode"] == "voiceover")
+    for lang in LANGS:
+        page.goto(base + f"?lang={lang}#v=0.14&id=studio.voiceover")
+        expect(page.locator("dialog")).to_contain_text("0.15.0")
+        assert page.locator('dialog a[href$=".slc"]').count() == 0
+        assert page.locator('#versions [aria-pressed="true"]').get_attribute('data-version') == "0.14"
+        page.click("dialog .primary")
+        expect(page.locator('dialog a[href$=".slc"]')).to_have_count(4)
+        expect(page.locator("dialog .privacy")).to_contain_text("CC BY-NC")
+        for platform in ["windows-x86_64", "macos-aarch64", "macos-x86_64", "linux-x86_64"]:
+            stem = f'studio.voiceover-{voice["version"]}-{platform}'
+            asset = f"https://github.com/JeffGuo7/Snapling-Plugins/releases/download/components-{stem}/{stem}.slc"
+            assert page.locator(f'dialog a[href="{asset}"]').count() == 1
+        for width in (320, 1280):
+            page.set_viewport_size({"width": width, "height": 800})
+            assert page.locator('dialog').evaluate('d => d.scrollWidth <= d.clientWidth + 1')
+        page.keyboard.press("Escape")
+        expect(page.locator("dialog")).to_be_hidden()
     for tool in ("pdf-tools", "batch-images", "batch-rename", "text-diff", "qr-code"):
         page.goto(base + "?lang=zh-CN#v=0.10&id=studio." + tool)
         expect(page.locator("dialog")).to_contain_text("0.11.0")
@@ -203,9 +232,11 @@ def test(browser, base, save):
     assert page.locator("#body .stock-feedback").get_attribute('href').endswith("template=inventory.yml")
     assert "Try sample" in details and "B minus A" in details and "HTTP" not in details
     page.keyboard.press("Escape")
+    # Closing an in-page result can dispatch an asynchronous history.back().
+    page.wait_for_url(lambda address: 'id=' not in address)
     page.goto(base + "?lang=en-US#v=0.8")
+    expect(page.locator('#versions [aria-pressed="true"]')).to_have_attribute('data-version', '0.8')
     page.wait_for_selector("article.card")
-    assert page.locator('#versions [aria-pressed="true"]').get_attribute('data-version') == "0.8"
     for lang in LANGS:
         for width in [320, 390, 768, 940, 1280]:
             check(page, lang, width, "light", None, issues)
@@ -280,8 +311,16 @@ def test(browser, base, save):
     page.click(".detail")
     page.wait_for_selector("dialog .warning")
     assert page.locator("dialog .actions .primary").is_disabled()
+    page.click("#close")
+    page.wait_for_url(lambda address: 'id=' not in address)
+    page.fill("#search", "studio.voiceover")
+    page.click(".detail")
+    page.wait_for_selector("dialog .warning")
+    assert page.locator("dialog .actions .primary").is_disabled()
+    assert page.locator('dialog a[href$=".slc"]').count() == 0
     page.unroute("**/plugins/**/*.snapling")
     page.locator("dialog .warning + button").click()
+    expect(page.locator('dialog a[href$=".slc"]')).to_have_count(4)
     page.wait_for_selector("dialog details")
     assert page.locator("dialog .actions .primary").is_enabled()
     assert not rejected
