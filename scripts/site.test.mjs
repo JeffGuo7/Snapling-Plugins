@@ -142,6 +142,7 @@ test('five native panels require 0.11, show local previews and reject parameters
     const item = items.find(x => x.id === 'studio.' + name)
     assert.equal(item.mode, name)
     assert.equal(item.minVersion,'0.11.0')
+    assert.equal(packageFor(item,'0.11'),item)
     for (const v of ['0.8','0.9','0.10']) assert.equal(packageFor(item,v), null)
     assert.ok(select(items, {mode:'steps',query:item.id}).total)
     assert.throws(() => index([{...item,minVersion:'0.10.0'}]))

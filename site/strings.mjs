@@ -1,10 +1,10 @@
 // Built-in interface copy. Plugin-provided translations are display data only.
 export const tags = ['zh-CN', 'en-US', 'ja-JP', 'ko-KR']
-export const release = '0.11.0'
+export const release = '0.12.0'
 export const copy = {
   "name": ["轻划","Snapling","Snapling","Snapling"],
   "title": ["插件库","Plugins","プラグイン","플러그인"],
-  "lead": ["本机工具可先试用，双击下载的 .snapling 文件导入。","Try a local tool, then double-click the .snapling file to add it.","ローカル機能を試して、.snapling ファイルをダブルクリックで追加。","로컬 도구를 체험하고 .snapling 파일을 두 번 클릭해 추가하세요."],
+  "lead": ["在轻划的「插件商店」直接安装，也可以下载文件。","Install in Snapling’s Plugin Store or download a file here.","アプリ内のストアから追加するか、ここでファイルをダウンロードできます。","앱의 플러그인 스토어에서 설치하거나 여기서 파일을 받으세요."],
   "how": ["安装说明","How to install","導入方法","설치 방법"],
   "app": ["下载轻划","Get Snapling","本体を入手","Snapling 받기"],
   "skill": ["制作插件","Authoring skill","プラグイン制作","플러그인 만들기"],
@@ -73,7 +73,7 @@ export const copy = {
   "instruction": ["发给模型的指令","Prompt sent to the model","モデルに送信する指示","모델에 보내는 프롬프트"],
   "lanHelp": ["在电脑上搜 lan，选好网卡，点击「开始共享」。手机连同一网络，扫码打开网页。收到文件后，在结束共享前另存为。","Search for lan, choose a network and start sharing. Scan the QR code on the same network. Save received files before you stop sharing.","lan を検索し、ネットワークを選んで共有を開始。同じネットワークのスマホで QR コードを読み取ります。共有終了前に受信ファイルを保存してください。","lan을 검색하고 네트워크를 선택한 후 공유를 시작하세요. 같은 네트워크에서 QR 코드를 스캔하세요. 종료 전에 받은 파일을 저장하세요."],
   "manifest": ["查看插件文件和 SHA-256","View file and SHA-256","ファイルと SHA-256 を表示","파일과 SHA-256 보기"],
-  "intro1": ["请先选择已安装的轻划版本。库存核对需要 0.10.0 或更新版本。","Choose your installed Snapling version. Inventory check requires 0.10.0 or later.","お使いの Snapling のバージョンを選択してください。在庫照合には 0.10.0 以降が必要です。","설치한 Snapling 버전을 선택하세요. 재고 대조는 0.10.0 이상에서 지원됩니다."],
+  "intro1": ["轻划 0.12.0 中，按 Alt + Q 打开「插件商店」，搜索插件后点「安装」或「更新」。","In Snapling 0.12.0 press Alt + Q, open Plugin Store and search for a plugin. Choose Install or Update.","Snapling 0.12.0 では Alt + Q で「ストア」を開き、プラグインを検索してインストールまたは更新します。","Snapling 0.12.0에서 Alt + Q로 플러그인 스토어를 열고 원하는 도구를 검색해 설치하거나 업데이트하세요."],
   "intro2": ["双击下载的 .snapling 文件。新版也可以拖入插件页，或按 Ctrl + I 批量导入。","Double-click the .snapling file. In the latest version, drag files into Plugins or press Ctrl + I to add several.",".snapling ファイルをダブルクリックします。最新版ではプラグイン画面にドラッグするか、Ctrl + I でまとめて追加できます。","내려받은 .snapling 파일을 두 번 클릭하세요. 최신 버전에서는 플러그인 화면으로 끌어오거나 Ctrl + I로 여러 파일을 가져올 수 있습니다."],
   "intro3": ["核对用途和权限后确认。按 Alt+Q 搜索名称，回车运行。","Review what it does and confirm. Press Alt+Q, search for its name and hit Enter.","内容と権限を確認します。Alt+Q で名前を検索し、Enter で実行します。","기능과 권한을 확인하세요. Alt+Q로 이름을 검색한 다음 Enter를 누르세요."],
   "compatible": ["下载 0.8.0 兼容版","Download for 0.8.0","0.8.0 互換版を入手","0.8.0 호환 버전 다운로드"],

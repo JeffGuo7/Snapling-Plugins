@@ -107,7 +107,7 @@ function restore() {
   const args = new URLSearchParams(location.hash.slice(1))
   const requested = new URLSearchParams(location.search).get('lang')
   if (tags.includes(requested)) lang = requested
-  state.version = ['0.10', '0.9', '0.8'].includes(args.get('v')) ? args.get('v') : 'current'
+  state.version = ['0.11', '0.10', '0.9', '0.8'].includes(args.get('v')) ? args.get('v') : 'current'
   state.group = groups.includes(args.get('group')) ? args.get('group') : 'all'
   state.mode = modes.includes(args.get('mode')) ? args.get('mode') : 'all'
   state.query = (args.get('q') || '').slice(0, 120)
