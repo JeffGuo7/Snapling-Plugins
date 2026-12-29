@@ -141,12 +141,12 @@ fn desktop(origin: Url) -> Route {
             ACTIVE.fetch_sub(1, Ordering::Relaxed);
         }
     }
-    ACTIVE
-        .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| {
-            (n < 4).then_some(n + 1)
-        })
-        .map_err(|_| ERROR)?;
+    let active = ACTIVE.fetch_add(1, Ordering::Relaxed);
     let slot = Slot;
+    if active >= 4 {
+        // Dropping this slot releases the reservation on every early return.
+        return Err(ERROR);
+    }
     let (tx, rx) = mpsc::sync_channel(1);
     std::thread::Builder::new()
         .spawn(move || {
