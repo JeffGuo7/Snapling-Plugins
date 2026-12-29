@@ -6,6 +6,12 @@ on:
   pull_request:
     paths: ['components/voiceover/**', '.github/workflows/voiceover.yml', 'scripts/sign_component.py']
   workflow_dispatch:
+    inputs:
+      check_sources:
+        description: "Check live ranges and cross-provider resume"
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -50,6 +56,12 @@ jobs:
       - run: cargo +stable build --release --locked
       - if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/heads/candidate/v')
         run: cargo +stable test --release --locked online_packs -- --ignored --nocapture
+      - name: Check individual model hosts and cross-provider resume
+        if: github.event_name == 'workflow_dispatch' && inputs.check_sources
+        run: |
+          cargo +stable test --release --locked online_selection -- --ignored --nocapture
+          cargo +stable test --release --locked online_ranges -- --ignored --nocapture
+          cargo +stable test --release --locked online_resume -- --ignored --nocapture
       - name: Save the tested binary for offline signing
         if: startsWith(github.ref, 'refs/heads/candidate/v')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

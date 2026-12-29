@@ -16,7 +16,6 @@ installed	已安装	Installed	インストール済み	설치됨
 base	中文与英文 · 103 种音色	Mandarin and English · 103 voices	中国語・英語 · 103 種類	중국어 및 영어 · 음성 103개
 zip	普通话 · 需要参考录音及逐字稿	Mandarin · Reference WAV and transcript required	中国語 · 参照音声と書き起こしが必要	중국어 · 참조 WAV와 대본 필요
 intro	按需下载，装好后可断网使用。录音与文稿留在本机。	Install only what you need. Recordings and scripts stay on this device.	必要なものだけを取得。録音と原稿は端末内に保存されます。	필요한 팩만 설치하세요. 녹음과 대본은 기기에만 보관됩니다.
-source	从 sherpa-onnx 官方 GitHub 获取。离线导入时请选择包含下列原文件的目录。	From the official sherpa-onnx GitHub releases. For offline import, select a folder with these original files.	sherpa-onnx 公式 GitHub から取得。オフラインでは下記ファイルのあるフォルダを選択。	sherpa-onnx 공식 GitHub에서 받습니다. 오프라인에서는 아래 원본 파일이 있는 폴더를 선택하세요.
 disk	安装后	On disk	展開後	설치 후
 speed	语速	Speed	話速	속도
 gap	句间停顿	Pause	文間の間隔	문장 사이
@@ -46,7 +45,6 @@ subs	同时导出 SRT	Include SRT	SRT も保存	SRT 포함
 saved	已保存	Saved	保存しました	저장됨
 exists	保存失败。请检查权限并选择未使用的文件名。	Cannot save. Check permissions and use a new file name.	保存できません。権限を確認し、新しい名前を指定してください。	저장 실패. 권한을 확인하고 새 파일 이름을 사용하세요.
 noAudio	无法打开音频设备，仍可保存 WAV。	Audio output unavailable. WAV export is still available.	再生機器がありません。WAV 保存は可能です。	재생 장치가 없습니다. WAV 저장은 가능합니다.
-network	下载中断。检查网络后重试，或从文件夹导入。	Download interrupted. Retry or import a folder.	取得が中断されました。再試行するかフォルダから読み込んでください。	다운로드가 중단되었습니다. 다시 시도하거나 폴더를 가져오세요.
 invalid	声音包缺失或校验失败，请核对文件或重新下载。	Voice pack missing or invalid. Check files or download again.	音声パックがないか検証に失敗しました。ファイルを確認してください。	음성 팩이 없거나 손상되었습니다. 파일을 확인하세요.
 space	可用磁盘空间不足。	Not enough free disk space.	空き容量が足りません。	디스크 공간이 부족합니다.
 failed	合成失败，请检查声音包和读稿。	Generation failed. Check the pack and pronunciation.	合成できません。パックと読み方を確認してください。	합성 실패. 팩과 읽는 방법을 확인하세요.
@@ -64,3 +62,27 @@ more	更多声音	More voices	他の音声	다른 음성
 privacy	仅下载声音包时联网	Online only for voice pack downloads	音声パックの取得時のみ通信します	음성 팩 다운로드 시에만 연결합니다
 nc	我仅将 ZipVoice 用于非商业用途（CC BY-NC）	I will use ZipVoice only for noncommercial purposes (CC BY-NC)	ZipVoice を非営利目的にのみ使用します（CC BY-NC）	ZipVoice를 비상업적으로만 사용합니다(CC BY-NC)
 licenses	保存许可说明	Save licenses	ライセンスを保存	라이선스 저장
+source	自动选源会在魔搭、Hugging Face 和 GitHub 间切换。离线导入请选择含下列原始文件的文件夹。	Auto can switch between ModelScope, Hugging Face and GitHub. For offline import, select a folder with these original files.	自動選択では ModelScope、Hugging Face、GitHub を切り替えます。オフラインでは次の元ファイルを含むフォルダを選択してください。	자동 모드는 ModelScope, Hugging Face, GitHub 간에 전환합니다. 오프라인에서는 다음 원본 파일이 있는 폴더를 선택하세요.
+network	下载未完成。请检查网络、切换来源或从文件夹导入。	Download incomplete. Check your connection, switch sources or import a folder.	取得できませんでした。接続を確認し、配信元を変更するかフォルダから読み込んでください。	다운로드가 완료되지 않았습니다. 연결을 확인하거나 다른 출처 또는 폴더를 선택하세요.
+downloadFrom	下载源	Source	配信元	다운로드 출처
+systemProxy	跟随系统代理	System proxy	システムプロキシを使用	시스템 프록시
+probing	正在选择下载源	Finding a source	配信元を選択中	다운로드 출처 확인 중
+auto	自动选择	Automatic	自動選択	자동 선택
+modelscope	魔搭 ModelScope	ModelScope	ModelScope	ModelScope
+github	GitHub	GitHub	GitHub	GitHub
+huggingface	Hugging Face	Hugging Face	Hugging Face	Hugging Face
+resume	继续下载	Resume	再開	이어받기
+clearPart	清除缓存	Clear download	一時ファイルを削除	임시 파일 삭제
+pause	暂停	Pause	一時停止	일시 정지
+paused	下载已暂停，可继续下载。	Paused. Resume whenever you’re ready.	一時停止しました。後で再開できます。	다운로드를 일시 정지했습니다. 나중에 이어받을 수 있습니다.
+cancelled	已取消导入	Import cancelled	読み込みを中止しました	가져오기를 취소했습니다
+proxy	请检查系统代理，支持 HTTP CONNECT。	Check proxy settings. HTTP CONNECT is supported.	プロキシ設定を確認してください。HTTP CONNECT に対応しています。	프록시 설정을 확인하세요. HTTP CONNECT를 지원합니다.
+writeError	无法读写文件，请检查文件夹权限。	Cannot read or write files. Check folder permissions.	ファイルを読み書きできません。フォルダの権限を確認してください。	파일을 읽거나 쓸 수 없습니다. 폴더 권한을 확인하세요.
+retry	即将重试	Retrying shortly	再試行します	곧 다시 시도합니다
+connecting	正在连接	Connecting	接続中	연결 중
+resuming	正在续传	Resuming	再開中	이어받는 중
+downloading	正在下载	Downloading	ダウンロード中	다운로드 중
+verifying	正在校验	Verifying	検証中	확인 중
+unpacking	正在安装	Installing	インストール中	설치 중
+switching	正在切换下载源	Switching sources	配信元を変更中	다운로드 출처 전환 중
+stopping	正在停止	Stopping	停止中	중지 중

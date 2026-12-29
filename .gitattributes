@@ -1,6 +1,7 @@
 * text=auto eol=lf
 *.snapling -text
 *.png binary
+*.delta binary
 *.woff2 binary
 *.webp binary
 site/assets/OFL-*.txt -text -whitespace

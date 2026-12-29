@@ -1,12 +1,18 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
+mod download;
 mod engine;
+mod lexicon;
 mod packs;
 mod project;
+mod proxy;
+mod selection;
+mod sources;
 mod worker;
 use eframe::egui::{self, Color32, RichText, Ui};
 use engine::{RATE, Reference};
 use packs::Pack;
 use project::Line;
+use sources::Mode;
 use std::{
     fs,
     path::PathBuf,
@@ -126,8 +132,12 @@ struct Studio {
     cancellable: bool,
     message: &'static str,
     progress: Option<(usize, usize)>,
+    transfer: Option<download::Status>,
+    bytes: Option<(Pack, u64, u64)>,
+    mode: Mode,
+    pending: [packs::Cache; 2],
     manage: bool,
-    remove: Option<Pack>,
+    remove: Option<(Pack, bool)>,
     pack: Pack,
     draft: String,
     lines: Vec<Line>,
@@ -163,6 +173,10 @@ impl Studio {
         let worker = Worker::new(base.clone(), ctx.clone());
         Self {
             _lock: lock,
+            pending: [Pack::Kokoro, Pack::Zip].map(|p| p.cache_state(&base)),
+            transfer: None,
+            bytes: None,
+            mode: Mode::parse(prefs["source"].as_str()),
             base,
             lang,
             worker,
@@ -206,7 +220,7 @@ impl Studio {
         if !self.noncommercial
             && matches!(
                 &work,
-                Work::Install(Pack::Zip, _)
+                Work::Install(Pack::Zip, ..)
                     | Work::Generate {
                         pack: Pack::Zip,
                         ..
@@ -243,6 +257,15 @@ impl Studio {
     fn poll(&mut self, ctx: &egui::Context) {
         while let Ok(event) = self.worker.rx.try_recv() {
             match event {
+                Event::Pack(_) if !self.cancellable => (),
+                Event::Pack(p) => {
+                    self.progress = Some((p.percent as usize, 100));
+                    self.transfer = Some(p);
+                    if p.bytes.is_some() || p.phase == "switching" {
+                        self.bytes = p.bytes;
+                    }
+                    self.message = p.phase;
+                }
                 Event::Progress(n, m) => {
                     self.progress = Some((n, m));
                     self.message = "busy"
@@ -270,6 +293,11 @@ impl Studio {
                     }
                 }
                 Event::End(status) => {
+                    self.transfer = None;
+                    self.bytes = None;
+                    if self.manage {
+                        self.pending = [Pack::Kokoro, Pack::Zip].map(|p| p.cache_state(&self.base));
+                    }
                     self.busy = false;
                     self.progress = None;
                     self.cancellable = false;
@@ -300,8 +328,20 @@ impl Studio {
         let t = |k| self.lang.text(k);
         let l = self.lang;
         ui.label(t("intro"));
-        ui.add_space(6.);
-        for pack in [Pack::Kokoro, Pack::Zip] {
+        ui.horizontal_wrapped(|ui| {
+            ui.label(l.text("downloadFrom"));
+            egui::ComboBox::from_id_salt("pack-source")
+                .selected_text(l.text(self.mode.key()))
+                .show_ui(ui, |ui| {
+                    for mode in Mode::ALL {
+                        ui.selectable_value(&mut self.mode, mode, l.text(mode.key()));
+                    }
+                });
+            ui.weak(l.text("systemProxy"));
+        });
+        for (idx, pack) in [Pack::Kokoro, Pack::Zip].into_iter().enumerate() {
+            let cache = self.pending[idx];
+            let (files, saved) = cache.plan(self.mode, pack);
             egui::Frame::group(ui.style())
                 .inner_margin(14.)
                 .corner_radius(12.)
@@ -316,10 +356,18 @@ impl Studio {
                         }
                     });
                     ui.label(l.text(if pack == Pack::Zip { "zip" } else { "base" }));
+                    let active = self.bytes.filter(|(p, _, _)| *p == pack);
+                    let (saved, total) = active.map(|(_, n, t)| (n, t)).unwrap_or_else(|| {
+                        (saved, if files { pack.size() } else { pack.download() })
+                    });
+                    let amount = if saved > 0 {
+                        format!("{:.1} / {:.1}", saved as f64 / 1e6, total as f64 / 1e6)
+                    } else {
+                        format!("{:.1}", total as f64 / 1e6)
+                    };
                     ui.label(format!(
-                        "{} {:.1} MB  ·  {} {:.1} MB",
+                        "{} {amount} MB  ·  {} {:.1} MB",
                         l.text("install"),
-                        pack.download() as f64 / 1e6,
                         l.text("disk"),
                         pack.size() as f64 / 1e6
                     ));
@@ -328,36 +376,49 @@ impl Studio {
                     }
                     let allowed = pack != Pack::Zip || self.noncommercial;
                     ui.horizontal_wrapped(|ui| {
-                        if self.remove == Some(pack) {
+                        if let Some((selected, cache_only)) = self.remove
+                            && selected == pack
+                        {
                             if ui.button(l.text("keep")).clicked() {
                                 self.remove = None
                             }
                             if ui.button(l.text("confirm")).clicked() {
                                 self.remove = None;
-                                self.start(Work::Remove(pack))
+                                self.start(if cache_only {
+                                    Work::ClearCache(pack)
+                                } else {
+                                    Work::Remove(pack)
+                                })
                             }
                         } else {
                             if ready && primary(ui, l.text("choose"), allowed) {
                                 self.select(pack)
                             }
-                            let download = if ready {
+                            let download = if active.is_some() {
+                                primary(ui, l.text(self.message), false)
+                            } else if saved > 0 {
+                                primary(ui, l.text("resume"), allowed)
+                            } else if ready {
                                 ui.add_enabled(allowed, egui::Button::new(l.text("repair")))
                                     .clicked()
                             } else {
                                 primary(ui, l.text("install"), allowed)
                             };
                             if download {
-                                self.start(Work::Install(pack, None))
+                                self.start(Work::Install(pack, None, self.mode))
                             }
                             if ui
                                 .add_enabled(allowed, egui::Button::new(l.text("import")))
                                 .clicked()
                                 && let Some(dir) = rfd::FileDialog::new().pick_folder()
                             {
-                                self.start(Work::Install(pack, Some(dir)))
+                                self.start(Work::Install(pack, Some(dir), self.mode))
+                            }
+                            if cache.pending() && ui.button(l.text("clearPart")).clicked() {
+                                self.remove = Some((pack, true))
                             }
                             if ready && ui.button(l.text("remove")).clicked() {
-                                self.remove = Some(pack)
+                                self.remove = Some((pack, false))
                             }
                         }
                     });
@@ -804,7 +865,34 @@ impl eframe::App for Studio {
                 if self.busy {
                     ui.spinner();
                 }
+                if self.cancellable
+                    && ui
+                        .button(l.text(if self.transfer.is_some_and(|p| p.site.is_some()) {
+                            "pause"
+                        } else {
+                            "cancel"
+                        }))
+                        .clicked()
+                {
+                    self.cancellable = false;
+                    self.message = "stopping";
+                    self.worker.stop.store(true, Ordering::Relaxed);
+                    self.audio = None;
+                }
                 ui.label(l.text(self.message));
+                if let Some(status) = self.transfer
+                    && let Some(site) = status.site
+                {
+                    ui.weak(site.name());
+                    if status.rate > 0 {
+                        let rate = status.rate as f64;
+                        ui.weak(if rate >= 1e6 {
+                            format!("{:.1} MB/s", rate / 1e6)
+                        } else {
+                            format!("{:.0} KB/s", rate / 1e3)
+                        });
+                    }
+                }
                 if let Some((a, b)) = self.progress {
                     if b == 100 {
                         ui.add(
@@ -815,10 +903,6 @@ impl eframe::App for Studio {
                     } else {
                         ui.label(format!("{a} / {b}"));
                     }
-                }
-                if self.cancellable && ui.button(l.text("cancel")).clicked() {
-                    self.worker.stop.store(true, Ordering::Relaxed);
-                    self.audio = None;
                 }
                 if self.audio.is_some() && ui.button(l.text("stop")).clicked() {
                     self.audio = None;
@@ -868,7 +952,7 @@ impl Drop for Studio {
     fn drop(&mut self) {
         let _ = fs::write(
             self.base.join("settings.json"),
-            serde_json::json!({"clone":self.pack==Pack::Zip,"sid":self.sid}).to_string(),
+            serde_json::json!({"clone":self.pack==Pack::Zip,"sid":self.sid,"source":self.mode.key()}).to_string(),
         );
     }
 }
@@ -915,7 +999,7 @@ fn main() -> eframe::Result {
                 eframe::icon_data::from_png_bytes(include_bytes!("../icon.png"))
                     .expect("bundled icon"),
             )
-            .with_inner_size([600., 586.])
+            .with_inner_size([600., 624.])
             .with_min_inner_size([390., 360.]),
         ..Default::default()
     };
@@ -955,6 +1039,33 @@ mod tests {
                 assert!(!t.trim().is_empty() && t != "—");
             }
         }
+        for key in [
+            "source",
+            "probing",
+            "downloadFrom",
+            "systemProxy",
+            "resume",
+            "pause",
+            "clearPart",
+            "paused",
+            "stopping",
+            "cancelled",
+            "proxy",
+            "writeError",
+            "retry",
+            "connecting",
+            "resuming",
+            "downloading",
+            "switching",
+            "verifying",
+            "unpacking",
+            "network",
+        ]
+        .into_iter()
+        .chain(super::Mode::ALL.map(super::Mode::key))
+        {
+            assert!(keys.contains(key), "missing {key}");
+        }
     }
     fn exercise(from: Option<&std::path::Path>) {
         let dir = tempfile::tempdir().unwrap();
@@ -962,7 +1073,20 @@ mod tests {
         let stop = Arc::new(AtomicBool::new(false));
         for pack in [Pack::Zip, Pack::Kokoro] {
             let mut last = 0;
-            pack.install(base, from, &stop, |n| {
+            let mode = super::Mode::parse(std::env::var("VOICE_TEST_SOURCE").ok().as_deref());
+            let mut site = None;
+            pack.install(base, from, mode, &stop, |status| {
+                if status.site != site
+                    && let Some(next) = status.site
+                {
+                    assert!(mode.accepts(next));
+                    println!("source {}", next.name());
+                    site = status.site;
+                }
+                let n = status.percent;
+                if matches!(status.phase, "switching" | "retry") {
+                    last = 0;
+                }
                 assert!(n >= last);
                 if n / 10 != last / 10 {
                     println!("{pack:?} {n}%");

@@ -1155,7 +1155,7 @@
     },
     {
       "id": "studio.voiceover",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "name": "离线配音",
       "description": "文字配音、授权声音克隆与逐句试听，导出 WAV 和 SRT。声音包按需下载。",
       "aliases": [
@@ -1194,7 +1194,7 @@
       "license": "MIT",
       "file": "plugins/official/studio.voiceover/studio.voiceover.snapling",
       "bytes": 997,
-      "sha256": "dfd3a6278f6ba8f5b7f4f64927e14dde0149c047da5b416637110f31495b41a1"
+      "sha256": "c5252220dac44603d24d48b38ef3081c7528d86c60db3a4e89404d0d4ba54b9e"
     },
     {
       "id": "studio.work-report",

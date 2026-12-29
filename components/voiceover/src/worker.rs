@@ -1,7 +1,9 @@
 use crate::{
+    download::Status,
     engine::{Engine, Reference, Samples},
     packs::Pack,
     project,
+    sources::Mode,
 };
 use eframe::egui;
 use std::{
@@ -14,8 +16,9 @@ use std::{
     time::Duration,
 };
 pub enum Work {
-    Install(Pack, Option<PathBuf>),
+    Install(Pack, Option<PathBuf>, Mode),
     Remove(Pack),
+    ClearCache(Pack),
     Generate {
         pack: Pack,
         sid: i32,
@@ -28,6 +31,7 @@ pub enum Work {
 }
 pub enum Event {
     Progress(usize, usize),
+    Pack(Status),
     Audio(usize, Samples),
     End(Result<&'static str, &'static str>),
 }
@@ -57,30 +61,38 @@ impl Worker {
                     }
                     Err(_) => break,
                 };
+                let installing = matches!(task, Work::Install(..));
                 let run = || -> Result<&'static str, &'static str> {
                     match task {
                         Work::Release => {
                             engine = None;
                             Ok("")
                         }
-                        Work::Install(pack, dir) => {
+                        Work::Install(pack, dir, mode) => {
                             engine = None;
-                            let mut last = 0;
-                            pack.install(&root, dir.as_deref(), &stop, |p| {
-                                if p != last {
-                                    send(Event::Progress(p as usize, 100));
-                                    last = p
+                            let mut last = None;
+                            pack.install(&root, dir.as_deref(), mode, &stop, |p| {
+                                if last != Some(p) {
+                                    send(Event::Pack(p));
+                                    last = Some(p);
                                 }
                             })
                             .map_err(|e| match e.kind() {
-                                std::io::ErrorKind::Interrupted => "stopped",
+                                std::io::ErrorKind::Interrupted if dir.is_none() => "paused",
+                                std::io::ErrorKind::Interrupted => "cancelled",
                                 std::io::ErrorKind::StorageFull => "space",
+                                std::io::ErrorKind::InvalidInput if dir.is_none() => "proxy",
                                 std::io::ErrorKind::InvalidData | std::io::ErrorKind::NotFound => {
                                     "invalid"
                                 }
-                                _ => "network",
+                                std::io::ErrorKind::NotConnected => "network",
+                                _ => "writeError",
                             })?;
                             Ok("installed")
+                        }
+                        Work::ClearCache(pack) => {
+                            pack.clear_cache(&root).map_err(|_| "writeError")?;
+                            Ok("")
                         }
                         Work::Remove(pack) => {
                             engine = None;
@@ -125,7 +137,7 @@ impl Worker {
                     }
                 };
                 let result = run();
-                send(Event::End(if stop.load(Ordering::Relaxed) {
+                send(Event::End(if !installing && stop.load(Ordering::Relaxed) {
                     Err("stopped")
                 } else {
                     result
