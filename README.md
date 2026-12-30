@@ -16,7 +16,7 @@
 
 先试再装。[JSON 美化](https://plugins.snapling.net/?lang=zh-CN#id=example.json)等 12 款本机工具支持直接改写示例，输入只在当前浏览器中处理。
 
-使用 [轻划 0.17.0](https://snapling.net/zh/#start) 可安装全部 29 款插件。仍在使用 0.8 的用户可从 [旧版兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.8) 下载 18 个[兼容文件](legacy/)。同一插件只安装一个版本。
+使用 [轻划 0.17.1](https://snapling.net/zh/#start) 可安装全部 29 款插件。仍在使用 0.8 的用户可从 [旧版兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.8) 下载 18 个[兼容文件](legacy/)。同一插件只安装一个版本。
 
 界面提供中英日韩四语。0.14 用户可选 [0.14 兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.14)，0.11 至 0.13 用户请选择「0.11–0.13」。
 

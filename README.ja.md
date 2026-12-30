@@ -16,7 +16,7 @@
 
 [JSON 整形](https://plugins.snapling.net/?lang=ja-JP#id=example.json) など、12 種類のローカルツールはインストール前に試せます。サンプルを書き換えると、その場で結果を確認できます。入力内容はブラウザー内だけで処理されます。
 
-[Snapling 0.17.0](https://snapling.net/ja/#start) は全 29 種類のプラグインに対応しています。0.8 をお使いの方は [旧版対応一覧](https://plugins.snapling.net/?lang=ja-JP#v=0.8) から 18 種類のテキストツールをダウンロードできます。同じプラグインはどちらか一方だけをインストールしてください。
+[Snapling 0.17.1](https://snapling.net/ja/#start) は全 29 種類のプラグインに対応しています。0.8 をお使いの方は [旧版対応一覧](https://plugins.snapling.net/?lang=ja-JP#v=0.8) から 18 種類のテキストツールをダウンロードできます。同じプラグインはどちらか一方だけをインストールしてください。
 
 画面表示は中国語・英語・日本語・韓国語に対応しています。旧版では [0.14](https://plugins.snapling.net/?lang=ja-JP#v=0.14) または「0.11–0.13」を選ぶと対応プラグインを表示できます。
 

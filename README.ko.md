@@ -16,7 +16,7 @@
 
 [JSON 정렬](https://plugins.snapling.net/?lang=ko-KR#id=example.json)을 비롯한 로컬 도구 12개를 설치 전에 사용해 보세요. 예시를 수정하면 바로 결과를 볼 수 있습니다. 입력한 내용은 브라우저 안에서만 처리됩니다.
 
-[Snapling 0.17.0](https://snapling.net/ko/#start)은 플러그인 29개를 모두 지원합니다. 0.8을 사용 중이라면 [구버전 호환 목록](https://plugins.snapling.net/?lang=ko-KR#v=0.8)에서 텍스트 도구 18개를 받을 수 있습니다. 같은 플러그인은 한 버전만 설치하세요.
+[Snapling 0.17.1](https://snapling.net/ko/#start)은 플러그인 29개를 모두 지원합니다. 0.8을 사용 중이라면 [구버전 호환 목록](https://plugins.snapling.net/?lang=ko-KR#v=0.8)에서 텍스트 도구 18개를 받을 수 있습니다. 같은 플러그인은 한 버전만 설치하세요.
 
 화면은 중국어, 영어, 일본어, 한국어로 제공됩니다. 이전 버전에서는 [0.14](https://plugins.snapling.net/?lang=ko-KR#v=0.14) 또는 0.11–0.13을 선택해 호환 플러그인을 확인하세요.
 
