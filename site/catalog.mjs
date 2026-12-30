@@ -1,6 +1,6 @@
-import {tags, copy} from './strings.mjs?v=12'
-import {display, filename, groups, sessionTools, windows, modes, index, select, verify, draft, packageFor} from './model.mjs?v=12'
-import {canTry, exampleFor} from './examples.mjs?v=12'
+import {tags, copy} from './strings.mjs?v=13'
+import {display, filename, groups, sessionTools, windows, modes, index, select, verify, draft, packageFor} from './model.mjs?v=13'
+import {canTry, exampleFor} from './examples.mjs?v=13'
 
 const $ = selector => document.querySelector(selector)
 const repo = 'https://github.com/JeffGuo7/Snapling-Plugins'

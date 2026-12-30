@@ -1,4 +1,4 @@
-import {release} from './strings.mjs?v=12'
+import {release} from './strings.mjs?v=13'
 export const modes = ['all', 'steps', 'prompt', 'lan-transfer', 'inventory-check']
 export const groups = ['all', 'official', 'community']
 export const pageSize = 6
