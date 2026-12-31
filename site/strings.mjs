@@ -1,6 +1,6 @@
 // Built-in interface copy. Plugin-provided translations are display data only.
 export const tags = ['zh-CN', 'en-US', 'ja-JP', 'ko-KR']
-export const release = '0.17.1'
+export const release = '0.18.0'
 export const copy = {
   "getManifest": ["下载清单", "Get manifest", "定義ファイルを入手", "매니페스트 받기"],
   "manifestChecked": ["清单已校验。将对应平台的 .slc 文件放到同一文件夹，再导入 .snapling。", "Manifest verified. Save the matching .slc beside it, then import the .snapling file.", "定義ファイルを確認しました。対応する .slc を同じフォルダーに置き、.snapling を読み込んでください。", "매니페스트를 확인했습니다. 해당 .slc를 같은 폴더에 저장한 뒤 .snapling을 가져오세요."],
@@ -89,7 +89,7 @@ export const copy = {
   "manifest": ["查看插件文件和 SHA-256","View file and SHA-256","ファイルと SHA-256 を表示","파일과 SHA-256 보기"],
   "desktopPreview": ["macOS 和 Linux 的实验版支持同一套 .snapling 插件。打开轻划后点「插件商店」，或用 snapling --store。系统依赖和权限请查看跨平台说明。","Experimental macOS and Linux builds use the same .snapling files. Open Plugin Store or run snapling --store. See platform notes for permissions and dependencies.","macOS・Linux の実験版でも同じ .snapling ファイルを使えます。「ストア」または snapling --store で開きます。権限と依存関係は対応環境をご覧ください。","macOS 및 Linux 테스트 버전에서도 같은 .snapling 파일을 사용합니다. 스토어를 열거나 snapling --store를 실행하세요. 권한과 필수 구성 요소는 플랫폼 안내를 확인하세요."],
   "desktopGuide": ["跨平台说明","Platform notes","対応環境","플랫폼 안내"],
-  "intro1": ["Windows 版轻划 0.17.1 中，按 Alt + Q 打开「插件商店」，搜索插件后点「安装」或「更新」。","In Snapling 0.17.1 for Windows, press Alt + Q, open Plugin Store and search for a plugin. Choose Install or Update.","Windows 版 Snapling 0.17.1 では Alt + Q で「ストア」を開き、プラグインを検索してインストールまたは更新します。","Windows용 Snapling 0.17.1에서 Alt + Q로 플러그인 스토어를 열고 원하는 도구를 검색해 설치하거나 업데이트하세요."],
+  "intro1": ["Windows 版轻划 0.18.0 中，按 Alt + Q 打开「插件商店」，搜索插件后点「安装」或「更新」。","In Snapling 0.18.0 for Windows, press Alt + Q, open Plugin Store and search for a plugin. Choose Install or Update.","Windows 版 Snapling 0.18.0 では Alt + Q で「ストア」を開き、プラグインを検索してインストールまたは更新します。","Windows용 Snapling 0.18.0에서 Alt + Q로 플러그인 스토어를 열고 원하는 도구를 검색해 설치하거나 업데이트하세요."],
   "intro2": ["已下载 .snapling 文件？在插件管理中按 Ctrl + I 批量导入。Windows 也可双击或拖入插件页。","For downloaded .snapling files, press Ctrl + I in Manage plugins. Windows also supports double-click and drag and drop.","ダウンロードした .snapling ファイルは管理画面で Ctrl + I を押して追加します。Windows ではダブルクリックやドラッグにも対応します。","다운로드한 .snapling 파일은 플러그인 관리에서 Ctrl + I로 가져오세요. Windows에서는 두 번 클릭하거나 끌어 놓을 수도 있습니다."],
   "intro3": ["核对用途和权限后确认。按 Alt+Q 搜索名称，回车运行。","Review what it does and confirm. Press Alt+Q, search for its name and hit Enter.","内容と権限を確認します。Alt+Q で名前を検索し、Enter で実行します。","기능과 권한을 확인하세요. Alt+Q로 이름을 검색한 다음 Enter를 누르세요."],
   "compatible": ["下载 0.8.0 兼容版","Download for 0.8.0","0.8.0 互換版を入手","0.8.0 호환 버전 다운로드"],
