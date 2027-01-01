@@ -2,6 +2,40 @@
   "schema": 1,
   "plugins": [
     {
+      "id": "example.codes",
+      "version": "1.0.0",
+      "name": "编号整理",
+      "description": "清理货号和本机文本清单",
+      "aliases": [
+        "codetidy"
+      ],
+      "icon": "text",
+      "locales": {
+        "en-US": {
+          "name": "Code cleanup",
+          "description": "Normalize identifiers and local lists"
+        },
+        "ja-JP": {
+          "name": "コード整理",
+          "description": "商品コードとローカルの一覧を整形"
+        },
+        "ko-KR": {
+          "name": "코드 정리",
+          "description": "품목 코드 및 로컬 목록 정리"
+        }
+      },
+      "group": "official",
+      "mode": "actions",
+      "host": "windows-0.19.0+",
+      "minVersion": "0.19.0",
+      "author": "JeffGuo7",
+      "source": "https://github.com/JeffGuo7/Snapling-Plugins",
+      "license": "MIT",
+      "file": "plugins/official/example.codes/example.codes.snapling",
+      "bytes": 1675,
+      "sha256": "f02552914622081f899a0a7e82db99b455b483e2e492f211e48d0fe24e5b33b0"
+    },
+    {
       "id": "example.json",
       "version": "1.1.0",
       "name": "JSON 美化",
@@ -41,6 +75,80 @@
       "file": "plugins/official/example.json/example.json.snapling",
       "bytes": 795,
       "sha256": "63049c04dddd553a02a8a349eb2c1be5b6aaf988267a2ac0471f14cb7744dfd2"
+    },
+    {
+      "id": "example.media-lab",
+      "version": "1.0.0",
+      "name": "媒体处理",
+      "description": "在本机处理 PNG 和 WAV，保留原件",
+      "aliases": [
+        "medialab"
+      ],
+      "icon": "batch-images",
+      "locales": {
+        "en-US": {
+          "name": "Media utilities",
+          "description": "Local PNG and WAV tools. Keep the originals."
+        },
+        "ja-JP": {
+          "name": "メディア処理",
+          "description": "PNG と WAV を端末内で処理し原本を保持"
+        },
+        "ko-KR": {
+          "name": "미디어 처리",
+          "description": "기기에서 PNG 및 WAV 처리, 원본 유지"
+        }
+      },
+      "group": "official",
+      "mode": "actions",
+      "host": "windows-0.19.0+",
+      "minVersion": "0.19.0",
+      "author": "JeffGuo7",
+      "source": "https://github.com/JeffGuo7/Snapling-Plugins",
+      "license": "MIT",
+      "file": "plugins/official/example.media-lab/example.media-lab.snapling",
+      "bytes": 1640,
+      "sha256": "f810af57ca4cecdf31c51ba9e3918c61ba920c39f37e61e83d34fef188a9253b"
+    },
+    {
+      "id": "example.order-check",
+      "version": "1.0.0",
+      "name": "订单检查",
+      "description": "按订单号或商品编码检查表格，仅读取所选文件",
+      "aliases": [
+        "ordercheck",
+        "订单查重工具",
+        "dingdan"
+      ],
+      "icon": "package",
+      "locales": {
+        "zh-CN": {
+          "name": "订单检查",
+          "description": "按订单号或商品编码检查表格，仅读取所选文件"
+        },
+        "en-US": {
+          "name": "Order checks",
+          "description": "Check Chinese order and SKU columns in a local spreadsheet"
+        },
+        "ja-JP": {
+          "name": "注文チェック",
+          "description": "選択した表の注文番号と商品コードを端末内で確認"
+        },
+        "ko-KR": {
+          "name": "주문 검사",
+          "description": "선택한 표의 주문 번호와 상품 코드를 로컬에서 확인"
+        }
+      },
+      "group": "official",
+      "mode": "actions",
+      "host": "windows-0.19.0+",
+      "minVersion": "0.19.0",
+      "author": "JeffGuo7",
+      "source": "https://github.com/JeffGuo7/Snapling-Plugins",
+      "license": "MIT",
+      "file": "plugins/official/example.order-check/example.order-check.snapling",
+      "bytes": 1859,
+      "sha256": "00c0298bc3da0026bdf39c0bf8e1ffd00e8d9c914bc344a53b335b9b92854e22"
     },
     {
       "id": "example.polish",
@@ -85,6 +193,40 @@
       "sha256": "f51a20a6b0430ca064ed7f3a59b7b3f88119037bd04ae667e5a5de9ea82afe1e"
     },
     {
+      "id": "example.reports",
+      "version": "1.0.0",
+      "name": "本机报告",
+      "description": "将其他插件的检查结果另存为新文本",
+      "aliases": [
+        "reportkit"
+      ],
+      "icon": "summary",
+      "locales": {
+        "en-US": {
+          "name": "Local reports",
+          "description": "Export results from other plugins as new text files"
+        },
+        "ja-JP": {
+          "name": "ローカルレポート",
+          "description": "他のプラグインの結果を新規テキストに保存"
+        },
+        "ko-KR": {
+          "name": "로컬 보고서",
+          "description": "다른 플러그인 결과를 새 텍스트 파일로 저장"
+        }
+      },
+      "group": "official",
+      "mode": "actions",
+      "host": "windows-0.19.0+",
+      "minVersion": "0.19.0",
+      "author": "JeffGuo7",
+      "source": "https://github.com/JeffGuo7/Snapling-Plugins",
+      "license": "MIT",
+      "file": "plugins/official/example.reports/example.reports.snapling",
+      "bytes": 1725,
+      "sha256": "8ec8c68d9855e0209366175963a8b66c77a6c4db02cef286181ede5f05cbdba5"
+    },
+    {
       "id": "example.slug",
       "version": "1.1.0",
       "name": "标题转短链名",
@@ -124,6 +266,41 @@
       "file": "plugins/official/example.slug/example.slug.snapling",
       "bytes": 912,
       "sha256": "ac24ca6a7e237caf449d926e2ebd37453ac873e344e85e5d140605757d4b2806"
+    },
+    {
+      "id": "example.stock-check",
+      "version": "1.0.0",
+      "name": "库存预警",
+      "description": "仅检查可用库存和补货线两列整数，返回低于补货线的行号",
+      "aliases": [
+        "stockalert",
+        "kucunyujing"
+      ],
+      "icon": "package",
+      "locales": {
+        "en-US": {
+          "name": "Stock alert",
+          "description": "Find rows below the reorder point using two integer columns"
+        },
+        "ja-JP": {
+          "name": "在庫アラート",
+          "description": "在庫数が発注点を下回る行を確認"
+        },
+        "ko-KR": {
+          "name": "재고 알림",
+          "description": "재고가 재주문 기준보다 적은 행 확인"
+        }
+      },
+      "group": "official",
+      "mode": "actions",
+      "host": "windows-0.19.0+",
+      "minVersion": "0.19.0",
+      "author": "JeffGuo7",
+      "source": "https://github.com/JeffGuo7/Snapling-Plugins",
+      "license": "MIT",
+      "file": "plugins/official/example.stock-check/example.stock-check.snapling",
+      "bytes": 986,
+      "sha256": "a9b3f017f95ba4aed6f3fe31968cda18a4fdb4fa3461b23650bb7c6f0b401514"
     },
     {
       "id": "shopdesk.inventory-check",

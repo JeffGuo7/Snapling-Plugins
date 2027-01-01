@@ -56,6 +56,12 @@ test('only verified catalog files are offered to the browser', async () => {
       assert.equal(packageFor(item,'0.14.0'),null)
       assert.equal(packageFor(item,'0.15.0'),item)
       assert.throws(() => index([{...item, group:'community'}]))
+    } else if (item.mode === 'actions') {
+      assert.equal(verified.data.schema, 2)
+      assert.equal(packageFor(item, '0.18.0'), null)
+      assert.equal(packageFor(item, '0.19.0'), item)
+      assert.throws(() => draft(filename(item.id), bytes), /Invalid draft/)
+      assert.throws(() => index([{...item, minVersion:'0.15.0'}]))
     } else assert.equal(draft(filename(item.id), bytes).id, item.id)
     const altered = Buffer.from(bytes)
     altered[0] ^= 1

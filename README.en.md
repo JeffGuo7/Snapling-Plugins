@@ -16,7 +16,9 @@ Press <kbd>/</kbd> to search by name, description, alias or author in any of the
 
 Try [Format JSON](https://plugins.snapling.net/?lang=en-US#id=example.json) and eleven other local tools before installing. Edit the sample and see the result in your browser. Your input stays on your device.
 
-[Snapling 0.18.0](https://snapling.net/en/#start) supports all 29 plugins. Still on 0.8? Choose one of the 18 [compatible text tools](https://plugins.snapling.net/?lang=en-US#v=0.8). Install only one version of each plugin.
+[Snapling 0.19.0](https://snapling.net/en/#start) supports all 34 plugins. Still on 0.8? Choose one of the 18 [compatible text tools](https://plugins.snapling.net/?lang=en-US#v=0.8). Install only one version of each plugin.
+
+Install Media utilities for audio, Order checks for duplicates, or Code cleanup for IDs.
 
 The interface supports Chinese, English, Japanese and Korean. For an older release, choose [0.14](https://plugins.snapling.net/?lang=en-US#v=0.14) or 0.11–0.13 in the catalog.
 
@@ -30,6 +32,11 @@ Press Alt + Q, open Plugin Store and search for a tool. Choose Install or Update
 
 | Details and download | Search | Runs via | Repository |
 | --- | --- | --- | --- |
+| [Code cleanup · 0.19](https://plugins.snapling.net/?lang=en-US#id=example.codes) | `codetidy` | Actions | [Guide](plugins/official/example.codes/) |
+| [Media utilities · 0.19](https://plugins.snapling.net/?lang=en-US#id=example.media-lab) | `medialab` | Actions | [Guide](plugins/official/example.media-lab/) |
+| [Order checks · 0.19](https://plugins.snapling.net/?lang=en-US#id=example.order-check) | `ordercheck` | Actions | [Guide](plugins/official/example.order-check/) |
+| [Stock alert · 0.19](https://plugins.snapling.net/?lang=en-US#id=example.stock-check) | `stockalert` | Actions | [Guide](plugins/official/example.stock-check/) |
+| [Local reports · 0.19](https://plugins.snapling.net/?lang=en-US#id=example.reports) | `reportkit` | Actions | [Guide](plugins/official/example.reports/) |
 | [Voiceover · 0.15](https://plugins.snapling.net/?lang=en-US#id=studio.voiceover) | `tts` | Local component | [Voice packs and consent](plugins/official/studio.voiceover/) |
 | [Compare text](https://plugins.snapling.net/?lang=en-US#id=studio.text-diff) | `diff` | Local | [Files](plugins/official/studio.text-diff/) |
 | [File search · 0.14](https://plugins.snapling.net/?lang=en-US#id=studio.file-search) | `file finder` | Local | [Files](plugins/official/studio.file-search/) |

@@ -1,6 +1,6 @@
-import {tags, copy} from './strings.mjs?v=16'
-import {display, filename, groups, sessionTools, windows, modes, index, select, verify, draft, packageFor} from './model.mjs?v=16'
-import {canTry, exampleFor} from './examples.mjs?v=16'
+import {tags, copy} from './strings.mjs?v=17'
+import {display, filename, groups, sessionTools, windows, modes, index, select, verify, draft, packageFor} from './model.mjs?v=17'
+import {canTry, exampleFor} from './examples.mjs?v=17'
 
 const $ = selector => document.querySelector(selector)
 const repo = 'https://github.com/JeffGuo7/Snapling-Plugins'
@@ -108,7 +108,8 @@ function restore() {
   const requested = new URLSearchParams(location.search).get('lang')
   if (tags.includes(requested)) lang = requested
   const version = args.get('v')
-  state.version = ['0.12','0.13'].includes(version) ? '0.11'
+  state.version = ['0.15','0.16','0.17','0.18'].includes(version) ? '0.15'
+    : ['0.12','0.13'].includes(version) ? '0.11'
     : ['0.14','0.11','0.10','0.9','0.8'].includes(version) ? version : 'current'
   state.group = groups.includes(args.get('group')) ? args.get('group') : 'all'
   state.mode = modes.includes(args.get('mode')) ? args.get('mode') : 'all'
@@ -418,7 +419,25 @@ async function details(item) {
     const {data, text} = await preview
     if (id !== generation || !dialog.open) return
     content.replaceChildren()
-    if (item.mode === 'steps') {
+    if (item.mode === 'actions') {
+      content.append(node('h3', t('how')), node('p', t('guide-' + item.id)))
+      const list = node('ul', null, 'action-list')
+      for (const op of data.actions) {
+        const row = node('li', op.locales?.[lang] || op.name)
+        const deps = new Set((op.workflow || []).filter(step => step.includes('/')).map(step => step.split('/')[0]))
+        for (const dep of deps) {
+          const plugin = plugins.find(p => p.id === dep && dep !== item.id)
+          if (plugin) {
+            const href = new URL(location.pathname, location.origin)
+            href.searchParams.set('lang', lang)
+            href.hash = 'id=' + plugin.id
+            row.append(link(t('prerequisite') + ' · ' + display(plugin, lang).name, href.href, 'link'))
+          }
+        }
+        list.append(row)
+      }
+      content.append(list)
+    } else if (item.mode === 'steps') {
       content.append(sample(item, data))
     } else if (item.mode === 'prompt') {
       const key = 'sample-' + item.id

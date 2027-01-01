@@ -154,9 +154,7 @@ def step(item, index):
     raise ValueError(f"{key} 不支持该操作")
 
 
-def validate(data):
-    fields(data, "schema id version name description aliases icon steps prompt capability example locales", "插件")
-    require(type(data.get("schema")) is int and data["schema"] == 1, "schema 必须是整数 1")
+def validate_header(data):
     slug = text(data.get("id"), "id", 3, 64)
     require("." in slug and not slug.startswith(("system.", "snapling."))
             and all(re.fullmatch("[a-z0-9-]+", part) and part.strip("-") == part
@@ -186,6 +184,12 @@ def validate(data):
             text(translation.get("description"), prefix + ".description", 1, 96, label=True)
             require(value.lower() not in reserved, f"{prefix}.name 已由轻划使用")
     require(data.get("icon") in ICONS, "icon 可用值为 " + ", ".join(ICONS))
+
+
+def validate(data):
+    fields(data, "schema id version name description aliases icon steps prompt capability example locales", "插件")
+    require(type(data.get("schema")) is int and data["schema"] == 1, "schema 必须是整数 1")
+    validate_header(data)
     require(len(data.keys() & {"steps", "prompt", "capability"}) == 1,
             "steps、prompt 与 capability 必须且只能选择一种")
     if "voiceover" in (data.get("icon"), data.get("capability")) or data["id"] == "studio.voiceover":

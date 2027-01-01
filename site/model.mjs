@@ -1,11 +1,11 @@
-import {release} from './strings.mjs?v=16'
-export const modes = ['all', 'steps', 'prompt', 'lan-transfer', 'inventory-check']
+import {release} from './strings.mjs?v=17'
+export const modes = ['all', 'steps', 'prompt', 'lan-transfer', 'inventory-check', 'actions']
 export const groups = ['all', 'official', 'community']
 export const pageSize = 6
 export const sessionTools = ["file-search","recent-shots","clip-shelf"]
 export const windows = ["voiceover","pdf-tools","batch-images","batch-rename","qr-code","text-diff",...sessionTools]
 const category = item => windows.includes(item.mode) ? 'steps' : item.mode
-const picks = [...windows.map(k => 'studio.' + k), 'studio.lan-transfer', 'shopdesk.inventory-check', 'studio.list-lines', 'studio.action-items',
+const picks = ['studio.voiceover','example.order-check','example.media-lab','example.codes','example.stock-check','example.reports',...windows.filter(k => k !== 'voiceover').map(k => 'studio.' + k), 'studio.lan-transfer', 'shopdesk.inventory-check', 'studio.list-lines', 'studio.action-items',
   'studio.filename', 'example.json', 'studio.work-report', 'studio.halfwidth-numbers',
   'studio.code-names', 'studio.html-escape', 'example.polish', 'studio.character-count',
   'example.slug', 'studio.summary', 'studio.url-encode', 'studio.url-decode', 'studio.tidy-space',
@@ -28,8 +28,10 @@ export function index(plugins) {
     const {id, mode, group, icon, sha256, bytes, file} = item
     if (typeof id !== 'string' || !filename(id) || id.length > 64 || seen.has(id) ||
         typeof item.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(item.version) ||
-        !['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.14.0', '0.15.0'].includes(item.minVersion) ||
-        ((windows.includes(mode) || windows.includes(icon)) && item.minVersion !== (mode==='voiceover' ? '0.15.0' : [mode,icon].some(v=>sessionTools.includes(v)) ? '0.14.0' : '0.11.0')) ||
+        !['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.14.0', '0.15.0','0.19.0'].includes(item.minVersion) ||
+        ((mode === 'actions') !== (item.minVersion === '0.19.0')) ||
+        (mode === 'actions' && group !== 'official') ||
+        (mode !== 'actions' && (windows.includes(mode) || windows.includes(icon)) && item.minVersion !== (mode==='voiceover' ? '0.15.0' : [mode,icon].some(v=>sessionTools.includes(v)) ? '0.14.0' : '0.11.0')) ||
         ((mode === 'inventory-check' || icon === 'inventory') && !['0.10.0','0.11.0'].includes(item.minVersion)) ||
         (mode === 'lan-transfer' && item.minVersion === '0.8.0') ||
         ((id === 'studio.voiceover' || mode === 'voiceover' || icon === 'voiceover') &&
@@ -86,8 +88,10 @@ export async function verify(item, bytes) {
   if (item.sha256 !== hash) throw Error('Hash mismatch')
   const text = new TextDecoder('utf-8', {fatal: true}).decode(bytes)
   const data = JSON.parse(text)
-  if (data.id !== item.id || data.version !== item.version || data.schema !== 1) throw Error('Manifest mismatch')
-  if (data.capability !== (['steps','prompt'].includes(item.mode) ? undefined : item.mode)) throw Error('Capability mismatch')
+  if (data.id !== item.id || data.version !== item.version || data.schema !== (item.mode === 'actions' ? 2 : 1)) throw Error('Manifest mismatch')
+  if (item.mode === 'actions' && (!Array.isArray(data.actions) || !data.actions.length || data.actions.length > 4 ||
+      'steps' in data || 'prompt' in data)) throw Error('Invalid actions')
+  if (data.capability !== (['steps','prompt','actions'].includes(item.mode) ? undefined : item.mode)) throw Error('Capability mismatch')
   return {bytes, text, data}
 }
 

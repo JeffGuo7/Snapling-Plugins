@@ -1,7 +1,15 @@
 // Built-in interface copy. Plugin-provided translations are display data only.
 export const tags = ['zh-CN', 'en-US', 'ja-JP', 'ko-KR']
-export const release = '0.18.0'
+export const release = '0.19.0'
 export const copy = {
+  "actions": ["组合操作", "Actions", "アクション", "작업"],
+  "privacy-actions": ["本机处理。由你选择文件，另存需要再次确认，不覆盖原文件。", "Processed locally. Choose files yourself and confirm before saving a new copy. Originals stay intact.", "端末内で処理します。ファイルを選び、保存前に確認します。原本は上書きしません。", "기기에서 처리합니다. 직접 파일을 선택하고 새 파일 저장 전에 확인합니다. 원본은 유지됩니다."],
+  "prerequisite": ["需要", "Requires", "必要なプラグイン", "필요한 플러그인"],
+  "guide-example.codes": ["输入「规范货号 ab-01」得到 AB01。只适用于大小写和横线没有业务含义的编号。", "Enter “Normalize SKU ab-01” to get AB01. Use only when case and hyphens are insignificant.", "「商品コード整形 ab-01」で AB01 に変換します。大文字小文字とハイフンを区別しない場合だけ使用してください。", "“상품 코드 정규화 ab-01”을 입력하면 AB01로 바뀝니다. 대소문자와 하이픈을 구분하지 않을 때만 사용하세요."],
+  "guide-example.media-lab": ["支持 16 MiB 内的静态 PNG 和 16 位 PCM WAV。转换时另存新文件。", "Choose a still PNG or 16-bit PCM WAV up to 16 MiB. Save conversions as new files.", "16 MiB 以下の静止 PNG または 16 ビット PCM WAV を選択し、変換後に新規保存します。", "16 MiB 이하의 정적 PNG 또는 16비트 PCM WAV를 선택하고 변환 후 새 파일로 저장하세요."],
+  "guide-example.order-check": ["表头使用「订单号」「商品编码」。每次选择一张非空工作表，结果只显示行号和统计。", "Use one populated sheet with 订单号 and 商品编码 headers. Results contain only row numbers and counts.", "データは 1 シートにまとめ、列名に「订单号」「商品编码」を使います。行番号と集計値だけを表示します。", "데이터가 있는 시트 하나에 订单号 및 商品编码 열을 사용하세요. 행 번호와 집계만 표시합니다."],
+  "guide-example.stock-check": ["列名须为「可用库存」「补货线」，每行按两列整数比较，跳过无效值。", "Use integer columns 可用库存 and 补货线. Invalid rows are skipped.", "整数列「可用库存」「补货线」を比較します。無効な値はスキップします。", "정수 열 可用库存 및 补货线을 비교합니다. 잘못된 값은 건너뜁니다."],
+  "guide-example.reports": ["按需先装对应插件。音频报告需要「媒体处理」，查重报告需要「订单检查」，编号另存需要「编号整理」。", "Install Media utilities for audio, Order checks for duplicates, or Code cleanup for IDs.", "音声にはメディア処理、重複には注文チェック、コードにはコード整理を先に追加してください。", "음성은 미디어 처리, 중복은 주문 검사, 코드는 코드 정리를 먼저 설치하세요."],
   "getManifest": ["下载清单", "Get manifest", "定義ファイルを入手", "매니페스트 받기"],
   "manifestChecked": ["清单已校验。将对应平台的 .slc 文件放到同一文件夹，再导入 .snapling。", "Manifest verified. Save the matching .slc beside it, then import the .snapling file.", "定義ファイルを確認しました。対応する .slc を同じフォルダーに置き、.snapling を読み込んでください。", "매니페스트를 확인했습니다. 해당 .slc를 같은 폴더에 저장한 뒤 .snapling을 가져오세요."],
   "sidecar": ["推荐在轻划「插件商店」搜索 tts 安装。手动安装时，将清单和下方对应平台的 .slc 放在同一文件夹，只导入 .snapling 文件。", "Search for tts in Snapling’s Plugin Store for automatic setup. To install manually, save the manifest and one .slc file below together. Import only the .snapling file.", "アプリ内のストアで tts を検索して追加できます。手動の場合は、定義ファイルと下記の対応する .slc を同じフォルダーに保存し、.snapling だけを読み込んでください。", "앱 내 스토어에서 tts를 검색해 설치하세요. 수동으로 설치할 때는 매니페스트와 시스템에 맞는 .slc를 같은 폴더에 저장한 뒤 .snapling만 가져오세요."],
@@ -89,7 +97,7 @@ export const copy = {
   "manifest": ["查看插件文件和 SHA-256","View file and SHA-256","ファイルと SHA-256 を表示","파일과 SHA-256 보기"],
   "desktopPreview": ["macOS 和 Linux 的实验版支持同一套 .snapling 插件。打开轻划后点「插件商店」，或用 snapling --store。系统依赖和权限请查看跨平台说明。","Experimental macOS and Linux builds use the same .snapling files. Open Plugin Store or run snapling --store. See platform notes for permissions and dependencies.","macOS・Linux の実験版でも同じ .snapling ファイルを使えます。「ストア」または snapling --store で開きます。権限と依存関係は対応環境をご覧ください。","macOS 및 Linux 테스트 버전에서도 같은 .snapling 파일을 사용합니다. 스토어를 열거나 snapling --store를 실행하세요. 권한과 필수 구성 요소는 플랫폼 안내를 확인하세요."],
   "desktopGuide": ["跨平台说明","Platform notes","対応環境","플랫폼 안내"],
-  "intro1": ["Windows 版轻划 0.18.0 中，按 Alt + Q 打开「插件商店」，搜索插件后点「安装」或「更新」。","In Snapling 0.18.0 for Windows, press Alt + Q, open Plugin Store and search for a plugin. Choose Install or Update.","Windows 版 Snapling 0.18.0 では Alt + Q で「ストア」を開き、プラグインを検索してインストールまたは更新します。","Windows용 Snapling 0.18.0에서 Alt + Q로 플러그인 스토어를 열고 원하는 도구를 검색해 설치하거나 업데이트하세요."],
+  "intro1": ["Windows 版轻划 0.19.0 中，按 Alt + Q 打开「插件商店」，搜索插件后点「安装」或「更新」。","In Snapling 0.19.0 for Windows, press Alt + Q, open Plugin Store and search for a plugin. Choose Install or Update.","Windows 版 Snapling 0.19.0 では Alt + Q で「ストア」を開き、プラグインを検索してインストールまたは更新します。","Windows용 Snapling 0.19.0에서 Alt + Q로 플러그인 스토어를 열고 원하는 도구를 검색해 설치하거나 업데이트하세요."],
   "intro2": ["已下载 .snapling 文件？在插件管理中按 Ctrl + I 批量导入。Windows 也可双击或拖入插件页。","For downloaded .snapling files, press Ctrl + I in Manage plugins. Windows also supports double-click and drag and drop.","ダウンロードした .snapling ファイルは管理画面で Ctrl + I を押して追加します。Windows ではダブルクリックやドラッグにも対応します。","다운로드한 .snapling 파일은 플러그인 관리에서 Ctrl + I로 가져오세요. Windows에서는 두 번 클릭하거나 끌어 놓을 수도 있습니다."],
   "intro3": ["核对用途和权限后确认。按 Alt+Q 搜索名称，回车运行。","Review what it does and confirm. Press Alt+Q, search for its name and hit Enter.","内容と権限を確認します。Alt+Q で名前を検索し、Enter で実行します。","기능과 권한을 확인하세요. Alt+Q로 이름을 검색한 다음 Enter를 누르세요."],
   "compatible": ["下载 0.8.0 兼容版","Download for 0.8.0","0.8.0 互換版を入手","0.8.0 호환 버전 다운로드"],

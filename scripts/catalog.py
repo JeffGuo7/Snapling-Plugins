@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import runpy
+import re
 import sys
 import tempfile
 from urllib.parse import urlsplit
@@ -55,6 +56,56 @@ def validate_source(meta):
     return meta
 
 
+def validate_actions(plugin, group):
+    # The official catalog ships reviewed action bundles. Community submissions
+    # still use the existing schema 1 review and provenance process.
+    require(group == "official" and type(plugin.get("schema")) is int and plugin["schema"] == 2,
+            "Schema 2 requires an official action bundle")
+    fields, text = RULES["fields"], RULES["text"]
+    fields(plugin, "schema id name version description icon aliases locales actions", "plugin")
+    RULES["validate_header"](plugin)
+    require(not plugin["id"].startswith(("skill.", "mcp.")) and plugin["icon"] != "voiceover", "Reserved")
+    actions = plugin.get("actions")
+    require(isinstance(actions, list) and 1 <= len(actions) <= 4, "Expected 1-4 actions")
+    ids, labels = set(), set()
+    for op in actions:
+        base = "id name locales "
+        fields(op, base + "steps media workflow input columns wasmHex rule", "action")
+        key = text(op.get("id"), "id", 1, 32, label=True)
+        require(re.fullmatch("[a-z0-9]+(?:-+[a-z0-9]+)*", key) and key not in ids, "Invalid action ID")
+        ids.add(key)
+        loc = op.get("locales")
+        fields(loc, " ".join(RULES["LANGUAGES"]), "locales")
+        require({"en-US", "ja-JP", "ko-KR"} <= loc.keys(), "Missing action translations")
+        names = {text(s, "name", 1, 32, label=True).casefold() for s in [op.get("name"), *loc.values()]}
+        require(not names & (labels | RULES["RESERVED"] | RULES["LOCALIZED"]), "Ambiguous action")
+        labels.update(names)
+        if "steps" in op:
+            fields(op, base + "steps", key)
+            require(isinstance(op["steps"], list) and 1 <= len(op["steps"]) <= 16, "Invalid steps")
+            for i, step in enumerate(op["steps"]):
+                RULES["step"](step, i)
+        elif "media" in op:
+            fields(op, base + "media", key)
+            require(op["media"] in ("png-gray", "png-info", "wav-mono", "wav-info"), "Invalid media")
+        elif "workflow" in op:
+            fields(op, base + "workflow input", key)
+            flow = op["workflow"]
+            require(op.get("input") in ("none", "text") and isinstance(flow, list)
+                    and 1 <= len(flow) <= 4 and all(isinstance(v, str) for v in flow), "Invalid workflow")
+        else:
+            fields(op, base + "columns rule wasmHex", key)
+            cols = op.get("columns")
+            require(isinstance(cols, list) and 1 <= len(cols) <= 8, "Expected 1-8 columns")
+            require(len({text(c, "column", 1, 64, label=True) for c in cols}) == len(cols), "Repeated column")
+            if op.get("rule") == "predicate":
+                code = op.get("wasmHex")
+                require(len(cols) == 2 and isinstance(code, str) and len(code) <= 16384
+                        and re.fullmatch("0061736d01000000(?:[0-9a-fA-F]{2})+", code), "Invalid predicate")
+            else:
+                require(op.get("rule") in ("duplicates", "missing") and "wasmHex" not in op, "Invalid rule")
+
+
 def entry(folder, group):
     slug = folder.name
     require(group in {"official", "community"} and folder.is_dir() and not folder.is_symlink(),
@@ -71,14 +122,18 @@ def entry(folder, group):
         regular(folder / "LICENSE")
         meta = validate_source(read(regular(folder / "provenance.json", 8192)))
     try:
-        plugin, _ = RULES["load"](regular(file, RULES["LIMIT"]))
+        plugin = read(regular(file, RULES["LIMIT"]))
+        if isinstance(plugin, dict) and plugin.get("schema") == 2:
+            validate_actions(plugin, group)
+        else:
+            RULES["validate"](plugin)
     except (ValueError, RecursionError) as error:
         raise ValueError(f"{file}: {error}") from error
     require(slug == plugin["id"], f"{file}: plugin ID must match directory name")
     require(slug.split(".")[0] not in {"con", "prn", "aux", "nul",
             *(f"{p}{n}" for p in ("com", "lpt") for n in range(1, 10))},
             f"{slug}: Windows device name cannot be used as a filename")
-    mode = next(k for k in ("steps", "prompt", "capability") if k in plugin)
+    mode = next(k for k in ("steps", "prompt", "capability", "actions") if k in plugin)
     if mode == "steps":
         require("example" in plugin, f"{slug}: provide a repeatable input/output example")
     labels = plugin.get("locales", {})
@@ -98,7 +153,9 @@ def entry(folder, group):
         minimum = "0.15.0"
     raw = file.read_bytes()
     compatibility = {}
-    if group == "official" and mode != "capability":
+    if mode == "actions":
+        minimum = "0.19.0"
+    if group == "official" and mode in ("steps", "prompt"):
         compatible = RULES["compact"](RULES["for_legacy"](plugin))
         compatibility["legacy"] = {"file": f"legacy/{slug}-0.8.snapling", "bytes": len(compatible),
                                    "sha256": hashlib.sha256(compatible).hexdigest()}
@@ -141,6 +198,13 @@ def collect():
     require(set(STORE.rglob("*.snapling")) == seen, "Uncatalogued .snapling file")
     data = make_index(items)
     by_id = {item["id"]: item for item in items}
+    bundles = {item["id"]: read(ROOT / item["file"])["actions"]
+               for item in items if item["mode"] == "actions"}
+    targets = {"system.read", "system.clean", "system.save"}
+    targets.update(key + "/" + op["id"] for key, ops in bundles.items() for op in ops if "workflow" not in op)
+    for key, ops in bundles.items():
+        for op in ops:
+            require(set(op.get("workflow", [])) <= targets, f"{key}: unknown or nested workflow dependency")
     for asset in (SKILL / "assets").glob("*.snapling"):
         item = by_id.get(read(asset)["id"])
         require(item and item["group"] == "official" and

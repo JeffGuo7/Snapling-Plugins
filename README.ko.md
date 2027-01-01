@@ -16,7 +16,9 @@
 
 [JSON 정렬](https://plugins.snapling.net/?lang=ko-KR#id=example.json)을 비롯한 로컬 도구 12개를 설치 전에 사용해 보세요. 예시를 수정하면 바로 결과를 볼 수 있습니다. 입력한 내용은 브라우저 안에서만 처리됩니다.
 
-[Snapling 0.18.0](https://snapling.net/ko/#start)은 플러그인 29개를 모두 지원합니다. 0.8을 사용 중이라면 [구버전 호환 목록](https://plugins.snapling.net/?lang=ko-KR#v=0.8)에서 텍스트 도구 18개를 받을 수 있습니다. 같은 플러그인은 한 버전만 설치하세요.
+[Snapling 0.19.0](https://snapling.net/ko/#start)은 플러그인 34개를 모두 지원합니다. 0.8을 사용 중이라면 [구버전 호환 목록](https://plugins.snapling.net/?lang=ko-KR#v=0.8)에서 텍스트 도구 18개를 받을 수 있습니다. 같은 플러그인은 한 버전만 설치하세요.
+
+음성은 미디어 처리, 중복은 주문 검사, 코드는 코드 정리를 먼저 설치하세요.
 
 화면은 중국어, 영어, 일본어, 한국어로 제공됩니다. 이전 버전에서는 [0.14](https://plugins.snapling.net/?lang=ko-KR#v=0.14) 또는 0.11–0.13을 선택해 호환 플러그인을 확인하세요.
 
@@ -30,6 +32,11 @@ Alt + Q로 플러그인 스토어를 열고 도구를 검색해 설치하거나 
 
 | 상세 정보 및 다운로드 | 검색어 | 실행 방식 | 소스 |
 | --- | --- | --- | --- |
+| [코드 정리 · 0.19](https://plugins.snapling.net/?lang=ko-KR#id=example.codes) | `codetidy` | 작업 | [가이드](plugins/official/example.codes/) |
+| [미디어 처리 · 0.19](https://plugins.snapling.net/?lang=ko-KR#id=example.media-lab) | `medialab` | 작업 | [가이드](plugins/official/example.media-lab/) |
+| [주문 검사 · 0.19](https://plugins.snapling.net/?lang=ko-KR#id=example.order-check) | `ordercheck` | 작업 | [가이드](plugins/official/example.order-check/) |
+| [재고 알림 · 0.19](https://plugins.snapling.net/?lang=ko-KR#id=example.stock-check) | `stockalert` | 작업 | [가이드](plugins/official/example.stock-check/) |
+| [로컬 보고서 · 0.19](https://plugins.snapling.net/?lang=ko-KR#id=example.reports) | `reportkit` | 작업 | [가이드](plugins/official/example.reports/) |
 | [더빙 · 0.15](https://plugins.snapling.net/?lang=ko-KR#id=studio.voiceover) | `tts` | 로컬 구성 요소 | [음성 팩 및 동의](plugins/official/studio.voiceover/) |
 | [텍스트 비교](https://plugins.snapling.net/?lang=ko-KR#id=studio.text-diff) | `diff` | 로컬 | [파일](plugins/official/studio.text-diff/) |
 | [파일 검색 · 0.14](https://plugins.snapling.net/?lang=ko-KR#id=studio.file-search) | `파일 찾기` | 로컬 | [파일](plugins/official/studio.file-search/) |

@@ -16,7 +16,9 @@
 
 先试再装。[JSON 美化](https://plugins.snapling.net/?lang=zh-CN#id=example.json)等 12 款本机工具支持直接改写示例，输入只在当前浏览器中处理。
 
-使用 [轻划 0.18.0](https://snapling.net/zh/#start) 可安装全部 29 款插件。仍在使用 0.8 的用户可从 [旧版兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.8) 下载 18 个[兼容文件](legacy/)。同一插件只安装一个版本。
+使用 [轻划 0.19.0](https://snapling.net/zh/#start) 可安装全部 34 款插件。仍在使用 0.8 的用户可从 [旧版兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.8) 下载 18 个[兼容文件](legacy/)。同一插件只安装一个版本。
+
+按需先装对应插件。音频报告需要「媒体处理」，查重报告需要「订单检查」，编号另存需要「编号整理」。
 
 界面提供中英日韩四语。0.14 用户可选 [0.14 兼容列表](https://plugins.snapling.net/?lang=zh-CN#v=0.14)，0.11 至 0.13 用户请选择「0.11–0.13」。
 
@@ -30,6 +32,11 @@
 
 | 详情与下载 | 关键词 | 运行方式 | 仓库 |
 | --- | --- | --- | --- |
+| [编号整理 · 0.19](https://plugins.snapling.net/?lang=zh-CN#id=example.codes) | `codetidy` | 组合操作 | [使用说明](plugins/official/example.codes/) |
+| [媒体处理 · 0.19](https://plugins.snapling.net/?lang=zh-CN#id=example.media-lab) | `medialab` | 组合操作 | [使用说明](plugins/official/example.media-lab/) |
+| [订单检查 · 0.19](https://plugins.snapling.net/?lang=zh-CN#id=example.order-check) | `ordercheck` | 组合操作 | [使用说明](plugins/official/example.order-check/) |
+| [库存预警 · 0.19](https://plugins.snapling.net/?lang=zh-CN#id=example.stock-check) | `stockalert` | 组合操作 | [使用说明](plugins/official/example.stock-check/) |
+| [本机报告 · 0.19](https://plugins.snapling.net/?lang=zh-CN#id=example.reports) | `reportkit` | 组合操作 | [使用说明](plugins/official/example.reports/) |
 | [离线配音 · 0.15](https://plugins.snapling.net/?lang=zh-CN#id=studio.voiceover) | `tts` | 本机独立组件 | [声音包与授权说明](plugins/official/studio.voiceover/) |
 | [文本差异对比](https://plugins.snapling.net/?lang=zh-CN#id=studio.text-diff) | `diff` | 本机 | [说明与源文件](plugins/official/studio.text-diff/) |
 | [文件搜索 · 0.14](https://plugins.snapling.net/?lang=zh-CN#id=studio.file-search) | `找文件` | 本机 | [说明与源文件](plugins/official/studio.file-search/) |

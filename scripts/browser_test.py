@@ -337,9 +337,13 @@ def test(browser, base, save):
     upload = page.locator("dialog input[type=file]")
     upload.set_input_files({"name": "invalid.snapling", "mimeType": "text/plain", "buffer": b"{"})
     page.wait_for_selector("dialog .warning")
-    upload.set_input_files(str(ROOT / catalog[0]["file"]))
+    actions = next(p for p in catalog if p["mode"] == "actions")
+    upload.set_input_files(str(ROOT / actions["file"]))
+    expect(page.locator("dialog .warning")).to_be_visible()
+    sample = next(p for p in catalog if p["id"] == "example.json")
+    upload.set_input_files(str(ROOT / sample["file"]))
     page.wait_for_selector("dialog textarea")
-    assert catalog[0]["id"] in page.locator("dialog textarea").input_value()
+    assert sample["id"] in page.locator("dialog textarea").input_value()
     assert page.locator("dialog a").first.get_attribute("href").endswith("template=submit.yml")
     assert len(urls) == n, "Preview must not upload a file or start a request"
     if save:

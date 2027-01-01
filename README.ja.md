@@ -16,7 +16,9 @@
 
 [JSON 整形](https://plugins.snapling.net/?lang=ja-JP#id=example.json) など、12 種類のローカルツールはインストール前に試せます。サンプルを書き換えると、その場で結果を確認できます。入力内容はブラウザー内だけで処理されます。
 
-[Snapling 0.18.0](https://snapling.net/ja/#start) は全 29 種類のプラグインに対応しています。0.8 をお使いの方は [旧版対応一覧](https://plugins.snapling.net/?lang=ja-JP#v=0.8) から 18 種類のテキストツールをダウンロードできます。同じプラグインはどちらか一方だけをインストールしてください。
+[Snapling 0.19.0](https://snapling.net/ja/#start) は全 34 種類のプラグインに対応しています。0.8 をお使いの方は [旧版対応一覧](https://plugins.snapling.net/?lang=ja-JP#v=0.8) から 18 種類のテキストツールをダウンロードできます。同じプラグインはどちらか一方だけをインストールしてください。
+
+音声にはメディア処理、重複には注文チェック、コードにはコード整理を先に追加してください。
 
 画面表示は中国語・英語・日本語・韓国語に対応しています。旧版では [0.14](https://plugins.snapling.net/?lang=ja-JP#v=0.14) または「0.11–0.13」を選ぶと対応プラグインを表示できます。
 
@@ -30,6 +32,11 @@ Alt + Q で「ストア」を開き、検索してインストールまたは更
 
 | 詳細とダウンロード | 検索語 | 処理 | ソース |
 | --- | --- | --- | --- |
+| [コード整理 · 0.19](https://plugins.snapling.net/?lang=ja-JP#id=example.codes) | `codetidy` | アクション | [使い方](plugins/official/example.codes/) |
+| [メディア処理 · 0.19](https://plugins.snapling.net/?lang=ja-JP#id=example.media-lab) | `medialab` | アクション | [使い方](plugins/official/example.media-lab/) |
+| [注文チェック · 0.19](https://plugins.snapling.net/?lang=ja-JP#id=example.order-check) | `ordercheck` | アクション | [使い方](plugins/official/example.order-check/) |
+| [在庫アラート · 0.19](https://plugins.snapling.net/?lang=ja-JP#id=example.stock-check) | `stockalert` | アクション | [使い方](plugins/official/example.stock-check/) |
+| [ローカルレポート · 0.19](https://plugins.snapling.net/?lang=ja-JP#id=example.reports) | `reportkit` | アクション | [使い方](plugins/official/example.reports/) |
 | [ナレーション · 0.15](https://plugins.snapling.net/?lang=ja-JP#id=studio.voiceover) | `tts` | ローカルコンポーネント | [音声パックと許諾](plugins/official/studio.voiceover/) |
 | [テキスト比較](https://plugins.snapling.net/?lang=ja-JP#id=studio.text-diff) | `diff` | ローカル | [ファイル](plugins/official/studio.text-diff/) |
 | [ファイル検索 · 0.14](https://plugins.snapling.net/?lang=ja-JP#id=studio.file-search) | `ファイル探し` | ローカル | [ファイル](plugins/official/studio.file-search/) |
